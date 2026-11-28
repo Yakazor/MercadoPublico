@@ -143,6 +143,7 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 - Evaluación: 0 GO, 5 falta precio, 3 NO GO (1218462-13-COT26 con margen neto negativo con cobertura parcial). Claude Log registrado. Sin ofertas ni borradores (empresa aún no habilitada).
 - 362 Compras Ágiles abiertas (357 de 2º llamado, 36 en Los Lagos). Pruebas: 573 OK, 32 omitidas.
 - Sin errores.
+- 17:20 (a pedido de la usuaria, «actualiza todo»): se corrió Compras Ágiles y el radar completo, ambos OK. Quedan 269 Compras Ágiles abiertas (264 de 2º llamado, 24 en Los Lagos) y 454 licitaciones; listado al día hasta 28-11 17:17.
 
 ### 2026-11-27 — Rutina ACTUALIZACIÓN
 
