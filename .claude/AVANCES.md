@@ -139,6 +139,7 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 ### 2026-11-29 — Radar con Compras Ágiles de 1er llamado
 
 - A pedido de la usuaria («ya se creó la empresa… agrégalo al radar»): `compra_agil.soy_emt: true` en config.yaml. El workflow Compras Ágiles ahora pide el detalle de las de 1er llamado, `seleccionar_mercado.py` las incluye en el lote y la plataforma las muestra sin 🚫. RUTINA.md actualizada.
+- Actividades SII de la empresa (captura de la usuaria): 469000 venta al por mayor no especializada (la clave para vender bienes al Estado), 479100 venta por internet, 711002 ingeniería, 620200 consultoría informática, 462020, 477398 y 477391 (animales y mascotas). Falta confirmar en las columnas de la captura que estén «Afecta IVA: Sí» y «Categoría: 1», y que la empresa esté hábil en el Registro de Proveedores.
 
 ### 2026-11-29 — Rutina ACTUALIZACIÓN
 
