@@ -15,7 +15,8 @@ compra_agil:
   # ¿Mercado Público te clasifica como Empresa de Menor Tamaño (EMT)? Lo dice tu ficha de
   # proveedor (Idoneidad). Sin EMT solo puedes cotizar en el 2º llamado: las de 1er llamado no se
   # cotizan en la rutina y la plataforma muestra de partida solo las de 2º llamado.
-  soy_emt: false
+  # 29-11-2026: la usuaria creó su empresa (EMT): se cotizan también las de 1er llamado.
+  soy_emt: true
   # Regiones del organismo comprador (1 a 16; 13 = Metropolitana, 5 = Valparaíso,
   # 6 = O'Higgins). Vacío = todo Chile (en el dashboard se filtra por región).
   regiones: []
