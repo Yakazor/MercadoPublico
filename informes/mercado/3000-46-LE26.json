@@ -44,7 +44,7 @@
      "fecha_consulta": "2026-11-26",
      "verificado": false,
      "precio_pagina": 10190.0,
-     "verificacion_pagina": "2026-11-28: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
     }
    ]
   },
@@ -104,7 +104,7 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-11-28",
+  "fecha": "2026-11-29",
   "opciones": 1,
   "verificadas": 0
  }

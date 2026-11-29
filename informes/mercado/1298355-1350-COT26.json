@@ -47,7 +47,8 @@
      "precio_unitario_neto": 32764.71,
      "coincidencia": "equivalente",
      "nota": "Certificación DS44 por confirmar; precio de buscador.",
-     "fecha_consulta": "2026-11-29"
+     "fecha_consulta": "2026-11-29",
+     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -70,5 +71,10 @@
    "opciones": [],
    "nota": "Sin precio con link verificable en esta corrida."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-11-29",
+  "opciones": 1,
+  "verificadas": 0
+ }
 }

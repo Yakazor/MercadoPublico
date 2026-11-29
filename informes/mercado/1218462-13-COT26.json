@@ -18,7 +18,7 @@
      "coincidencia": "exacta",
      "nota": "Posible oferta puntual (normal $6.290).",
      "fecha_consulta": "2026-11-28",
-     "verificacion_pagina": "2026-11-28: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
     },
     {
      "tienda": "Easy",
@@ -32,7 +32,7 @@
      "coincidencia": "exacta",
      "nota": "Precio de buscador; confirmar vigente.",
      "fecha_consulta": "2026-11-28",
-     "verificacion_pagina": "2026-11-28: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -53,7 +53,7 @@
      "coincidencia": "aproximada",
      "nota": "Ondulada, no acanalada; AZM150 por confirmar.",
      "fecha_consulta": "2026-11-28",
-     "verificacion_pagina": "2026-11-28: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
     }
    ],
    "nota": "Acanalada exacta sin precio verificable."
@@ -116,7 +116,7 @@
      "coincidencia": "exacta",
      "nota": "Precio de buscador; confirmar vigente.",
      "fecha_consulta": "2026-11-28",
-     "verificacion_pagina": "2026-11-28: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -149,7 +149,7 @@
      "coincidencia": "equivalente",
      "nota": "Agorex 60 = pegatodo universal; precio de buscador, confirmar.",
      "fecha_consulta": "2026-11-28",
-     "verificacion_pagina": "2026-11-28: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -168,7 +168,7 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-11-28",
+  "fecha": "2026-11-29",
   "opciones": 5,
   "verificadas": 0
  }

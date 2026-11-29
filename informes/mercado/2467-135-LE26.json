@@ -77,7 +77,8 @@
      "precio_unitario_neto": 1677.87,
      "coincidencia": "exacta",
      "nota": "Pack de 3; precio de buscador.",
-     "fecha_consulta": "2026-11-29"
+     "fecha_consulta": "2026-11-29",
+     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -118,5 +119,10 @@
    "opciones": [],
    "nota": "Sin precio con link verificable en esta corrida."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-11-29",
+  "opciones": 1,
+  "verificadas": 0
+ }
 }

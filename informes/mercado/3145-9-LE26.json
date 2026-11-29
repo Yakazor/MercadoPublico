@@ -59,7 +59,8 @@
      "precio_unitario_neto": 29991.6,
      "coincidencia": "exacta",
      "nota": "Precio de buscador; confirmar vigente.",
-     "fecha_consulta": "2026-11-29"
+     "fecha_consulta": "2026-11-29",
+     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -79,7 +80,8 @@
      "precio_unitario_neto": 12596.64,
      "coincidencia": "exacta",
      "nota": "Precio rebajado (normal $16.850).",
-     "fecha_consulta": "2026-11-29"
+     "fecha_consulta": "2026-11-29",
+     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -114,5 +116,10 @@
    "opciones": [],
    "nota": "Sin precio con link verificable en esta corrida."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-11-29",
+  "opciones": 2,
+  "verificadas": 0
+ }
 }
