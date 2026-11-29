@@ -1,0 +1,118 @@
+{
+ "codigo": "3145-9-LE26",
+ "nombre": "SA 65 ADQ. PINTURAS DE INFRAESTRUCTURAS DE LA IBA",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Esmaltes",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 2,
+   "producto": "Latas de pintura o barniz",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 3,
+   "producto": "Brochas",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 4,
+   "producto": "Esmaltes",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 5,
+   "producto": "Esmaltes",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 6,
+   "producto": "Esmaltes",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 7,
+   "producto": "Esmaltes",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 8,
+   "producto": "Esmaltes",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Esmalte sintético 1 galón Pajarito blanco brillante Soquina",
+     "url": "https://www.easy.cl/esmalte-sintetico-1-galon-pajarito-blanco-brillante-soquina-103493/p",
+     "precio": 35690,
+     "iva_incluido": true,
+     "contenido": "1 galón",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 29991.6,
+     "coincidencia": "exacta",
+     "nota": "Precio de buscador; confirmar vigente.",
+     "fecha_consulta": "2026-11-29"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 9,
+   "producto": "Pinturas de cobertura",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Pasta muro interior F-15 25 kg Tajamar",
+     "url": "https://www.easy.cl/pasta-muro-1-tineta-f-15-blanco-tajamar-1197832/p",
+     "precio": 14990,
+     "iva_incluido": true,
+     "contenido": "25 kg",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 12596.64,
+     "coincidencia": "exacta",
+     "nota": "Precio rebajado (normal $16.850).",
+     "fecha_consulta": "2026-11-29"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 10,
+   "producto": "Esmaltes",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 11,
+   "producto": "Esmaltes",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 12,
+   "producto": "Esmaltes",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 13,
+   "producto": "Esmaltes",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 14,
+   "producto": "Esmaltes",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  }
+ ]
+}

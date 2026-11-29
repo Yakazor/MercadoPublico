@@ -1,0 +1,122 @@
+{
+ "codigo": "2467-135-LE26",
+ "nombre": "ADQUISICIÓN DE MAQUINARIAS Y HERRAMIENTAS",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Segadora de césped",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 2,
+   "producto": "Sierras",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 3,
+   "producto": "Sierras",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 4,
+   "producto": "Sierras",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 5,
+   "producto": "Sierras",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 6,
+   "producto": "Sierras",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 7,
+   "producto": "Sierras",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 8,
+   "producto": "Sierras",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 9,
+   "producto": "Sierras",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 10,
+   "producto": "Sierras",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 11,
+   "producto": "Sierras",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Lima redonda 5,5 mm Husqvarna, 3 un",
+     "url": "https://www.easy.cl/lima-redonda-55-mm-3-un-1513732/p",
+     "precio": 5990,
+     "iva_incluido": true,
+     "contenido": "3 unidades",
+     "unidades_equivalentes": 3,
+     "precio_unitario_neto": 1677.87,
+     "coincidencia": "exacta",
+     "nota": "Pack de 3; precio de buscador.",
+     "fecha_consulta": "2026-11-29"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 12,
+   "producto": "Sierras",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 13,
+   "producto": "Sierras",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 14,
+   "producto": "Segadora de césped",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 15,
+   "producto": "Tubos de varilla de empuje",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 16,
+   "producto": "Sierras",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 17,
+   "producto": "Taladro de mano o empuje",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  }
+ ]
+}

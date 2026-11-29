@@ -136,6 +136,14 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-11-29 — Rutina ACTUALIZACIÓN
+
+- El radar ya había corrido a las 10:39 UTC (OK); no se disparó. Compras Ágiles al día hasta 29-11 07:38.
+- Lote: 1298355-1350-COT26 (seguridad, 1/9 con precio), 1736-883-COT26 (rampas de skate a medida, 0/4), 2467-135-LE26 (herramientas forestales, 1/17) y 3145-9-LE26 (pinturas, 2/14).
+- Evaluación: 0 GO, 6 falta precio, 4 NO GO (1298355-1350-COT26 y 2467-135-LE26 con margen negativo y cobertura parcial). Claude Log registrado. Sin ofertas ni borradores (empresa aún no habilitada).
+- 235 Compras Ágiles abiertas (230 de 2º llamado, 21 en Los Lagos).
+- Sin errores.
+
 ### 2026-11-28 — Rutina ACTUALIZACIÓN
 
 - El radar programado no corrió en 12 h; se disparó con el archivo disparador (run 46137772778, OK). Compras Ágiles al día hasta 28-11 08:00.
