@@ -20,6 +20,8 @@ usuaria al final: se resuelve antes.
 
 Lección del 24-11-2026: se prepararon dos ofertas completas con un RUT que no era de primera categoría.
 Antes de buscar precios, pedir captura de «Actividades económicas» del SII del RUT que va a ofertar.
+Desde el 29-11-2026 se oferta con la empresa: sus giros, EMT, rubros y pendientes están en
+`.claude/EMPRESA.md` (revisar ahí, sobre todo si la factura electrónica ya está activa).
 
 - [ ] Ofertar con el RUT de quien va a facturar. Ese RUT necesita: actividad de comercio de
       primera categoría **afecta a IVA** en el SII, **factura electrónica** activa y estar **hábil**
