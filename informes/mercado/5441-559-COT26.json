@@ -19,9 +19,9 @@
      "nota": "Mismo formato pero color blanco; azul acero sin precio verificable.",
      "fecha_consulta": "2026-11-28",
      "verificado": true,
-     "verificado_en": "2026-11-29",
+     "verificado_en": "2026-11-30",
      "precio_pagina": 48990.0,
-     "verificacion_pagina": "2026-11-29: la página muestra $48.990."
+     "verificacion_pagina": "2026-11-30: la página muestra $48.990."
     }
    ],
    "nota": "Color azul acero no encontrado con precio; referencia en blanco."
@@ -120,7 +120,9 @@
      "coincidencia": "equivalente",
      "nota": "Agorex 60 = pegatodo universal; precio de buscador, confirmar.",
      "fecha_consulta": "2026-11-28",
-     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-11-30: la página abrió y el precio más parecido es $17.990, no $21.590: puede haber cambiado.",
+     "verificado": false,
+     "precio_pagina": 17990.0
     }
    ],
    "nota": ""
@@ -147,7 +149,7 @@
      "coincidencia": "exacta",
      "nota": "Posible oferta puntual (normal $6.290).",
      "fecha_consulta": "2026-11-28",
-     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-11-30: la tienda respondió HTTP 404."
     },
     {
      "tienda": "Easy",
@@ -161,7 +163,9 @@
      "coincidencia": "exacta",
      "nota": "Precio de buscador; confirmar vigente.",
      "fecha_consulta": "2026-11-28",
-     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-11-30: la página abrió y el precio más parecido es $6.490, no $5.990: puede haber cambiado.",
+     "verificado": false,
+     "precio_pagina": 6490.0
     }
    ],
    "nota": ""
@@ -174,7 +178,7 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-11-29",
+  "fecha": "2026-11-30",
   "opciones": 4,
   "verificadas": 1
  }

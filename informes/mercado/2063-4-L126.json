@@ -17,7 +17,8 @@
      "precio_unitario_neto": 4613.45,
      "coincidencia": "exacta",
      "nota": "Vendido por un tercero (Equalit); precio de buscador.",
-     "fecha_consulta": "2026-11-30"
+     "fecha_consulta": "2026-11-30",
+     "verificacion_pagina": "2026-11-30: la tienda respondió HTTP 404."
     },
     {
      "tienda": "Lider",
@@ -30,7 +31,10 @@
      "precio_unitario_neto": 6126.05,
      "coincidencia": "exacta",
      "nota": "Precio rebajado (antes $8.790).",
-     "fecha_consulta": "2026-11-30"
+     "fecha_consulta": "2026-11-30",
+     "verificado": false,
+     "precio_pagina": 7690.0,
+     "verificacion_pagina": "2026-11-30: la página abrió y el precio más parecido es $7.690, no $7.290: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -50,7 +54,10 @@
      "precio_unitario_neto": 6630.25,
      "coincidencia": "exacta",
      "nota": "Precio rebajado (antes $9.490).",
-     "fecha_consulta": "2026-11-30"
+     "fecha_consulta": "2026-11-30",
+     "verificado": false,
+     "precio_pagina": 8290.0,
+     "verificacion_pagina": "2026-11-30: la página abrió y el precio más parecido es $8.290, no $7.890: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -121,5 +128,10 @@
    "opciones": [],
    "nota": "Sin precio con link verificable en esta corrida."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-11-30",
+  "opciones": 3,
+  "verificadas": 0
+ }
 }

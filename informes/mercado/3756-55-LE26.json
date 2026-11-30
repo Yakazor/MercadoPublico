@@ -80,5 +80,10 @@
    "opciones": [],
    "nota": "Juguetes por edad sin especificación de producto: no cotizable sin bases."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-11-30",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

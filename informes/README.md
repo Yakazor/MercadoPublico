@@ -16,7 +16,7 @@ Alertas: «supera monto» (la oferta total pasa el monto estimado), «faltan N p
 
 | Licitación | Rubro | Cierre | Ítems con precio | Costo neto | Oferta total (c/IVA) | Utilidad | Monto estimado | Alertas |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| [1298355-1350-COT26](presupuestos/1298355-1350-COT26.md) COMPRA DE IMPLEMENTOS DE SEGURIDAD - CENTROS DE SALUD | Seguridad, EPP, señalética y protección contra incendios | 2026-11-30 | 1/9 | $40.940 | $58.462 | $8.188 | $446.084 | faltan 8 precios, sin verificar |
+| [1298355-1350-COT26](presupuestos/1298355-1350-COT26.md) COMPRA DE IMPLEMENTOS DE SEGURIDAD - CENTROS DE SALUD | Seguridad, EPP, señalética y protección contra incendios | 2026-11-30 | 1/9 | $40.940 | $58.462 | $8.188 | $446.084 | faltan 8 precios |
 | [2974-282-COT26](presupuestos/2974-282-COT26.md) (LOGÍSTICA) ADQ. DE MOBILIARIO PARA INMUEBLE UBICADO EN COMUNA DE LAS  | Mobiliario de oficina, escolar y almacenaje | 2026-11-30 | 0/6 | $0 | $0 | $0 | $1.230.769 | faltan 6 precios |
 | [1388961-219-COT26](presupuestos/1388961-219-COT26.md) Compra de repuestos y componentes para globo de televigilancia Águila  | Repuestos, neumáticos, lubricantes y accesorios vehiculares | 2026-11-30 | 0/6 | $0 | $0 | $0 | $1.090.000 | faltan 6 precios |
 | [2859-1532-COT26](presupuestos/2859-1532-COT26.md) Adquisición de elementos de protección personal, materiales de terreno | Seguridad, EPP, señalética y protección contra incendios | 2026-11-30 | 0/18 | $0 | $0 | $0 | $1.200.000 | faltan 18 precios |

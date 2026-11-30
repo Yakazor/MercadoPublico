@@ -78,7 +78,7 @@
      "coincidencia": "exacta",
      "nota": "Pack de 3; precio de buscador.",
      "fecha_consulta": "2026-11-29",
-     "verificacion_pagina": "2026-11-29: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-11-30: la tienda respondió HTTP 404."
     }
    ],
    "nota": ""
@@ -121,7 +121,7 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-11-29",
+  "fecha": "2026-11-30",
   "opciones": 1,
   "verificadas": 0
  }
