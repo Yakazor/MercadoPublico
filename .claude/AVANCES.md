@@ -136,6 +136,14 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-11-30 — Rutina ACTUALIZACIÓN
+
+- El radar corrió a las 02:00 UTC y terminó bien, así que no se disparó. Listado de Compras Ágiles hasta el 29-11 23:00.
+- Lote: 1419475-16-COT26 (mobiliario gastronómico, 0/2 con precio), 2460-1125-COT26 (corcheteras eléctricas, 0/2), 2063-4-L126 (oficina, 2/13: resmas en Lider) y 3756-55-LE26 (juguetes, 0/13).
+- Para 2460-1125-COT26 se descartaron las grapas importadas ($34.990 la caja en Lider) porque daban un NO GO falso. Se quitaron a mano de `informes/mercado/2460-1125-COT26.json`, porque `guardar_mercado.py` conserva las opciones anteriores.
+- Evaluación: 0 GO, 5 falta precio y 6 NO GO. 2063-4-L126 supera el monto estimado. Claude Log registrado. Sin ofertas, porque la factura electrónica de la empresa sigue pendiente.
+- 189 Compras Ágiles abiertas: 174 de 2º llamado, 15 de 1er llamado y 16 en Los Lagos. Sin errores.
+
 ### 2026-11-30 — Ficha de la empresa
 
 - La usuaria compartió los datos de la empresa. Se guardó en `.claude/EMPRESA.md` lo que sirve para postular, sin RUT, nombres, correo, teléfono, domicilio, rol ni CVE (el repositorio es público). El archivo tiene categoría SII, giros, tamaño y EMT, acreditación y su renovación, 46 rubros y pendientes. Enlazado desde CLAUDE.md y POSTULAR_COMPRA_AGIL.md.
