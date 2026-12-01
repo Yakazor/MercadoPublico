@@ -139,6 +139,13 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-01 — Rutina ACTUALIZACIÓN (tarde)
+
+- **GitHub no lanzó las corridas programadas:** el radar de las 10:07 y las 18:07 UTC, y Compras Ágiles desde las 02:34 UTC. Los workflows siguen activos. Se lanzaron a mano: el radar (run 46724781102) terminó bien y Compras Ágiles (run 46721162486) seguía poniéndose al día al cerrar.
+- Lote: 3375-92-COT26 (computación, especificaciones en adjunto, 0/3), 2793-1173-COT26 (mobiliario, 0/3), 1428662-187-COT26 (juegos didácticos, Los Lagos, $260.000, 2/18) y 1376-23-LE26 (construcción, Atacama, 3/20).
+- Evaluación: 0 GO, 4 falta precio, 4 NO GO. 1428662-187-COT26 y 1376-23-LE26 dan margen neto negativo con cobertura parcial. Claude Log registrado. Sin ofertas, porque la factura electrónica sigue pendiente.
+- 148 Compras Ágiles abiertas según el listado de las 00:06: 143 de 2º llamado, 5 de 1er llamado y 19 en Los Lagos. Pruebas OK.
+
 ### 2026-12-01 — Rutina ACTUALIZACIÓN (mañana)
 
 - El radar corrió a las 04:14 UTC y terminó bien, así que no se disparó. La corrida programada de las 10:07 todavía no aparecía. Compras Ágiles quedó al día hasta el 01-12 00:06 y se detuvo por **HTTP 429** (límite de la API). GitHub se saltó varias corridas horarias.
