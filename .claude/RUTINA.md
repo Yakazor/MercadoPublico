@@ -85,8 +85,8 @@ Hay tres pedidos posibles:
    Resumen de 3–6 líneas con PushNotification: licitaciones con precios nuevos y su decisión,
    las 3 mejores oportunidades (de `informes/evaluacion/README.md`), Compras Ágiles abiertas (1er y 2º
    llamado: la empresa es EMT; `llamado` en licitaciones.json) y cualquier error. Termina con el link de la plataforma.
-   **Siempre** avisar con PushNotification que el radar quedó actualizado: es la única actualización del
-   día (pedido de la usuaria, 01-12-2026). No lanzar otras corridas fuera de esta rutina salvo que ella lo pida.
+   **Siempre** avisar con PushNotification que el radar quedó actualizado. La rutina corre dos veces al día
+   (7:59 y 15:59, hora de Chile; pedido de la usuaria, 01-12-2026).
 
 ## PRECIOS para: <códigos>
 

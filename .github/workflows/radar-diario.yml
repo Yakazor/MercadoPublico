@@ -9,7 +9,8 @@ run-name: ${{ inputs.solo_exportar && 'Publicar datos (solo exportar)' || 'Radar
 # También se puede lanzar a mano: Actions → "Radar diario de licitaciones" → Run workflow.
 on:
   schedule:
-    - cron: "7 10 * * *"
+    - cron: "7 10 * * *"   # mañana (antes de la rutina de Claude de las 7:59)
+    - cron: "7 18 * * *"   # tarde (antes de la rutina de las 15:59; 01-12-2026, pedido de la usuaria)
   # "Actualizar ahora" (rutina de Claude): un push que solo
   # cambia .github/disparar/actualizar.txt lanza la corrida sin la API de GitHub.
   push:
