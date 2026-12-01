@@ -1,0 +1,70 @@
+{
+ "codigo": "3328-1700-COT26",
+ "nombre": "RAM/MENAJE DE AREA CLINICA/REQ. Nº212551/ALIMENTACION",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Jarros",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 2,
+   "producto": "Jarros",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Jarra vidrio Tango 1,5 litros",
+     "url": "https://www.easy.cl/jarra-vidrio-tango-15-litros-1343080/p",
+     "precio": 2490,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2092.44,
+     "coincidencia": "aproximada",
+     "nota": "Tapa por confirmar (se exige con tapa); precio de buscador.",
+     "fecha_consulta": "2026-12-01"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 3,
+   "producto": "Jarros",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 4,
+   "producto": "Cubiertas y cajas de plástico",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 5,
+   "producto": "Cubiertas y cajas de plástico",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 6,
+   "producto": "Mamaderas o accesorios",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Mamadera Natural vidrio 240 ml transparente (Avent)",
+     "url": "https://www.lider.cl/ip/lactancia/mamadera-natural-vidrio-240-ml-transparente/00872068900699",
+     "precio": 17990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 15117.65,
+     "coincidencia": "equivalente",
+     "nota": "Marca Mary o equivalente; vidrio templado y medidas por confirmar. Stock para 50 unidades por confirmar.",
+     "fecha_consulta": "2026-12-01"
+    }
+   ],
+   "nota": ""
+  }
+ ]
+}

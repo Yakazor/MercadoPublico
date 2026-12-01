@@ -139,6 +139,13 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-01 — Rutina ACTUALIZACIÓN (mañana)
+
+- El radar corrió a las 04:14 UTC y terminó bien, así que no se disparó. La corrida programada de las 10:07 todavía no aparecía. Compras Ágiles quedó al día hasta el 01-12 00:06 y se detuvo por **HTTP 429** (límite de la API). GitHub se saltó varias corridas horarias.
+- Lote: 3328-1700-COT26 (menaje clínico, 2/6 con precio), 5251-1498-COT26 (impresoras 3D, 0/4), 2704-2338-COT26 (libros técnicos, 0/17) y 2064-52-COT26 (alimentos, 0/17, especificaciones en adjunto).
+- Evaluación: 0 GO, 4 falta precio, 5 NO GO. Claude Log registrado. Sin ofertas, porque la factura electrónica sigue pendiente.
+- 255 Compras Ágiles abiertas: 222 de 2º llamado, 33 de 1er llamado y 25 en Los Lagos. Pruebas OK.
+
 ### 2026-12-01 — Dos actualizaciones al día
 
 - La usuaria pidió actualizar el radar **dos veces al día** y que se le avise siempre al terminar. Primero se entendió mal como «una vez» y se corrigió.
