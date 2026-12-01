@@ -60,7 +60,7 @@
      "coincidencia": "exacta",
      "nota": "Precio de buscador; confirmar vigente.",
      "fecha_consulta": "2026-11-29",
-     "verificacion_pagina": "2026-12-01: la página abrió y el precio más parecido es $37.290, no $35.690: puede haber cambiado.",
+     "verificacion_pagina": "2026-12-01: la tienda respondió HTTP 403.",
      "verificado": false,
      "precio_pagina": 37290.0
     }
@@ -83,7 +83,7 @@
      "coincidencia": "exacta",
      "nota": "Precio rebajado (normal $16.850).",
      "fecha_consulta": "2026-11-29",
-     "verificacion_pagina": "2026-12-01: la tienda respondió HTTP 404."
+     "verificacion_pagina": "2026-12-01: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""

@@ -35,7 +35,8 @@
      "precio_unitario_neto": 10915.97,
      "coincidencia": "exacta",
      "nota": "Vendido por Lider; precio rebajado (antes $15.990).",
-     "fecha_consulta": "2026-12-01"
+     "fecha_consulta": "2026-12-01",
+     "verificacion_pagina": "2026-12-01: la tienda respondió HTTP 404."
     },
     {
      "tienda": "Lider",
@@ -48,7 +49,10 @@
      "precio_unitario_neto": 16798.32,
      "coincidencia": "aproximada",
      "nota": "Torre de madera multicolor; confirmar que sea lo pedido (podría ser tipo Jenga).",
-     "fecha_consulta": "2026-12-01"
+     "fecha_consulta": "2026-12-01",
+     "verificado": false,
+     "precio_pagina": 20990.0,
+     "verificacion_pagina": "2026-12-01: la página abrió y el precio más parecido es $20.990, no $19.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -104,7 +108,8 @@
      "precio_unitario_neto": 10915.97,
      "coincidencia": "exacta",
      "nota": "Vendido por Lider; precio rebajado (antes $15.990).",
-     "fecha_consulta": "2026-12-01"
+     "fecha_consulta": "2026-12-01",
+     "verificacion_pagina": "2026-12-01: la tienda respondió HTTP 404."
     }
    ],
    "nota": ""
@@ -151,5 +156,10 @@
    "opciones": [],
    "nota": "Sin precio con link verificable en esta corrida."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-01",
+  "opciones": 3,
+  "verificadas": 0
+ }
 }

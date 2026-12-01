@@ -47,7 +47,8 @@
      "precio_unitario_neto": 2352.94,
      "coincidencia": "exacta",
      "nota": "Precio de buscador; despacho a Atacama por confirmar.",
-     "fecha_consulta": "2026-12-01"
+     "fecha_consulta": "2026-12-01",
+     "verificacion_pagina": "2026-12-01: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -85,7 +86,10 @@
      "precio_unitario_neto": 1517.04,
      "coincidencia": "exacta",
      "nota": "Pack de 36; precio de buscador.",
-     "fecha_consulta": "2026-12-01"
+     "fecha_consulta": "2026-12-01",
+     "verificado": false,
+     "precio_pagina": 70990.0,
+     "verificacion_pagina": "2026-12-01: la página abrió y el precio más parecido es $70.990, no $64.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -105,7 +109,10 @@
      "precio_unitario_neto": 1517.04,
      "coincidencia": "exacta",
      "nota": "Pack de 36; precio de buscador.",
-     "fecha_consulta": "2026-12-01"
+     "fecha_consulta": "2026-12-01",
+     "verificado": false,
+     "precio_pagina": 70990.0,
+     "verificacion_pagina": "2026-12-01: la página abrió y el precio más parecido es $70.990, no $64.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -164,5 +171,10 @@
    "opciones": [],
    "nota": "Sin precio con link verificable en esta corrida."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-01",
+  "opciones": 3,
+  "verificadas": 0
+ }
 }
