@@ -6,6 +6,9 @@ Al cerrar cada avance: actualiza este archivo (estado, siguiente paso), haz comm
 ## Cómo trabajar en este repo
 
 - Idioma: español (código, comentarios, commits, PR y respuestas al usuario).
+- **Actualización del radar: una sola vez al día** (pedido de la usuaria, 01-12-2026). La hace la rutina
+  programada de la mañana. No lanzar corridas extra del radar ni de Compras Ágiles salvo que ella lo pida
+  ese día. **Siempre avisarle** (PushNotification + mensaje) cuando el radar quedó actualizado.
 - Ramas: `feature/api-mercadopublico` es la principal (los workflows corren ahí). Cada tarea va
   en su rama y termina con un pull request hacia la principal. `feature/ordenes-compra` y
   `feature/plataforma` ya están unidas: la próxima tarea parte de la principal al día.
@@ -135,6 +138,11 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 - [x] Radar «solo exportar» con `run-name` propio («Publicar datos»): no bloquea «Actualizar ahora»
 
 ## Bitácora
+
+### 2026-12-01 — Una actualización al día
+
+- La usuaria pidió actualizar el radar una sola vez al día y que se le avise siempre al terminar. Quedó como regla en «Cómo trabajar» y en RUTINA.md. Los workflows automáticos no se cambiaron: el radar corre a las 10:07 UTC y Compras Ágiles revisa cada hora, solo lo nuevo.
+- Antes del pedido se había lanzado una corrida extra de Compras Ágiles (run 46555928483), porque el listado llevaba unas 14 horas sin avanzar.
 
 ### 2026-11-30 — Rutina ACTUALIZACIÓN
 

@@ -83,8 +83,10 @@ Hay tres pedidos posibles:
 9. (Antes del resumen: si `compras_agiles_listado_hasta` de `<tmp>/datos/meta.json` tiene más de 24 horas, la API
    de Compras Ágiles no está respondiendo: dilo en el resumen en vez de «ninguna de 2º llamado».)
    Resumen de 3–6 líneas con PushNotification: licitaciones con precios nuevos y su decisión,
-   las 3 mejores oportunidades (de `informes/evaluacion/README.md`), Compras Ágiles abiertas de 2º
-   llamado (las únicas que puede cotizar; `llamado` en licitaciones.json) y cualquier error. Termina con el link de la plataforma.
+   las 3 mejores oportunidades (de `informes/evaluacion/README.md`), Compras Ágiles abiertas (1er y 2º
+   llamado: la empresa es EMT; `llamado` en licitaciones.json) y cualquier error. Termina con el link de la plataforma.
+   **Siempre** avisar con PushNotification que el radar quedó actualizado: es la única actualización del
+   día (pedido de la usuaria, 01-12-2026). No lanzar otras corridas fuera de esta rutina salvo que ella lo pida.
 
 ## PRECIOS para: <códigos>
 
