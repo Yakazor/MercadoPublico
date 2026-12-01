@@ -23,7 +23,11 @@
      "precio_unitario_neto": 2092.44,
      "coincidencia": "aproximada",
      "nota": "Tapa por confirmar (se exige con tapa); precio de buscador.",
-     "fecha_consulta": "2026-12-01"
+     "fecha_consulta": "2026-12-01",
+     "verificado": true,
+     "verificado_en": "2026-12-01",
+     "precio_pagina": 2490.0,
+     "verificacion_pagina": "2026-12-01: la página muestra $2.490."
     }
    ],
    "nota": ""
@@ -61,10 +65,19 @@
      "precio_unitario_neto": 15117.65,
      "coincidencia": "equivalente",
      "nota": "Marca Mary o equivalente; vidrio templado y medidas por confirmar. Stock para 50 unidades por confirmar.",
-     "fecha_consulta": "2026-12-01"
+     "fecha_consulta": "2026-12-01",
+     "verificado": true,
+     "verificado_en": "2026-12-01",
+     "precio_pagina": 17990.0,
+     "verificacion_pagina": "2026-12-01: la página muestra $17.990."
     }
    ],
    "nota": ""
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-01",
+  "opciones": 2,
+  "verificadas": 2
+ }
 }

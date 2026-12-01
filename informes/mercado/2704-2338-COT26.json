@@ -104,5 +104,10 @@
    "opciones": [],
    "nota": "Libros técnicos importados: cotizar con librería o distribuidor (por confirmar)."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-01",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

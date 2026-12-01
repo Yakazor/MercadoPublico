@@ -104,5 +104,10 @@
    "opciones": [],
    "nota": "Características en archivo adjunto; sin precio con link verificable."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-01",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

@@ -721,20 +721,20 @@
  },
  {
   "fecha": "2026-12-01",
-  "autor": "Sistema (script)",
-  "licitaciones_procesadas": "672 vigentes; 9 evaluadas; informes de 9",
-  "resultado": "0 GO, 0 con condiciones, 4 falta precio, 5 NO GO",
-  "riesgos": "1 de 2 precios son de productos aproximados (otra medida, marca o modelo).; 1 de 4 precios son de productos aproximados (otra medida, marca o modelo).; 11 de 13 ítems sin precio de mercado; 11 de 15 ítems sin precio de mercado; 12 de 14 ítems sin precio de mercado; 12 de 15 ítems sin precio de mercado; 13 de 14 ítems sin precio de mercado; 16 de 17 ítems sin precio de mercado; 17 de 18 ítems sin precio de mercado; 2 de 5 ítems sin precio de mercado; 4 de 6 ítems sin precio de mercado; Cierra en ",
-  "decisiones": "3907-15-LE26: FALTA PRECIO; 2452-30-LE26: FALTA PRECIO; 3328-1700-COT26: FALTA PRECIO; 3145-9-LE26: FALTA PRECIO; 1953-26-LE26: NO GO; 2063-4-L126: NO GO; 1218462-13-COT26: NO GO; 3000-46-LE26: NO GO; 2467-135-LE26: NO GO",
-  "recomendaciones": "- **3907-15-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 3 de 15 el margen sale de una parte del pedido. - **2452-30-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 17 líneas que faltan: con 1 de 18 el margen sale de una parte del pedido. - **3328-1700-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 4 líneas que faltan: con 2 de 6 el margen sale de una parte del pedido. - **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido."
- },
- {
-  "fecha": "2026-12-01",
   "autor": "Claude",
   "licitaciones_procesadas": "Lote del 01-12 (mañana): 3328-1700-COT26 (jarros, cajas organizadoras y mamaderas, RM, 2/6), 5251-1498-COT26 (repuestos de impresoras 3D, RM, 0/4), 2704-2338-COT26 (17 libros técnicos, Biobío, 0/17) y 2064-52-COT26 (alimentos y vasos para encuentros, O'Higgins, 0/17).",
   "resultado": "0 GO, 0 GO con condiciones, 4 falta precio, 5 NO GO. 3328-1700-COT26 queda en falta precio (33% de líneas con precio).",
   "riesgos": "El listado de Compras Ágiles se detuvo por HTTP 429 (límite de la API) y quedó al día hasta el 01-12 00:06. GitHub se saltó varias corridas horarias. Precios de resultados de búsqueda sin abrir las páginas. Las especificaciones de 2064-52-COT26 vienen en archivo adjunto.",
   "decisiones": "Sin ofertas: la factura electrónica de la empresa sigue pendiente.",
   "recomendaciones": "Hay 255 Compras Ágiles abiertas: 222 de 2º llamado, 33 de 1er llamado y 25 en Los Lagos. 3328-1700-COT26 ($2,6 M, cierra el 02-12) es menaje de tienda: falta precio para los jarros Cambro y las cajas organizadoras."
+ },
+ {
+  "fecha": "2026-12-01",
+  "autor": "Sistema (script)",
+  "licitaciones_procesadas": "672 vigentes; 9 evaluadas; informes de 9",
+  "resultado": "0 GO, 0 con condiciones, 4 falta precio, 5 NO GO",
+  "riesgos": "1 de 2 precios son de productos aproximados (otra medida, marca o modelo).; 1 de 4 precios son de productos aproximados (otra medida, marca o modelo).; 11 de 13 ítems sin precio de mercado; 11 de 15 ítems sin precio de mercado; 12 de 14 ítems sin precio de mercado; 12 de 15 ítems sin precio de mercado; 13 de 14 ítems sin precio de mercado; 16 de 17 ítems sin precio de mercado; 17 de 18 ítems sin precio de mercado; 2 de 5 ítems sin precio de mercado; 4 de 6 ítems sin precio de mercado; Cierra en ",
+  "decisiones": "3907-15-LE26: FALTA PRECIO; 2452-30-LE26: FALTA PRECIO; 3328-1700-COT26: FALTA PRECIO; 3145-9-LE26: FALTA PRECIO; 1953-26-LE26: NO GO; 2063-4-L126: NO GO; 1218462-13-COT26: NO GO; 3000-46-LE26: NO GO; 2467-135-LE26: NO GO",
+  "recomendaciones": "- **3907-15-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 3 de 15 el margen sale de una parte del pedido. - **2452-30-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 17 líneas que faltan: con 1 de 18 el margen sale de una parte del pedido. - **3328-1700-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 4 líneas que faltan: con 2 de 6 el margen sale de una parte del pedido. - **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido."
  }
 ]
