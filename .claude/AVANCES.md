@@ -159,6 +159,20 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 - Ronda 2: evaluación ✅ y selección ✅. Presupuestos ❌: el ajuste de packs cambiaba `costo_unitario_neto` y la ⭐ de explorar.py y la orden al proveedor (`datos_orden`) lo usaban como precio de tienda. Corregido: `armar_presupuesto` agrega `precio_tienda_neto`, `unidades_por_pack` y `packs`; la ⭐ usa el precio de tienda y la orden pide packs enteros al precio del pack. Prueba nueva.
 - Ronda 2, datos ❌ (99/100, por textos): se corrigieron las horas de la rutina (7:59 y 15:59) en RUTINA.md y AVANCES.md, `--maximo 4` en el paso 5b, el sondeo completo de compra-agil y el comentario de radar-diario.yml (10:07 y 18:07, 4 h). Queda pendiente, porque lo decide la usuaria: agregar `Bash(gh api:*)` y `Bash(gh workflow run:*)` a `.claude/settings.json`, donde solo quedan permisos `mcp__github__*` que ya no existen.
 
+### 2026-12-02 — Diseño acordado: bases en el PC de la usuaria (pendiente de construir)
+
+- Como el reCAPTCHA impide descargar desde GitHub, todo corre en el **PC con Windows** de la usuaria (DESKTOP-48737IG):
+  **Claude Code local** usa su Chrome (integración con Claude en Chrome), X veces al día por el Programador de tareas.
+- Carpeta `RadarBases\`: `en_curso\<AAAA-MM-DD>\<código>\` (PDF + `analisis.md`), `postuladas\`, `ganadas\`, `perdidas\`,
+  `vencidas\` (se borran a los 30 días; ganadas y perdidas se guardan siempre).
+- Cada corrida: elige ~5 licitaciones nuevas del radar → descarga anexos (pausa 1–10 s; si hay captcha, se detiene) →
+  lee los PDF (OCR si son escaneados) → `analisis.md` (requisitos, garantías, experiencia, plazos, criterios, documentos,
+  semáforo) → sube **solo el texto** a `informes/bases/<código>.md` → ordena por estado (API: adjudicación;
+  `.claude/POSTULACIONES.md`). PDF solo en el PC (repo público). Haiku para descargar, modelo mayor para leer.
+- Por defecto (si no responde): 8:30 y 16:30, 5 por corrida. Falta: instalar Git, Claude Code, Python y conectar
+  Claude en Chrome en el PC; escribir script de orden, instrucciones y tarea programada (rama nueva + PR).
+- La rama `bases` (carpetas de 5 licitaciones) quedó de una prueba anterior: con este diseño no se usa.
+
 ### 2026-12-02 — Investigación: bot que lea las bases (solo investigación, sin bot)
 
 - Pedido: ¿un bot que entre a cada licitación, baje las bases y vea si es factible? La usuaria pidió **no crear
