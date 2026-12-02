@@ -1,10 +1,11 @@
-name: Prueba descargar bases
+name: Investigación bases (sondeo)
 
-# PRUEBA (rama prueba/descargar-bases): ¿GitHub puede descargar solo los adjuntos de la ficha?
+# INVESTIGACIÓN (rama prueba/descargar-bases, ver bot/README.md): corre solo cuando cambia el sondeo.
 # Deja todo (HTML, archivos y resumen) como artefacto de la corrida. No escribe en el repositorio.
 on:
   push:
     branches: [prueba/descargar-bases]
+    paths: [bot/sondeo_bases.py]
 
 jobs:
   prueba:
@@ -24,7 +25,7 @@ jobs:
           MP_TICKET: ${{ secrets.MP_TICKET }}
           MP_TICKET_COMPRA_AGIL: ${{ secrets.MP_TICKET_COMPRA_AGIL }}
         run: |
-          python scripts/descargar_bases.py --salida bases_prueba \
+          python bot/sondeo_bases.py --salida bases_prueba \
             5574-15-LP26 1398-47-LE26
           ls -laR bases_prueba | head -80
       - uses: actions/upload-artifact@v6
