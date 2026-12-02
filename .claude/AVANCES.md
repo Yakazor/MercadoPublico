@@ -139,6 +139,16 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-02 — Investigación: bot que lea las bases (solo investigación, sin bot)
+
+- Pedido: ¿un bot que entre a cada licitación, baje las bases y vea si es factible? La usuaria pidió **no crear
+  ningún bot** y dejar lo descubierto en una carpeta `bot/`: rama `prueba/descargar-bases`, `bot/README.md`.
+- Hallazgos: la página «Ver anexos» pide un token de **Google reCAPTCHA Enterprise** (no se elude: no hay
+  descarga automática permitida); OCDS (`api.mercadopublico.cl/APISOCDS/OCDS/tender/{código}`) no trae documentos
+  pero sí `bids`/`tenderers` de las adjudicadas (sirve para competencia); la API v2 de Compra Ágil trae
+  `documentos` (id y nombre) sin ruta de descarga; la ficha de Compra Ágil da 403 a un programa. n8n no cambia
+  nada (los mismos bloqueos). OCR factible con ocrmypdf una vez que se tengan los PDF.
+
 ### 2026-12-02 — Propuesta rehecha: aseo (2785-964) y librería (1481-35), con IVA recuperable
 
 - A pedido de la usuaria («revisa todo nuevamente… siempre con el objetivo de obtener el mejor margen»), se cotizaron completas. 2785-964-COT26 quedó con 16 de 17 líneas con precio y 1481-35-COT26 con 11 de 14.
