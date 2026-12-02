@@ -78,7 +78,7 @@
      "coincidencia": "exacta",
      "nota": "Precio de buscador; confirmar vigente.",
      "fecha_consulta": "2026-12-02",
-     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
     }
    ],
    "nota": ""

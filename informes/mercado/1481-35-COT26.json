@@ -17,7 +17,11 @@
      "precio_unitario_neto": 8142.86,
      "coincidencia": "exacta",
      "nota": "",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 9690.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $9.690."
     }
    ],
    "nota": ""
@@ -43,7 +47,11 @@
      "precio_unitario_neto": 15882.35,
      "coincidencia": "aproximada",
      "nota": "Confirmar pinza incluida; vendedor Music Chile.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 18900.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $18.900."
     }
    ],
    "nota": ""
@@ -63,7 +71,11 @@
      "precio_unitario_neto": 20327.73,
      "coincidencia": "exacta",
      "nota": "Stock para 15 por confirmar.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 24190.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $24.190."
     },
     {
      "tienda": "Lider",
@@ -76,7 +88,11 @@
      "precio_unitario_neto": 21000.0,
      "coincidencia": "exacta",
      "nota": "",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 25490.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $25.490."
     }
    ],
    "nota": ""
@@ -96,7 +112,10 @@
      "precio_unitario_neto": 13436.97,
      "coincidencia": "equivalente",
      "nota": "Piden UK Time acero 9,5 m x 10 cm negra o similar.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": false,
+     "precio_pagina": 18990.0,
+     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $18.990, no $15.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -116,7 +135,11 @@
      "precio_unitario_neto": 27722.69,
      "coincidencia": "exacta",
      "nota": "Vendedor DeporteMania.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 32990.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $32.990."
     }
    ],
    "nota": ""
@@ -136,7 +159,8 @@
      "precio_unitario_neto": 252092.44,
      "coincidencia": "aproximada",
      "nota": "Funda aparte: Easy funda Chamo Deportes $28.990 (sumar). Confirmar terciado 18 mm.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
     }
    ],
    "nota": ""
@@ -156,7 +180,11 @@
      "precio_unitario_neto": 42008.4,
      "coincidencia": "exacta",
      "nota": "Marketplace (New Horizons): confirmar original.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 49990.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $49.990."
     },
     {
      "tienda": "Paris",
@@ -173,7 +201,7 @@
      "verificado": true,
      "verificado_en": "2026-12-02",
      "precio_pagina": 59990.0,
-     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-02: la página muestra $59.990."
     }
    ],
    "nota": ""
@@ -205,7 +233,11 @@
      "precio_unitario_neto": 8277.31,
      "coincidencia": "aproximada",
      "nota": "Piden Aristos Ilustrado (no Junior); stock para 50 por confirmar.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 9850.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $9.850."
     }
    ],
    "nota": ""
@@ -225,7 +257,11 @@
      "precio_unitario_neto": 19656.3,
      "coincidencia": "aproximada",
      "nota": "3x3 m (piden 3x4 con trípodes): confirmar soportes.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 23391.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $23.391."
     }
    ],
    "nota": ""
@@ -245,7 +281,8 @@
      "precio_unitario_neto": 11756.3,
      "coincidencia": "equivalente",
      "nota": "Marca Falomir por confirmar.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
     }
    ],
    "nota": ""
@@ -265,7 +302,11 @@
      "precio_unitario_neto": 10915.97,
      "coincidencia": "aproximada",
      "nota": "39x39 (piden 40x40).",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 12990.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $12.990."
     },
     {
      "tienda": "Paris",
@@ -278,7 +319,11 @@
      "precio_unitario_neto": 30243.7,
      "coincidencia": "exacta",
      "nota": "Vendedor Ragnar Chile.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 35990.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $35.990."
     }
    ],
    "nota": ""
@@ -286,7 +331,7 @@
  ],
  "verificacion_paginas": {
   "fecha": "2026-12-02",
-  "opciones": 2,
-  "verificadas": 2
+  "opciones": 14,
+  "verificadas": 11
  }
 }

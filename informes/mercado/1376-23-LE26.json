@@ -48,7 +48,7 @@
      "coincidencia": "exacta",
      "nota": "Precio de buscador; despacho a Atacama por confirmar.",
      "fecha_consulta": "2026-12-01",
-     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 403.",
+     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $3.190, no $2.800: puede haber cambiado.",
      "verificado": false,
      "precio_pagina": 3190.0
     }
