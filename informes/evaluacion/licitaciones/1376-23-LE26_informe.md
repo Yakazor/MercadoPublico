@@ -15,19 +15,18 @@
 | Concepto | Monto (neto) |
 |---|---:|
 | Costos directos (mercadería a precio de tienda) | $292.880 |
-| IVA de las compras (sin crédito fiscal) | $55.647 |
 | Logística (despacho 9 %, zona lejana) | $26.359 |
 | Horas hombre (12 h × $6.000) | $72.000 |
 | Garantía de fiel cumplimiento | $0 |
 | Costo financiero (30 días hasta el pago) | $5.228 |
 | Subcontratación | $0 |
-| **Costo total** | **$452.115** |
-| Ingreso (oferta sugerida) | $439.145 |
-| **Margen bruto** | $90.617 (21 %) |
-| **Margen neto** | $-12.970 (-3 %) |
-| Rentabilidad sobre costos | -3 % |
-| Punto de equilibrio (oferta mínima con IVA) | $538.017 |
-| Oferta sugerida con IVA | $522.582 |
+| **Costo total** | **$396.468** |
+| Ingreso (oferta sugerida) | $369.029 |
+| **Margen bruto** | $76.149 (21 %) |
+| **Margen neto** | $-27.438 (-7 %) |
+| Rentabilidad sobre costos | -7 % |
+| Punto de equilibrio (oferta mínima con IVA) | $471.796 |
+| Oferta sugerida con IVA | $439.145 |
 
 **Riesgos financieros:** 17 de 20 ítems sin precio de mercado: el costo real es mayor.; La mayoría de los precios no está verificada en la página de la tienda.; Sin monto estimado publicado: no hay una referencia precisa de OC con qué comparar la oferta; el tipo LE admite hasta 1.000 UTM ($72.151.000)..
 

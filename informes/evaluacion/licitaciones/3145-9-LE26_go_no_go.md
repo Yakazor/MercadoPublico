@@ -8,8 +8,8 @@
 | Cliente | FUERZA AEREA DE CHILE COMANDO LOGISTICO |
 | Monto estimado | — |
 | Fecha de cierre | 2026-12-07 18:00 |
-| Oferta sugerida (c/IVA) | $1.091.683 |
-| Margen esperado | 5 % neto · 21 % bruto ($41.960 neto) |
+| Oferta sugerida (c/IVA) | $917.381 |
+| Margen esperado | 2 % neto · 21 % bruto ($11.735 neto) |
 | Riesgo general | Medio |
 | Complejidad | Media |
 | Factibilidad operativa | Baja |
@@ -25,4 +25,4 @@
 
 - Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido.
 
-Costo total estimado $875.421 neto; punto de equilibrio $1.041.751 con IVA (oferta mínima que cubre todos los costos).
+Costo total estimado $759.173 neto; punto de equilibrio $903.416 con IVA (oferta mínima que cubre todos los costos).

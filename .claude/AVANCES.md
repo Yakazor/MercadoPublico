@@ -139,6 +139,15 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-02 — Propuesta rehecha: aseo (2785-964) y librería (1481-35), con IVA recuperable
+
+- A pedido de la usuaria («revisa todo nuevamente… siempre con el objetivo de obtener el mejor margen»), se cotizaron completas. 2785-964-COT26 quedó con 16 de 17 líneas con precio y 1481-35-COT26 con 11 de 14.
+- **`evaluacion.recupera_iva_compras: true`** en config.yaml: con la empresa (1ª categoría, afecta a IVA) el IVA de las compras es crédito fiscal. Antes se contaba como costo, como persona natural, y eso inflaba los costos un 19 %.
+- Resultado:
+  - **1481-35-COT26** ($3 M) es NO GO firme. Sin el Shure SM58 original ×5, los audífonos Samson y los cables XLR, el costo ya es de $2,27 M neto. Con el Shure (~$160.000 c/u) pasa los $3 M con IVA.
+  - **2785-964-COT26** ($797.000) queda en el límite. El costo neto es de $745.000 con los productos «exactos». Con el protector solar más barato bajaría a ~$683.000, y el máximo neto es de $670.000. Los perfumes (~$232.000 neto) son los que la hunden. Solo sería viable con perfumes «similares» a ≤ $5.000 c/u, sin precio confirmado.
+- Lección: en compras con muchas líneas de marca, calcular primero el piso de costo de las líneas caras (perfumes, micrófonos, taca taca) antes de cotizar todo.
+
 ### 2026-12-02 — Márgenes absurdos (-975 %) por cobertura baja: corregido
 
 - La usuaria vio en «Mejores oportunidades» NO GO con -975 %, -44 % y -12 %. Había dos causas:

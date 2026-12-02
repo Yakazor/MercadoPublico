@@ -15,19 +15,18 @@
 | Concepto | Monto (neto) |
 |---|---:|
 | Costos directos (mercadería a precio de tienda) | $37.773 |
-| IVA de las compras (sin crédito fiscal) | $7.177 |
 | Logística (despacho 9 %, zona lejana) | $3.400 |
 | Horas hombre (11.75 h × $6.000) | $70.500 |
 | Garantía de fiel cumplimiento | $0 |
 | Costo financiero (30 días hasta el pago) | $674 |
 | Subcontratación | $0 |
-| **Costo total** | **$119.524** |
-| Ingreso (oferta sugerida) | $56.637 |
-| **Margen bruto** | $11.687 (21 %) |
-| **Margen neto** | $-62.887 (-111 %) |
-| Rentabilidad sobre costos | -53 % |
-| Punto de equilibrio (oferta mínima con IVA) | $142.233 |
-| Oferta sugerida con IVA y despacho | $67.398 |
+| **Costo total** | **$112.347** |
+| Ingreso (oferta sugerida) | $47.594 |
+| **Margen bruto** | $9.821 (21 %) |
+| **Margen neto** | $-64.753 (-136 %) |
+| Rentabilidad sobre costos | -58 % |
+| Punto de equilibrio (oferta mínima con IVA) | $133.693 |
+| Oferta sugerida con IVA y despacho | $56.637 |
 
 **Riesgos financieros:** 18 de 19 ítems sin precio de mercado: el costo real es mayor.; La mayoría de los precios no está verificada en la página de la tienda..
 

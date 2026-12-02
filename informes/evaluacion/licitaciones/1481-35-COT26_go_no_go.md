@@ -1,6 +1,6 @@
 # GO / NO GO: 1481-35-COT26
 
-## Resultado: ⚪ FALTA PRECIO
+## Resultado: 🔴 NO GO
 
 | Indicador | Valor |
 |---|---|
@@ -8,21 +8,18 @@
 | Cliente | Departamento Provincial Educación Elqui |
 | Monto estimado | $3.000.000 |
 | Fecha de cierre | 2026-12-05 05:28 |
-| Oferta sugerida (c/IVA) | $299.820 |
-| Margen esperado | -12 % neto · 21 % bruto ($-29.133 neto) |
-| Riesgo general | Medio |
+| Oferta sugerida (c/IVA) | $3.247.123 |
+| Margen esperado | 10 % neto · 21 % bruto ($266.498 neto) |
+| Riesgo general | Alto |
 | Complejidad | Media |
-| Factibilidad operativa | Baja |
-| Factibilidad financiera | Baja |
+| Factibilidad operativa | Media |
+| Factibilidad financiera | Media |
 | Factibilidad de plazos | Media |
-| Probabilidad de adjudicación | 50% (estimación heurística) |
+| Probabilidad de adjudicación | 5% (estimación heurística) |
 
 ## Por qué
 
-- Hay precio para 7% de las líneas (mínimo 80%): todavía no se puede decidir.
+- La oferta supera el monto estimado del organismo.
+- Calculado con precio para 11 de 14 líneas: con todas, el costo y la oferta serían mayores.
 
-## Condiciones para postular
-
-- Conseguir precio de las 13 líneas que faltan: con 1 de 14 el margen sale de una parte del pedido.
-
-Costo total estimado $281.082 neto; punto de equilibrio $334.488 con IVA (oferta mínima que cubre todos los costos).
+Costo total estimado $2.462.177 neto; punto de equilibrio $2.929.990 con IVA (oferta mínima que cubre todos los costos).

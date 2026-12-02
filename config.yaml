@@ -1722,7 +1722,7 @@ evaluacion:
   # ¿Recuperas el IVA de tus compras como crédito fiscal (giro con IVA y facturas a tu nombre)?
   # Si no, el IVA de la compra es costo y el de la venta se paga entero al SII: costos y ofertas
   # se calculan sobre el precio con IVA.
-  recupera_iva_compras: false
+  recupera_iva_compras: true   # 02-12-2026: se postula con la empresa (1ª categoría, afecta a IVA)
   # Bajo este % de líneas con precio no hay decisión: ⚪ FALTA PRECIO (el margen saldría de una parte del pedido).
   cobertura_minima: 0.8
   # Sin monto estimado publicado, el techo es lo que el Estado pagó en OC parecidas: NO GO si la oferta de esas
