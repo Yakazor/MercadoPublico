@@ -85,6 +85,8 @@ Hay tres pedidos posibles:
    Resumen de 3–6 líneas con PushNotification: licitaciones con precios nuevos y su decisión,
    las 3 mejores oportunidades (de `informes/evaluacion/README.md`), Compras Ágiles abiertas (1er y 2º
    llamado: la empresa es EMT; `llamado` en licitaciones.json) y cualquier error. Termina con el link de la plataforma.
+   Cobertura: no te quedes con 1–2 líneas por compra. En las Compras Ágiles del lote busca precio para todas
+   las líneas que se vendan en tiendas (Lider primero, luego otras), y anota en el resumen cuántas quedaron.
    En las mejores oportunidades, destacar primero las Compras Ágiles abiertas de **hasta $200.000**
    (`compra_agil.monto_recomendado_partir`): es el monto con que la usuaria quiere partir. No filtra el radar.
    **Siempre** avisar con PushNotification que el radar quedó actualizado. La rutina corre dos veces al día

@@ -4,7 +4,7 @@ import streamlit as st
 
 import comun
 import estilo
-from radar.evaluacion import CONDICIONADO, GO
+from radar.evaluacion import CONDICIONADO, GO, SUPUESTOS
 from radar.plataforma import es_compra_agil, ranking
 
 
@@ -44,8 +44,12 @@ def pagina() -> None:
         st.info("Todavía no hay licitaciones abiertas con precios. Activa «Estimar con OC del Estado» en "
                 "⚙️ Supuestos o ingresa cotizaciones en Evaluación.")
     else:
-        datos = {l["codigo"]: [("Margen neto", f"{(e.margenes['neto_pct'] or 0) * 100:.0f} %"),
-                               ("Oferta c/IVA", estilo.monto_corto(e.ingresos["oferta_total"])),
+        # Con pocas líneas con precio el margen y la oferta salen de una parte del pedido: no se muestran.
+        parcial = {l["codigo"]: e.cobertura < SUPUESTOS["cobertura_minima"] for l, _, e in top}
+        datos = {l["codigo"]: [("Margen neto", "faltan precios" if parcial[l["codigo"]]
+                                else f"{(e.margenes['neto_pct'] or 0) * 100:.0f} %"),
+                               ("Oferta c/IVA", f"{e.cobertura:.0%} cotizado" if parcial[l["codigo"]]
+                                else estilo.monto_corto(e.ingresos["oferta_total"])),
                                ("Cierre", comun.dias_texto(l.get("dias_restantes")))] for l, _, e in top}
         elegida = estilo.grilla([l for l, _, _ in top], prep, {l["codigo"]: e.decision for l, _, e in top},
                                 "top", boton="Ver evaluación", datos=datos)

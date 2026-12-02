@@ -57,6 +57,14 @@ def test_con_precio_para_menos_del_80_por_ciento_de_las_lineas_falta_precio():
     assert evaluar(_lic(), _presupuesto(lineas=4, con_precio=2), {"cobertura_minima": 0.5}).decision != FALTA_PRECIO
 
 
+
+def test_con_una_linea_de_doce_el_margen_negativo_no_es_no_go():
+    # 02-12-2026: 1 de 12 líneas con precio barato daba NO GO con -975 % (horas y despacho por 12 líneas,
+    # oferta por una). Con cobertura bajo el mínimo es FALTA PRECIO, salvo que ya pase el monto.
+    ev = evaluar(_lic(monto_estimado=1_440_000), _presupuesto(precio=6_000, cantidad=1, lineas=12, con_precio=1))
+    assert ev.margenes["neto"] < 0
+    assert ev.decision == FALTA_PRECIO
+
 def _con_referencia(ref, lineas=2, con_ref=2, ordenes=12, p25=None, p75=None, cantidad=100):
     """Líneas a $10.000 neto de tienda; las primeras `con_ref` con referencia OC (precisa por defecto:
     12 órdenes y p25–p75 a ±10 % de la mediana)."""

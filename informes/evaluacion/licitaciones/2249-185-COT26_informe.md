@@ -1,6 +1,6 @@
 # Informe ejecutivo: MATERIALES DE FERRETERÍA PARA REMODELACIÓN DE OFICINA -- E102RT9
 
-**🔴 NO RECOMENDADA** · 🔴 NO GO
+**⚪ SIN DECISIÓN: FALTAN PRECIOS** · ⚪ FALTA PRECIO
 
 ## Resumen general
 
@@ -60,7 +60,10 @@ Prioridad: los que cubren más líneas primero. Riesgo: precios al detalle; pedi
 
 ## Conclusión ejecutiva
 
-**🔴 NO RECOMENDADA.** Con los costos indirectos el margen neto es negativo. Calculado con precio para 1 de 12 líneas: con todas, el costo y la oferta serían mayores.
+**⚪ SIN DECISIÓN: FALTAN PRECIOS.** Hay precio para 8% de las líneas (mínimo 80%): todavía no se puede decidir.
+
+Condiciones:
+- Conseguir precio de las 11 líneas que faltan: con 1 de 12 el margen sale de una parte del pedido.
 
 ## Supuestos
 

@@ -228,7 +228,9 @@ def evaluar(lic: dict, p: dict, supuestos: dict | None = None) -> Evaluacion:
         razones.append("Todo lo que se compra exige registro ISP.")
     if con_precio == 0:
         razones.append("Ningún ítem tiene precio de mercado: no se puede estimar el costo.")
-    if con_precio and margen_neto < 0:
+    if con_precio and margen_neto < 0 and cobertura >= s["cobertura_minima"]:
+        # Con pocas líneas con precio no vale: las horas y el despacho se cargan por todas las líneas, pero
+        # la oferta solo suma las que tienen precio (02-12-2026 salía -975 % con 1 de 12). Eso es FALTA PRECIO.
         razones.append("Con los costos indirectos el margen neto es negativo.")
     if monto and oferta_total > monto:
         # Ofertar sobre el presupuesto del organismo casi nunca se adjudica (y sin crédito fiscal

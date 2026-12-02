@@ -1,6 +1,6 @@
 # Informe ejecutivo: SDA 6690 UTILES DE ASEO Y PRESENTACIÓN PERSONAL CONVENIO COMUNIDAD CRECE
 
-**🔴 NO RECOMENDADA** · 🔴 NO GO
+**⚪ SIN DECISIÓN: FALTAN PRECIOS** · ⚪ FALTA PRECIO
 
 ## Resumen general
 
@@ -60,7 +60,10 @@ Prioridad: los que cubren más líneas primero. Riesgo: precios al detalle; pedi
 
 ## Conclusión ejecutiva
 
-**🔴 NO RECOMENDADA.** Con los costos indirectos el margen neto es negativo. Calculado con precio para 2 de 17 líneas: con todas, el costo y la oferta serían mayores.
+**⚪ SIN DECISIÓN: FALTAN PRECIOS.** Hay precio para 12% de las líneas (mínimo 80%): todavía no se puede decidir.
+
+Condiciones:
+- Conseguir precio de las 15 líneas que faltan: con 2 de 17 el margen sale de una parte del pedido.
 
 ## Supuestos
 

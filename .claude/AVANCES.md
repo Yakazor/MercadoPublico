@@ -139,6 +139,14 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-02 — Márgenes absurdos (-975 %) por cobertura baja: corregido
+
+- La usuaria vio en «Mejores oportunidades» NO GO con -975 %, -44 % y -12 %. Había dos causas:
+  1. **Búsqueda insuficiente:** 1 de 12, 2 de 17 y 1 de 14 líneas con precio.
+  2. **Error de cálculo:** las horas y el despacho se cargan por todas las líneas, pero la oferta solo suma las líneas con precio. Eso daba NO GO por «margen negativo» aunque faltaran casi todos los precios.
+- Arreglo en `src/radar/evaluacion.py`: el margen negativo solo da NO GO con cobertura ≥ `cobertura_minima` (80 %). Bajo eso queda FALTA PRECIO, salvo que la oferta ya supere el monto o el techo, porque ese NO GO sigue en pie. En `plataforma/inicio.py`, las tarjetas con cobertura baja muestran «faltan precios» y el % cotizado en vez de margen y oferta. Se agregó una prueba de regresión.
+- Lección para la rutina: no basta con 1 o 2 líneas por compra. Hay que buscar más líneas de las Compras Ágiles del lote, sobre todo las de hasta $200.000, antes de dar una decisión.
+
 ### 2026-12-02 — Monto para partir: recomendación, no filtro
 
 - Primero se puso un tope de $200.000 que filtraba la rutina y la plataforma. La usuaria aclaró que quiere **ver todas** las Compras Ágiles de 1er y 2º llamado, de cualquier monto, y que se le **recomiende** según el monto con que quiere partir. Se revirtió el filtro: el código, las pruebas y la plataforma quedan como antes. Ahora solo queda `compra_agil.monto_recomendado_partir: 200000` en config.yaml, que no filtra nada, más la regla en EMPRESA.md y RUTINA.md: destacar primero las de hasta $200.000.

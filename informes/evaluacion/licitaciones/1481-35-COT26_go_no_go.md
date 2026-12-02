@@ -1,6 +1,6 @@
 # GO / NO GO: 1481-35-COT26
 
-## Resultado: 🔴 NO GO
+## Resultado: ⚪ FALTA PRECIO
 
 | Indicador | Valor |
 |---|---|
@@ -19,7 +19,10 @@
 
 ## Por qué
 
-- Con los costos indirectos el margen neto es negativo.
-- Calculado con precio para 1 de 14 líneas: con todas, el costo y la oferta serían mayores.
+- Hay precio para 7% de las líneas (mínimo 80%): todavía no se puede decidir.
+
+## Condiciones para postular
+
+- Conseguir precio de las 13 líneas que faltan: con 1 de 14 el margen sale de una parte del pedido.
 
 Costo total estimado $281.082 neto; punto de equilibrio $334.488 con IVA (oferta mínima que cubre todos los costos).
