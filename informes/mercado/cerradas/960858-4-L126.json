@@ -1,0 +1,47 @@
+{
+ "codigo": "960858-4-L126",
+ "nombre": "ADQUISICIÓN DE LIBROS Y MATERIAL DE ENSEÑANZA PARA ESCUELA MIGUEL HUENTELEN DE COLLIPULLI",
+ "fecha_consulta": "2026-10-18",
+ "verificacion": "Precios tomados de resultados de búsqueda; GitHub los verifica abriendo cada página.",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Libros de actividades de lectura",
+   "consulta": "-",
+   "opciones": [],
+   "nota": "Libros según bases; sin detalle."
+  },
+  {
+   "linea": 2,
+   "producto": "Cartulina metálica",
+   "consulta": "cartulina metálica pliego precio Chile",
+   "opciones": [
+    {
+     "tienda": "Falabella (Zumba SPA)",
+     "producto_mercado": "Cartulina metálica ArteColor 10 pliegos",
+     "url": "https://www.falabella.com/falabella-cl/shop/pliego-de-cartulina",
+     "precio": 3490,
+     "iva_incluido": true,
+     "contenido": "10 pliegos",
+     "unidades_equivalentes": 10,
+     "precio_unitario_neto": 293.28,
+     "coincidencia": "aproximada",
+     "verificado": true,
+     "nota": "Unidad asumida = 1 pliego; tamaño no confirmado",
+     "fecha_consulta": "2026-10-18",
+     "verificado_en": "2026-11-10",
+     "precio_pagina": 3490.0,
+     "verificacion_pagina": "2026-11-10: la página muestra $3.490.",
+     "descartado": true,
+     "motivo_descarte": "La línea es «material de enseñanza y oficina según detalle en bases» (71 unidades no definidas): una cartulina metálica no representa la línea."
+    }
+   ],
+   "nota": "Auditoría 2026-10-21: revisar en el anexo de las bases el listado de materiales y sus cantidades (la línea 1, libros, también está según bases)."
+  }
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-11-10",
+  "opciones": 1,
+  "verificadas": 1
+ }
+}

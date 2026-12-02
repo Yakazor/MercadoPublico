@@ -1,0 +1,83 @@
+{
+ "codigo": "1298355-1350-COT26",
+ "nombre": "COMPRA DE IMPLEMENTOS DE SEGURIDAD - CENTROS DE SALUD ",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Estuches o bolsas de primeros auxilios para los servicios médicos de urgencias o accesorios",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 2,
+   "producto": "Estuches o bolsas de primeros auxilios para los servicios médicos de urgencias o accesorios",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 3,
+   "producto": "Estuches o bolsas de primeros auxilios para los servicios médicos de urgencias o accesorios",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 4,
+   "producto": "Extintores",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 5,
+   "producto": "Extintores",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 6,
+   "producto": "Extintores",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Extintor PQS 75% 6 kilos ChileFire",
+     "url": "https://www.paris.cl/extintor-pqs-75percent-6-kilos-chilefire-MK3KLKKAV7.html",
+     "precio": 38990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 32764.71,
+     "coincidencia": "equivalente",
+     "nota": "Certificación DS44 por confirmar; precio de buscador.",
+     "fecha_consulta": "2026-11-29",
+     "verificacion_pagina": "2026-11-30: la página muestra $38.990.",
+     "verificado": true,
+     "verificado_en": "2026-11-30",
+     "precio_pagina": 38990.0
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 7,
+   "producto": "Cartel de ilustración",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 8,
+   "producto": "Cartel de ilustración",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 9,
+   "producto": "Cartel de ilustración",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  }
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-11-30",
+  "opciones": 1,
+  "verificadas": 1
+ }
+}

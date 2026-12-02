@@ -1,0 +1,80 @@
+name: Verificar precios e informes PDF
+
+# Cada vez que cambian los precios de mercado o los presupuestos (la rutina de Claude
+# los sube a informes/), GitHub abre la página de cada tienda para verificar el precio
+# (el entorno de Claude no puede abrir sitios .cl), rehace los presupuestos con esa
+# verificación y regenera los PDF de informes/pdf/. El push que hace este workflow
+# usa GITHUB_TOKEN, así que no vuelve a dispararlo.
+on:
+  push:
+    paths:
+      - "informes/mercado/**"
+      - "informes/presupuestos/*.md"
+      - "informes/grupos_licitaciones.md"
+      - "informes/README.md"
+      - "scripts/verificar_precios.py"
+      - "scripts/informes_pdf.py"
+      - "scripts/evaluar_licitaciones.py"
+      - "src/radar/evaluacion.py"
+  workflow_dispatch:
+
+concurrency:
+  group: informes
+  cancel-in-progress: false
+
+jobs:
+  informes:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 120
+    steps:
+      # La punta de la rama, no el commit que disparó: si otra corrida ya guardó informes,
+      # se parte de ellos y no hay conflictos al guardar.
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+
+      # Solo las licitaciones abiertas: las cerradas se archivan en informes/mercado/cerradas/ (antes cada
+      # corrida verificaba y reescribía también las ~175 cerradas: 379 archivos al día).
+      - name: Verificar precios en las páginas de las tiendas
+        run: |
+          git clone -q --depth 1 --branch datos "https://github.com/${{ github.repository }}.git" "$RUNNER_TEMP/datos"
+          python scripts/verificar_precios.py --licitaciones "$RUNNER_TEMP/datos/licitaciones.json"
+
+      - name: Presupuestos con la verificación
+        run: |
+          python scripts/presupuesto.py --items "$RUNNER_TEMP/datos/items.json" \
+            --licitaciones "$RUNNER_TEMP/datos/licitaciones.json"
+
+      # Evaluación comercial (Excel, informes ejecutivos, GO / NO GO y correos a proveedores)
+      # con los mismos datos y precios recién verificados.
+      - name: Evaluación comercial
+        run: |
+          python scripts/evaluar_licitaciones.py --items "$RUNNER_TEMP/datos/items.json" \
+            --licitaciones "$RUNNER_TEMP/datos/licitaciones.json"
+
+      - name: Informes en PDF
+        run: python scripts/informes_pdf.py
+
+      - name: Guardar informes
+        run: |
+          # La identidad va en la config (no con -c) porque el rebase del pull también crea commits.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add informes
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -q -m "Informes: precios verificados en las tiendas y PDF actualizados"
+          for i in 1 2 3; do
+            # Los informes son generados: ante un conflicto gana la versión de esta corrida.
+            git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          exit 1

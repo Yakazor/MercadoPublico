@@ -1,0 +1,41 @@
+{
+ "codigo": "5178-5766-COT26",
+ "nombre": "INSUMOS DE LABORATORIO/ SP 1078074/NG ",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Reactivos o soluciones químicos",
+   "opciones": [],
+   "nota": "Insumo de laboratorio de reproducción asistida: no cotizable en retail."
+  },
+  {
+   "linea": 2,
+   "producto": "Reactivos o soluciones químicos",
+   "opciones": [],
+   "nota": "Insumo de laboratorio de reproducción asistida: no cotizable en retail."
+  },
+  {
+   "linea": 3,
+   "producto": "Reactivos o soluciones químicos",
+   "opciones": [],
+   "nota": "Insumo de laboratorio de reproducción asistida: no cotizable en retail."
+  },
+  {
+   "linea": 4,
+   "producto": "Reactivos o soluciones químicos",
+   "opciones": [],
+   "nota": "Insumo de laboratorio de reproducción asistida: no cotizable en retail."
+  },
+  {
+   "linea": 5,
+   "producto": "Reactivos o soluciones químicos",
+   "opciones": [],
+   "nota": "Insumo de laboratorio de reproducción asistida: no cotizable en retail."
+  }
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-02",
+  "opciones": 0,
+  "verificadas": 0
+ }
+}

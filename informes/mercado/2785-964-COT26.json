@@ -1,0 +1,425 @@
+{
+ "codigo": "2785-964-COT26",
+ "nombre": "SDA 6690 UTILES DE ASEO Y PRESENTACIÓN PERSONAL CONVENIO COMUNIDAD CRECE",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Pasta de dientes",
+   "opciones": [
+    {
+     "tienda": "Salcobrand",
+     "producto_mercado": "Pack pasta dental Pepsodent Triple+ 3x90 g",
+     "url": "https://salcobrand.cl/products/pack-pasta-dental-pepsodent-triple-mas",
+     "precio": 4399,
+     "iva_incluido": true,
+     "contenido": "3x90 g",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 3696.64,
+     "coincidencia": "exacta",
+     "nota": "Precio farmacia internet.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 4399.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $4.399."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 2,
+   "producto": "Cepillos de dientes",
+   "opciones": [
+    {
+     "tienda": "Salcobrand",
+     "producto_mercado": "Cepillo de dientes Colgate Twister medio 3 unidades",
+     "url": "https://salcobrand.cl/products/cepillo-de-dientes-colgate-twister-medio-3-unidades",
+     "precio": 4899,
+     "iva_incluido": true,
+     "contenido": "3 unidades",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 4116.81,
+     "coincidencia": "exacta",
+     "nota": "Precio farmacia internet.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 4899.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $4.899."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 3,
+   "producto": "Desodorantes",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Nivea Deo spray AP Black & White Pure 150 ml",
+     "url": "https://www.lider.cl/ip/higiene-personal/nivea-deo-deo-spray-ap-black-white-pure-150ml/00400590003660",
+     "precio": 2990,
+     "iva_incluido": true,
+     "contenido": "150 ml",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2512.61,
+     "coincidencia": "equivalente",
+     "nota": "Variante Pure (piden Invisible hombre); misma línea Black & White.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": false,
+     "precio_pagina": 3249.0,
+     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $3.249, no $2.990: puede haber cambiado."
+    },
+    {
+     "tienda": "Salcobrand",
+     "producto_mercado": "Desodorante spray Nivea Men Invisible B&W hombre 150 ml",
+     "url": "https://salcobrand.cl/products/desodorante-spray-nivea-men-invisible-b-w-hombre-150ml",
+     "precio": 4699,
+     "iva_incluido": true,
+     "contenido": "150 ml",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 3948.74,
+     "coincidencia": "exacta",
+     "nota": "Precio farmacia.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 4699.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $4.699."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 4,
+   "producto": "Desodorantes",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Desodorante Rexona Women Powder Dry barra 50 g",
+     "url": "https://www.paris.cl/desodorante-rexona-women-powder-dry-barra-50g-MK7EHLNWZH.html",
+     "precio": 5590,
+     "iva_incluido": true,
+     "contenido": "50 g",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 4697.48,
+     "coincidencia": "exacta",
+     "nota": "Vendedor de marketplace.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 5590.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $5.590."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 5,
+   "producto": "Jabones",
+   "opciones": [
+    {
+     "tienda": "Jumbo",
+     "producto_mercado": "Jabón crema Ballerina piel sensible 350 ml",
+     "url": "https://www.jumbo.cl/jabon-crema-piel-sens-ballerina-350-ml-1974002/p",
+     "precio": 1640,
+     "iva_incluido": true,
+     "contenido": "350 ml",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 1378.15,
+     "coincidencia": "equivalente",
+     "nota": "Confirmar que sea pote con dispensador.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": false,
+     "precio_pagina": 1690.0,
+     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $1.690, no $1.640: puede haber cambiado."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 6,
+   "producto": "Jabones",
+   "opciones": [
+    {
+     "tienda": "Salcobrand",
+     "producto_mercado": "Nexcare Acne Patch 24 unidades",
+     "url": "https://salcobrand.cl/products/nexcare-acne-patch-24-unidades",
+     "precio": 10099,
+     "iva_incluido": true,
+     "contenido": "24 parches",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 8486.55,
+     "coincidencia": "exacta",
+     "nota": "Precio farmacia.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 10099.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $10.099."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 7,
+   "producto": "Jabones",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Exfoliante corporal de azúcar y karité Iced Coffee 610 g",
+     "url": "https://www.lider.cl/ip/cuidado-de-la-piel/exfoliante-corporal-de-azucar-y-karite-iced-coffee-610grs/00787777220843",
+     "precio": 3990,
+     "iva_incluido": true,
+     "contenido": "610 g",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 3352.94,
+     "coincidencia": "aproximada",
+     "nota": "610 g (piden 200 a 300 g): más contenido por menos precio; confirmar autorización sanitaria.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": false,
+     "precio_pagina": 8990.0,
+     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $8.990, no $3.990: puede haber cambiado."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 8,
+   "producto": "Protector solar",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Protector solar para bebé y niños FPS 50 50 g",
+     "url": "https://www.lider.cl/ip/cuidado-de-la-piel/protector-solar-para-bebe-y-ninos-fps50-50gr/00780000400535",
+     "precio": 1575,
+     "iva_incluido": true,
+     "contenido": "50 g",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 1323.53,
+     "coincidencia": "aproximada",
+     "nota": "FPS 50, 50 g (piden 50 ml); línea infantil: confirmar que el comprador lo acepte y autorización sanitaria.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 1565.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $1.565."
+    },
+    {
+     "tienda": "Salcobrand",
+     "producto_mercado": "Protector solar Sensitive loción FPS 50+ 50 ml",
+     "url": "https://salcobrand.cl/products/protector-solar-sensitive-locion-fps-50-50-ml",
+     "precio": 8999,
+     "iva_incluido": true,
+     "contenido": "50 ml",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 7562.18,
+     "coincidencia": "exacta",
+     "nota": "Precio internet (farmacia $14.990).",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 8999.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $8.999."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 9,
+   "producto": "Cremas o lociones homeopáticas o naturales",
+   "opciones": [
+    {
+     "tienda": "Salcobrand",
+     "producto_mercado": "Mascarilla reafirmante Lift & Fit colágeno + multipéptidos (tela, 25 ml)",
+     "url": "https://salcobrand.cl/products/mascarilla-reafirmante-lift-fit-colageno-multipeptidos",
+     "precio": 1296,
+     "iva_incluido": true,
+     "contenido": "1 mascarilla",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 1089.08,
+     "coincidencia": "exacta",
+     "nota": "Precio internet (farmacia $1.999).",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 1290.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $1.290."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 10,
+   "producto": "Perfumes o colonias o fragancias",
+   "opciones": [
+    {
+     "tienda": "Salcobrand",
+     "producto_mercado": "Perfume hombre The Secret EDT 50 ml (Antonio Banderas)",
+     "url": "https://salcobrand.cl/products/the-secret-edt-vap-50ml",
+     "precio": 14349,
+     "iva_incluido": true,
+     "contenido": "50 ml",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 12057.98,
+     "coincidencia": "aproximada",
+     "nota": "Piden The Secret Temptation 30 ml o similar; 50 ml de la misma línea a precio internet.",
+     "fecha_consulta": "2026-12-02",
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 11,
+   "producto": "Perfumes o colonias o fragancias",
+   "opciones": [
+    {
+     "tienda": "Salcobrand",
+     "producto_mercado": "Set perfume Etienne Essence Rouge 30 ml + Blanc 30 ml",
+     "url": "https://salcobrand.cl/products/set-de-perfume-rouge-30ml-blanc-30ml-etienne-essence",
+     "precio": 11999,
+     "iva_incluido": true,
+     "contenido": "2 x 30 ml",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 10083.19,
+     "coincidencia": "aproximada",
+     "nota": "Set de 2 (incluye Blanc 30 ml); no se encontró Blanc 30 ml suelto.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 11999.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $11.999."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 12,
+   "producto": "Perfumes o colonias o fragancias",
+   "opciones": [
+    {
+     "tienda": "Salcobrand",
+     "producto_mercado": "Colonia Babyland Celeste 210 ml",
+     "url": "https://salcobrand.cl/products/colonia-celeste-210ml",
+     "precio": 3099,
+     "iva_incluido": true,
+     "contenido": "210 ml",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2604.2,
+     "coincidencia": "aproximada",
+     "nota": "Para niña usar la Pink 210 ml (precio de la Pink por confirmar).",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 3099.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $3.099."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 13,
+   "producto": "Perfumes o colonias o fragancias",
+   "opciones": [
+    {
+     "tienda": "Salcobrand",
+     "producto_mercado": "Colonia Babyland Celeste 210 ml",
+     "url": "https://salcobrand.cl/products/colonia-celeste-210ml",
+     "precio": 3099,
+     "iva_incluido": true,
+     "contenido": "210 ml",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2604.2,
+     "coincidencia": "exacta",
+     "nota": "Hipoalergénica; precio farmacia.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 3099.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $3.099."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 14,
+   "producto": "Shampoo",
+   "opciones": [
+    {
+     "tienda": "Jumbo",
+     "producto_mercado": "Shampoo Ballerina Volumen y Nutrición frasco 750 ml",
+     "url": "https://www.jumbo.cl/sh-ballerina-volumen-fco-750ml-1960681/p",
+     "precio": 1690,
+     "iva_incluido": true,
+     "contenido": "750 ml",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 1420.17,
+     "coincidencia": "aproximada",
+     "nota": "Frasco 750 ml; piden Sin Sal: confirmar variante Sin Sal en frasco.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 1650.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $1.650."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 15,
+   "producto": "Shampoo",
+   "opciones": [
+    {
+     "tienda": "Jumbo",
+     "producto_mercado": "Acondicionador Ballerina Largo Increíble frasco 750 ml",
+     "url": "https://www.jumbo.cl/balsamo-largo-increible-750-ml/p",
+     "precio": 1820,
+     "iva_incluido": true,
+     "contenido": "750 ml",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 1529.41,
+     "coincidencia": "aproximada",
+     "nota": "Frasco 750 ml; piden Sin Sal: confirmar variante.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": false,
+     "precio_pagina": 1650.0,
+     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $1.650, no $1.820: puede haber cambiado."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 16,
+   "producto": "kits para maquillaje",
+   "opciones": [
+    {
+     "tienda": "Jumbo",
+     "producto_mercado": "Bálsamo labial Carmex Wintergreen barra FPS 15 4,25 g",
+     "url": "https://www.jumbo.cl/balsamo-labial-carmex-wintergreen-barra-fps-15-2011305/p",
+     "precio": 4490,
+     "iva_incluido": true,
+     "contenido": "4,25 g",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 3773.11,
+     "coincidencia": "exacta",
+     "nota": "4,25 g y SPF 15.",
+     "fecha_consulta": "2026-12-02",
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 17,
+   "producto": "kits para maquillaje",
+   "opciones": [],
+   "nota": "Sin precio con link verificable (por confirmar con proveedor)."
+  }
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-02",
+  "opciones": 18,
+  "verificadas": 12
+ }
+}

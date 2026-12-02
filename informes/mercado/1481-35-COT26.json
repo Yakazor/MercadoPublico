@@ -1,0 +1,337 @@
+{
+ "codigo": "1481-35-COT26",
+ "nombre": "Cotización Artículos de Librería y otros – Saat Colegio Alta Cordillera RBD:40064-5",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Pilas alcalinas",
+   "opciones": [
+    {
+     "tienda": "Jumbo",
+     "producto_mercado": "Pilas alcalinas Duracell AAA 8 un.",
+     "url": "https://www.jumbo.cl/pilas-alcalinas-duracell-aaa-8-un-1476614/p",
+     "precio": 9690,
+     "iva_incluido": true,
+     "contenido": "8 pilas",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 8142.86,
+     "coincidencia": "exacta",
+     "nota": "",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 9690.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $9.690."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 2,
+   "producto": "Accesorios de cable",
+   "opciones": [],
+   "nota": "Sin precio con link verificable (por confirmar con proveedor)."
+  },
+  {
+   "linea": 3,
+   "producto": "Atriles de pie",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Atril de micrófono Boom NB-107",
+     "url": "https://www.paris.cl/atril-de-microfono-boom-nb-107-MKGYFKGPSU.html",
+     "precio": 18900,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 15882.35,
+     "coincidencia": "aproximada",
+     "nota": "Confirmar pinza incluida; vendedor Music Chile.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 18900.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $18.900."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 4,
+   "producto": "Pelotas de voleibol",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Balón voleibol Mikasa V360W oficial",
+     "url": "https://www.paris.cl/balon-voleibol-pelota-volleyball-voley-mikasa-v360w-oficial-MK2ADOW3UX.html",
+     "precio": 24190,
+     "iva_incluido": true,
+     "contenido": "1 balón",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 20327.73,
+     "coincidencia": "exacta",
+     "nota": "Stock para 15 por confirmar.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 24190.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $24.190."
+    },
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Balón voleibol Mikasa V360W N°5 18 paneles FIVB",
+     "url": "https://www.lider.cl/ip/ideas-de-regalo/balon-voleibol-mikasa-v360w-n-5-18-paneles-fivb/00046488041416",
+     "precio": 24990,
+     "iva_incluido": true,
+     "contenido": "1 balón",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 21000.0,
+     "coincidencia": "exacta",
+     "nota": "",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 25490.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $25.490."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 5,
+   "producto": "Almacenamiento de balones o redes de vóleibol",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Red vóley profesional 9,5 m cable de acero",
+     "url": "https://www.paris.cl/red-voley-profesional-95m-cable-acero-interior-exterior-MKTEM5BZUD.html",
+     "precio": 15990,
+     "iva_incluido": true,
+     "contenido": "1 red",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 13436.97,
+     "coincidencia": "equivalente",
+     "nota": "Piden UK Time acero 9,5 m x 10 cm negra o similar.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": false,
+     "precio_pagina": 18990.0,
+     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $18.990, no $15.990: puede haber cambiado."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 6,
+   "producto": "Estándar de cancha de vóleibol",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Antenas voleibol fibra de vidrio plegables 180 cm (par, con estuches)",
+     "url": "https://www.paris.cl/antenas-voleibol-fibra-de-vidrio-plegables-180cm-par-MKB69BVN0V.html",
+     "precio": 32990,
+     "iva_incluido": true,
+     "contenido": "1 par",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 27722.69,
+     "coincidencia": "exacta",
+     "nota": "Vendedor DeporteMania.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 32990.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $32.990."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 7,
+   "producto": "Taca-Taca o futbolines",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Taca taca profesional tradicional chileno reforzado",
+     "url": "https://www.lider.cl/ip/disciplinas/taca-taca-profesional-tradicional-chileno-reforzado-claro/00361288614403",
+     "precio": 299990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 252092.44,
+     "coincidencia": "aproximada",
+     "nota": "Funda aparte: Easy funda Chamo Deportes $28.990 (sumar). Confirmar terciado 18 mm.",
+     "fecha_consulta": "2026-12-02",
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 8,
+   "producto": "Parlantes",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Parlante JBL Clip 5 Bluetooth 5.3 IP67 azul",
+     "url": "https://www.paris.cl/parlante-jbl-clip-5-bluetooth-53-ip67-12h-azul-MK2MTEULNL.html",
+     "precio": 49990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 42008.4,
+     "coincidencia": "exacta",
+     "nota": "Marketplace (New Horizons): confirmar original.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 49990.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $49.990."
+    },
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Parlante JBL Clip 5 azul",
+     "url": "https://www.paris.cl/parlante-clip-5-azul-MKUOITDWHX.html",
+     "precio": 59990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 50411.76,
+     "coincidencia": "exacta",
+     "nota": "Vendedor de marketplace (TecnoCheap).",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 59990.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $59.990."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 9,
+   "producto": "Audífonos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable (por confirmar con proveedor)."
+  },
+  {
+   "linea": 10,
+   "producto": "Micrófonos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable (por confirmar con proveedor)."
+  },
+  {
+   "linea": 11,
+   "producto": "Diccionarios",
+   "opciones": [
+    {
+     "tienda": "Falabella",
+     "producto_mercado": "Diccionario Aristos Junior Sopena",
+     "url": "https://www.falabella.com/falabella-cl/product/149559228/Diccionario-Aristos-Junior-Sopena/149559229",
+     "precio": 9850,
+     "iva_incluido": true,
+     "contenido": "1 libro",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 8277.31,
+     "coincidencia": "aproximada",
+     "nota": "Piden Aristos Ilustrado (no Junior); stock para 50 por confirmar.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 9850.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $9.850."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 12,
+   "producto": "Materiales de enseñanza de artes gráficas o fotografía",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Fondo de pantalla verde/blanco profesional 3x3 m",
+     "url": "https://www.lider.cl/ip/fotografia/foto-video-fondo-de-pantalla-verde-blanco-profesional-3x3m/00098560537413",
+     "precio": 23391,
+     "iva_incluido": true,
+     "contenido": "1 kit",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 19656.3,
+     "coincidencia": "aproximada",
+     "nota": "3x3 m (piden 3x4 con trípodes): confirmar soportes.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 23391.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $23.391."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 13,
+   "producto": "Juegos de mesa",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Juego de mesa familiar electrónico Basta 2.0",
+     "url": "https://www.paris.cl/juego-de-mesa-familiar-20-electronico-basta-MKVKYDBWWV.html",
+     "precio": 13990,
+     "iva_incluido": true,
+     "contenido": "1 juego",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 11756.3,
+     "coincidencia": "equivalente",
+     "nota": "Marca Falomir por confirmar.",
+     "fecha_consulta": "2026-12-02",
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 14,
+   "producto": "Juegos de estrategia",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Tablero de ajedrez magnético de madera 39x39 cm",
+     "url": "https://www.easy.cl/tablero-de-ajedrez-magn-tico-de-madera-39x39cm-mk0obzhfwn/p",
+     "precio": 12990,
+     "iva_incluido": true,
+     "contenido": "1 tablero",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 10915.97,
+     "coincidencia": "aproximada",
+     "nota": "39x39 (piden 40x40).",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 12990.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $12.990."
+    },
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Tablero de ajedrez madera plegable y magnético Premium 40x40",
+     "url": "https://www.paris.cl/tablero-de-ajedrez-madera-plegable-y-magn-tico-premium-40x40-MKMNATUYM9.html",
+     "precio": 35990,
+     "iva_incluido": true,
+     "contenido": "1 tablero",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 30243.7,
+     "coincidencia": "exacta",
+     "nota": "Vendedor Ragnar Chile.",
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 35990.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $35.990."
+    }
+   ],
+   "nota": ""
+  }
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-02",
+  "opciones": 14,
+  "verificadas": 11
+ }
+}

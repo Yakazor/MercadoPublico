@@ -1,0 +1,98 @@
+{
+ "codigo": "2249-185-COT26",
+ "nombre": "MATERIALES DE FERRETERÍA PARA REMODELACIÓN DE OFICINA -- E102RT9",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Barras de madera",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 2,
+   "producto": "Tablas de madera",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 3,
+   "producto": "Murallas de fibrocemento",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 4,
+   "producto": "Tablero de yeso",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 5,
+   "producto": "Suelos de vinilo",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 6,
+   "producto": "Clavo-tornillo",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 7,
+   "producto": "Clavo-tornillo",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 8,
+   "producto": "Clavo-tornillo",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 9,
+   "producto": "Perfiles de montaje",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 10,
+   "producto": "Perfiles de montaje",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 11,
+   "producto": "Cinta adhesiva de fibra de vidrio",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Cinta fibra de vidrio 50 mm 45 m Volcán",
+     "url": "https://www.easy.cl/cinta-fibra-vidrio-50-mm-45-m-volcan-878322/p",
+     "precio": 4800,
+     "iva_incluido": true,
+     "contenido": "1 rollo",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 4033.61,
+     "coincidencia": "exacta",
+     "nota": "Precio de buscador; confirmar vigente.",
+     "fecha_consulta": "2026-12-02",
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 12,
+   "producto": "Pastas",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  }
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-02",
+  "opciones": 1,
+  "verificadas": 0
+ }
+}

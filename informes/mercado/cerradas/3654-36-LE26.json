@@ -1,0 +1,472 @@
+{
+ "codigo": "3654-36-LE26",
+ "nombre": "ADQUISICIÓN DE ELEMENTOS DE PROTECCIÓN CORPORAL",
+ "fecha_consulta": "2026-10-18",
+ "verificacion": "Precios tomados de resultados de búsqueda; GitHub los verifica abriendo cada página.",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Calzado protector contra materias peligrosas",
+   "consulta": "zapato seguridad V-Flex antiestático precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Botín de seguridad unisex V-Flex V930 negro",
+     "url": "https://www.easy.cl/botin-de-seguridad-unisex-vflex-v930-negro-1427698/p",
+     "precio": 44990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 37806.72,
+     "coincidencia": "aproximada",
+     "verificado": false,
+     "nota": "V-Flex dieléctrico pero NO antiestático según ficha; tallas 39 a 44 (sin 36-38 ni 45). Talla 36 no listada en la ficha.",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ],
+   "nota": "Auditoría 2026-10-21: el V930 es dieléctrico y NO antiestático (la línea exige antiestático); una búsqueda adicional no encontró un modelo V-Flex antiestático con precio en Chile (el V37 de Easy tampoco lo es). El precio sirve solo como referencia: cotizar el modelo antiestático con un distribuidor V-Flex. Además la talla 36 no está en la ficha (39 a 44)."
+  },
+  {
+   "linea": 2,
+   "producto": "Calzado protector contra materias peligrosas",
+   "consulta": "zapato seguridad V-Flex antiestático precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Botín de seguridad unisex V-Flex V930 negro",
+     "url": "https://www.easy.cl/botin-de-seguridad-unisex-vflex-v930-negro-1427698/p",
+     "precio": 44990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 37806.72,
+     "coincidencia": "aproximada",
+     "verificado": false,
+     "nota": "V-Flex dieléctrico pero NO antiestático según ficha; tallas 39 a 44 (sin 36-38 ni 45). Talla 37 no listada en la ficha.",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ],
+   "nota": "Auditoría 2026-10-21: el V930 es dieléctrico y NO antiestático (la línea exige antiestático); una búsqueda adicional no encontró un modelo V-Flex antiestático con precio en Chile (el V37 de Easy tampoco lo es). El precio sirve solo como referencia: cotizar el modelo antiestático con un distribuidor V-Flex. Además la talla 37 no está en la ficha (39 a 44)."
+  },
+  {
+   "linea": 3,
+   "producto": "Calzado protector contra materias peligrosas",
+   "consulta": "zapato seguridad V-Flex antiestático precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Botín de seguridad unisex V-Flex V930 negro",
+     "url": "https://www.easy.cl/botin-de-seguridad-unisex-vflex-v930-negro-1427698/p",
+     "precio": 44990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 37806.72,
+     "coincidencia": "aproximada",
+     "verificado": false,
+     "nota": "V-Flex dieléctrico pero NO antiestático según ficha; tallas 39 a 44 (sin 36-38 ni 45). Talla 38 no listada en la ficha.",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ],
+   "nota": "Auditoría 2026-10-21: el V930 es dieléctrico y NO antiestático (la línea exige antiestático); una búsqueda adicional no encontró un modelo V-Flex antiestático con precio en Chile (el V37 de Easy tampoco lo es). El precio sirve solo como referencia: cotizar el modelo antiestático con un distribuidor V-Flex. Además la talla 38 no está en la ficha (39 a 44)."
+  },
+  {
+   "linea": 4,
+   "producto": "Calzado protector contra materias peligrosas",
+   "consulta": "zapato seguridad V-Flex antiestático precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Botín de seguridad unisex V-Flex V930 negro",
+     "url": "https://www.easy.cl/botin-de-seguridad-unisex-vflex-v930-negro-1427698/p",
+     "precio": 44990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 37806.72,
+     "coincidencia": "aproximada",
+     "verificado": false,
+     "nota": "V-Flex dieléctrico pero NO antiestático según ficha; tallas 39 a 44 (sin 36-38 ni 45).",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ],
+   "nota": "Auditoría 2026-10-21: el V930 es dieléctrico y NO antiestático (la línea exige antiestático); una búsqueda adicional no encontró un modelo V-Flex antiestático con precio en Chile (el V37 de Easy tampoco lo es). El precio sirve solo como referencia: cotizar el modelo antiestático con un distribuidor V-Flex."
+  },
+  {
+   "linea": 5,
+   "producto": "Calzado protector contra materias peligrosas",
+   "consulta": "zapato seguridad V-Flex antiestático precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Botín de seguridad unisex V-Flex V930 negro",
+     "url": "https://www.easy.cl/botin-de-seguridad-unisex-vflex-v930-negro-1427698/p",
+     "precio": 44990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 37806.72,
+     "coincidencia": "aproximada",
+     "verificado": false,
+     "nota": "V-Flex dieléctrico pero NO antiestático según ficha; tallas 39 a 44 (sin 36-38 ni 45).",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ],
+   "nota": "Auditoría 2026-10-21: el V930 es dieléctrico y NO antiestático (la línea exige antiestático); una búsqueda adicional no encontró un modelo V-Flex antiestático con precio en Chile (el V37 de Easy tampoco lo es). El precio sirve solo como referencia: cotizar el modelo antiestático con un distribuidor V-Flex."
+  },
+  {
+   "linea": 6,
+   "producto": "Calzado protector contra materias peligrosas",
+   "consulta": "zapato seguridad V-Flex antiestático precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Botín de seguridad unisex V-Flex V930 negro",
+     "url": "https://www.easy.cl/botin-de-seguridad-unisex-vflex-v930-negro-1427698/p",
+     "precio": 44990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 37806.72,
+     "coincidencia": "aproximada",
+     "verificado": false,
+     "nota": "V-Flex dieléctrico pero NO antiestático según ficha; tallas 39 a 44 (sin 36-38 ni 45).",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ],
+   "nota": "Auditoría 2026-10-21: el V930 es dieléctrico y NO antiestático (la línea exige antiestático); una búsqueda adicional no encontró un modelo V-Flex antiestático con precio en Chile (el V37 de Easy tampoco lo es). El precio sirve solo como referencia: cotizar el modelo antiestático con un distribuidor V-Flex."
+  },
+  {
+   "linea": 7,
+   "producto": "Calzado protector contra materias peligrosas",
+   "consulta": "zapato seguridad V-Flex antiestático precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Botín de seguridad unisex V-Flex V930 negro",
+     "url": "https://www.easy.cl/botin-de-seguridad-unisex-vflex-v930-negro-1427698/p",
+     "precio": 44990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 37806.72,
+     "coincidencia": "aproximada",
+     "verificado": false,
+     "nota": "V-Flex dieléctrico pero NO antiestático según ficha; tallas 39 a 44 (sin 36-38 ni 45).",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ],
+   "nota": "Auditoría 2026-10-21: el V930 es dieléctrico y NO antiestático (la línea exige antiestático); una búsqueda adicional no encontró un modelo V-Flex antiestático con precio en Chile (el V37 de Easy tampoco lo es). El precio sirve solo como referencia: cotizar el modelo antiestático con un distribuidor V-Flex."
+  },
+  {
+   "linea": 8,
+   "producto": "Calzado protector contra materias peligrosas",
+   "consulta": "zapato seguridad V-Flex antiestático precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Botín de seguridad unisex V-Flex V930 negro",
+     "url": "https://www.easy.cl/botin-de-seguridad-unisex-vflex-v930-negro-1427698/p",
+     "precio": 44990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 37806.72,
+     "coincidencia": "aproximada",
+     "verificado": false,
+     "nota": "V-Flex dieléctrico pero NO antiestático según ficha; tallas 39 a 44 (sin 36-38 ni 45).",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ],
+   "nota": "Auditoría 2026-10-21: el V930 es dieléctrico y NO antiestático (la línea exige antiestático); una búsqueda adicional no encontró un modelo V-Flex antiestático con precio en Chile (el V37 de Easy tampoco lo es). El precio sirve solo como referencia: cotizar el modelo antiestático con un distribuidor V-Flex."
+  },
+  {
+   "linea": 9,
+   "producto": "Calzado protector contra materias peligrosas",
+   "consulta": "zapato seguridad V-Flex antiestático precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Botín de seguridad unisex V-Flex V930 negro",
+     "url": "https://www.easy.cl/botin-de-seguridad-unisex-vflex-v930-negro-1427698/p",
+     "precio": 44990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 37806.72,
+     "coincidencia": "aproximada",
+     "verificado": false,
+     "nota": "V-Flex dieléctrico pero NO antiestático según ficha; tallas 39 a 44 (sin 36-38 ni 45).",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ],
+   "nota": "Auditoría 2026-10-21: el V930 es dieléctrico y NO antiestático (la línea exige antiestático); una búsqueda adicional no encontró un modelo V-Flex antiestático con precio en Chile (el V37 de Easy tampoco lo es). El precio sirve solo como referencia: cotizar el modelo antiestático con un distribuidor V-Flex."
+  },
+  {
+   "linea": 10,
+   "producto": "Calzado protector contra materias peligrosas",
+   "consulta": "zapato seguridad V-Flex antiestático precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Botín de seguridad unisex V-Flex V930 negro",
+     "url": "https://www.easy.cl/botin-de-seguridad-unisex-vflex-v930-negro-1427698/p",
+     "precio": 44990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 37806.72,
+     "coincidencia": "aproximada",
+     "verificado": false,
+     "nota": "V-Flex dieléctrico pero NO antiestático según ficha; tallas 39 a 44 (sin 36-38 ni 45). Talla 45 no listada en la ficha.",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ],
+   "nota": "Auditoría 2026-10-21: el V930 es dieléctrico y NO antiestático (la línea exige antiestático); una búsqueda adicional no encontró un modelo V-Flex antiestático con precio en Chile (el V37 de Easy tampoco lo es). El precio sirve solo como referencia: cotizar el modelo antiestático con un distribuidor V-Flex. Además la talla 45 no está en la ficha (39 a 44)."
+  },
+  {
+   "linea": 11,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  },
+  {
+   "linea": 12,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  },
+  {
+   "linea": 13,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  },
+  {
+   "linea": 14,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  },
+  {
+   "linea": 15,
+   "producto": "Equipo de protección corporal",
+   "consulta": "respirador 3M 6300 medio rostro precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Respirador reutilizable 3M 6200 gris",
+     "url": "https://www.easy.cl/respirador-reutilizable-6200-gris-1499378/p",
+     "precio": 18990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 15957.98,
+     "coincidencia": "aproximada",
+     "verificado": false,
+     "nota": "Modelo 6200 (talla M) en vez de 6300; no se encontró precio chileno del 6300.",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ]
+  },
+  {
+   "linea": 16,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  },
+  {
+   "linea": 17,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  },
+  {
+   "linea": 18,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  },
+  {
+   "linea": 19,
+   "producto": "Equipo de protección corporal",
+   "consulta": "guante cabritilla sin forro precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Guante cabritilla s/forro L blanco, pack 10 un",
+     "url": "https://www.easy.cl/guante-cabritilla-sforro-l-blanco-10-un-1496174/p",
+     "precio": 17990,
+     "iva_incluido": true,
+     "contenido": "pack de 10 guantes",
+     "unidades_equivalentes": 10,
+     "precio_unitario_neto": 1511.76,
+     "coincidencia": "equivalente",
+     "verificado": false,
+     "nota": "Se asume unidad = 1 guante (si la licitación entiende par, confirmar); talla L.",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ]
+  },
+  {
+   "linea": 20,
+   "producto": "Equipo de protección corporal",
+   "consulta": "guante multigrip nylon PU negro precio Chile",
+   "opciones": [
+    {
+     "tienda": "Falabella",
+     "producto_mercado": "Guante multipropósito LIOI J170 recubrimiento PU, pack 12 pares",
+     "url": "https://www.falabella.com/falabella-cl/shop/guantes-multiproposito",
+     "precio": 7190,
+     "iva_incluido": true,
+     "contenido": "pack de 12 pares",
+     "unidades_equivalentes": 12,
+     "precio_unitario_neto": 503.5,
+     "coincidencia": "aproximada",
+     "verificado": false,
+     "nota": "Color negro no confirmado; precio por par; URL de listado. La página (listado) mostró $8.990 como precio más parecido; no se confirma que sea el mismo pack, así que no se actualizó (a $8.990 el par costaría $630 neto).",
+     "fecha_consulta": "2026-10-18",
+     "precio_pagina": 8990.0,
+     "verificacion_pagina": "2026-11-10: la página abrió y el precio más parecido es $8.990, no $7.190: puede haber cambiado."
+    }
+   ],
+   "nota": "Auditoría 2026-10-21: la referencia OC ($16.500, «Equipo de protección corporal») es genérica (mezcla cascos, respiradores, botiquines); $500-630 neto por par de guante nylon/PU en pack de 12 pares es un precio de mercado normal, no un error de unidad. Confirmar en las bases que «Unidad» = par y el color negro."
+  },
+  {
+   "linea": 21,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  },
+  {
+   "linea": 22,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  },
+  {
+   "linea": 23,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  },
+  {
+   "linea": 24,
+   "producto": "Equipo de protección corporal",
+   "consulta": "botiquín primeros auxilios 100 personas precio Chile",
+   "opciones": [
+    {
+     "tienda": "Easy (vendedor Avigar)",
+     "producto_mercado": "Botiquín primeros auxilios 100 personas",
+     "url": "https://www.easy.cl/botiquin-primeros-auxilios-100-personas-mkwnwa3dgk/p",
+     "precio": 115900,
+     "iva_incluido": true,
+     "contenido": "1 botiquín",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 97394.96,
+     "coincidencia": "equivalente",
+     "verificado": false,
+     "nota": "Contenido según ficha; confirmar contra especificación técnica adjunta.",
+     "fecha_consulta": "2026-10-18",
+     "verificacion_pagina": "2026-11-10: la tienda respondió HTTP 403."
+    }
+   ]
+  },
+  {
+   "linea": 25,
+   "producto": "Equipo de protección corporal",
+   "consulta": "lentes Steelpro Spy Flex Plus precio",
+   "opciones": [
+    {
+     "tienda": "Sodimac",
+     "producto_mercado": "Lente de seguridad Redline Spy Flex Plus (versión gris/oscura)",
+     "url": "https://sodimac.cl/sodimac-cl/lista/CATG10973/Proteccion-de-Ojos/",
+     "precio": 3251,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2732,
+     "coincidencia": "aproximada",
+     "verificado": true,
+     "nota": "Marca Redline, no Steelpro; mismo modelo Spy Flex Plus. Precio del listado Protección de Ojos. Precio actualizado al que mostró la página el 2026-10-20 (antes $3.190).",
+     "fecha_consulta": "2026-10-18",
+     "verificado_en": "2026-11-10",
+     "precio_pagina": 3251.0,
+     "verificacion_pagina": "2026-11-10: la página muestra $3.251."
+    }
+   ]
+  },
+  {
+   "linea": 26,
+   "producto": "Equipo de protección corporal",
+   "consulta": "lentes Steelpro Spy Flex Plus precio",
+   "opciones": [
+    {
+     "tienda": "Sodimac",
+     "producto_mercado": "Lente de seguridad Redline Spy Flex Plus visor claro",
+     "url": "https://sodimac.cl/sodimac-cl/lista/CATG10973/Proteccion-de-Ojos/",
+     "precio": 3251,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2732,
+     "coincidencia": "aproximada",
+     "verificado": true,
+     "nota": "Marca Redline, no Steelpro; mismo modelo Spy Flex Plus visor claro. Precio actualizado al que mostró la página el 2026-10-20 (antes $3.190).",
+     "fecha_consulta": "2026-10-18",
+     "verificado_en": "2026-11-10",
+     "precio_pagina": 3251.0,
+     "verificacion_pagina": "2026-11-10: la página muestra $3.251."
+    }
+   ]
+  },
+  {
+   "linea": 27,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  },
+  {
+   "linea": 28,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  },
+  {
+   "linea": 29,
+   "producto": "Equipo de protección corporal",
+   "consulta": "búsquedas por tipo de producto en tiendas chilenas",
+   "nota": "Sin resultado chileno confiable con precio en las búsquedas realizadas.",
+   "opciones": []
+  }
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-11-10",
+  "opciones": 16,
+  "verificadas": 2
+ }
+}

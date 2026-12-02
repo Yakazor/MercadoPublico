@@ -1,0 +1,1785 @@
+# Configuración del Radar de Licitaciones
+
+api:
+  base_url: "https://api.mercadopublico.cl/servicios/v1/publico"
+  timeout_segundos: 30
+  pausa_entre_llamadas_segundos: 2.0   # respeta el límite de la API
+  reintentos: 4                        # esperas crecientes: 2, 4, 8, 16 s
+  espera_inicial_reintento_segundos: 2
+
+# Compras Ágiles (API Compra Ágil v2, api2.mercadopublico.cl): las abiertas a
+# cotización que calzan con tus rubros se suman al dashboard como tipo "Compra Ágil".
+# Usa el secreto MP_TICKET_COMPRA_AGIL si existe; si no, MP_TICKET.
+compra_agil:
+  activo: true
+  # ¿Mercado Público te clasifica como Empresa de Menor Tamaño (EMT)? Lo dice tu ficha de
+  # proveedor (Idoneidad). Sin EMT solo puedes cotizar en el 2º llamado: las de 1er llamado no se
+  # cotizan en la rutina y la plataforma muestra de partida solo las de 2º llamado.
+  # 29-11-2026: la usuaria creó su empresa (EMT): se cotizan también las de 1er llamado.
+  soy_emt: true
+  # Monto con que la usuaria quiere partir (02-12-2026). NO filtra nada: el radar, la plataforma y la
+  # rutina muestran todas las Compras Ágiles (1er y 2º llamado). Claude lo usa para recomendar.
+  monto_recomendado_partir: 200000
+  # Regiones del organismo comprador (1 a 16; 13 = Metropolitana, 5 = Valparaíso,
+  # 6 = O'Higgins). Vacío = todo Chile (en el dashboard se filtra por región).
+  regiones: []
+  # El workflow «Compras Ágiles» corre cada 3 horas y lista solo lo publicado desde la
+  # corrida anterior (la API entrega ~10 compras cada ~5 s). La primera vez, o si la
+  # memoria se pierde, parte con los últimos `dias_iniciales` días.
+  dias_iniciales: 3
+  # Listado por fecha de último cambio (trae las reabiertas en 2º llamado): la primera vez,
+  # o si la memoria se pierde, parte con estos días (más días agotan las consultas de la API).
+  dias_iniciales_cambios: 1
+  # Cada corrida lista primero los cambios de estas últimas horas (lo nuevo de Mercado Público)
+  # y después, con las consultas que queden, lo atrasado.
+  recientes_horas: 4
+  tamano_pagina: 10           # con más, la API suele responder HTTP 504
+  max_paginas: 400            # por corrida
+  max_detalles: 700           # por corrida; primero las publicadas más recientemente
+  # Duran 1 o 2 días: no se revisan las que cierran antes de este plazo (no alcanzan a cotizarse).
+  margen_cotizar_horas: 12
+  # 2º llamado: si nadie cotiza en el 1er llamado (solo EMT), la misma compra se reabre para
+  # todos con otro cierre, pero con su código y fecha de publicación de siempre (el listado no
+  # la vuelve a traer). Las de tus rubros que cierran su 1er llamado se revisan estos días más,
+  # cada `revisar_cada_horas` y hasta `max_revisiones` detalles por corrida (antes que las nuevas).
+  revisar_segundo_llamado_dias: 3
+  revisar_cada_horas: 6
+  max_revisiones: 60
+  pausa_entre_llamadas_segundos: 4.0   # desde el inicio de la consulta anterior (~15 por minuto)
+  reintentos: 3
+  espera_inicial_reintento_segundos: 5
+  max_espera_429_segundos: 900
+  max_esperas_429: 3   # esperas por corrida ante el límite de ritmo (se recupera en minutos)
+  timeout_segundos: 60
+
+# Rubros a detectar. Cómo se comparan las frases:
+#   - sin tildes, mayúsculas ni puntuación ("SERV.ASEO" = "serv aseo");
+#   - cada palabra admite plural ("guante" = "guantes"): basta escribir una forma;
+#   - entre palabras se admiten conectores ("productos de aseo" = "productos aseo"
+#     = "productos para el aseo");
+#   - siempre por palabra completa ("aseo" no coincide con "paseo").
+#
+#   palabras_clave:      cuenta como detección si aparece en el NOMBRE o en los ÍTEMS
+#                        (y en la descripción general si detectar_en_descripcion: true;
+#                        en la categoría ONU de los ítems si usar_clasificacion_onu: true).
+#   palabras_debiles:    claves que cuentan en el NOMBRE, pero en los ítems solo junto
+#                        a otra clave (también son nombres de unidades o frases de informes).
+#   no_rescatan:         claves genéricas ("guantes") que no anulan una exclusión
+#                        "salvo clave específica" (p. ej. "epp").
+#   palabras_candidatas: frases amplias que, en el NOMBRE, hacen que se revise el
+#                        detalle; por sí solas NO cuentan como detección (en rubros sin
+#                        detectar_en_descripcion, la descripción cuenta si trae 2+ claves).
+#   excluir_en_nombre:   descarta SIEMPRE si aparece en el nombre (servicios, obras).
+#   excluir_en_nombre_salvo_clave: descarta si aparece en el nombre, SALVO que el
+#                        nombre traiga otra palabra clave fuera de la frase excluida:
+#                        "Mascarilla laríngea desechable" → se descarta;
+#                        "Mascarillas laríngeas, guantes y gasas" → se revisa por guantes.
+#                        Una palabra clave dentro de la frase excluida no cuenta.
+#   excluir_en_nombre_salvo_clave_especifica: igual, pero las claves de `no_rescatan`
+#                        no bastan: "EPP: guantes y lentes" → se descarta.
+#   (Las exclusiones también se revisan en cada ítem.)
+#   ignorar:             frases que se borran antes de evaluar (nombres de unidades
+#                        compradoras). Los nombres de unidad seguidos de una palabra
+#                        clave ("Departamento de Control de Gestión") se ignoran solos.
+#   excluir_grupos:      listas de `grupos_exclusion` que se suman a excluir_en_nombre.
+#                        También se buscan en el producto ONU de cada línea: si TODAS
+#                        son del grupo ("Sondas quirúrgicas", "Servicios de catering"),
+#                        la compra no es del rubro aunque el nombre diga "balón".
+# En las órdenes de compra se clasifica CADA ÍTEM por su producto/categoría: solo
+# se guardan (y entran al cálculo de precios) los ítems de tus rubros.
+# Exclusiones compartidas por varios rubros (se usan con `excluir_grupos`).
+grupos_exclusion:
+  # Productos clínicos que se llaman como uno de reventa: clavos y tornillos de
+  # traumatología, balones de angioplastia, lavadoras de esterilización, paquetes de
+  # ropa estéril, monitores de oximetría. Los de reventa los descartan; los insumos
+  # médicos se detectan en su propio rubro.
+  clinico:
+    - insumos clinicos
+    - insumos medicos
+    - insumos medico quirurgicos
+    - quirurgico
+    - quirurgica
+    - cirugia
+    - cardiocirugia
+    - traumatologia
+    - osteosintesis
+    - intramedular
+    - artrodesis
+    - canulados
+    - tmt
+    - tibio
+    - tibial
+    - calcaneo
+    - femoral
+    - hemodinamia
+    - angiografia
+    - angioplastia
+    - cateteres
+    - stents
+    - dilatacion
+    - endoprotesis
+    - endop
+    - medicados
+    - esteril
+    - esterilizacion
+    - consignacion
+    - comodato
+    - dialisis
+    - oximetria
+    - monitorizacion
+    - farmacos
+    - medicamentos
+    - insulina
+    - dosis unitaria
+    - anestesia
+    - biopsia
+    - cinta adhesiva medica
+    - venoso
+    - protesica
+    - protesis
+    - cuidados intensivos
+    - paciente
+    - enfermo
+    - posicionar
+    - respiracion
+    - oxigeno
+    - infusion
+    - restriccion
+    - glucosa
+    - colesterol
+    - medio de contraste
+    - medios de contraste
+    - meglumina
+    - ventilados
+    - ventilacion mecanica
+    - rayos x
+    - rx
+    - semaglutida
+    - semaglutide
+    - liraglutida
+    - dulaglutida
+    - tirzepatida
+    - cortinas clinicas
+    - traqueostomia
+    - traqueotomia
+    - marcapasos
+    # Vistos en Compras Ágiles: trocar ("camisa reductor"), sonda Foley ("balón de
+    # 5 cc"), holder Vacutainer ("camisas"), sensor de saturación ("monitor"),
+    # balón de corte coronario, ionómero de vidrio dental, test de parche.
+    - trocar
+    - foley
+    - vacutainer
+    - sensor de saturacion
+    - balon de corte
+    - coronario
+    - coronaria
+    - ionomero
+    - dental
+    - test de parche
+    - cardioquirurgico
+    - cardioquirurgica
+
+  # Servicios que llegan como ítem único de una OC cuyo nombre trae un producto.
+  servicios:
+    - desarrollo de plataforma
+    - plataforma web
+    - desarrollo web
+    - bodegaje
+    - instalacion de cortinas
+    - inst de cortinas
+    - serv mant
+    - mant preventivo
+    - mant correctivo
+    - mantenimiento preventivo
+    - mantenimiento correctivo
+    - preventivo y correctivo
+    # Tarjetas de regalo del retail (no son productos) y servicios de alimentación
+    - gift card
+    - gif card
+    - giftcard
+    - cocteleria
+    - catering
+
+rubros:
+  insumos_medicos_aseo:
+    nombre: "Insumos médicos no regulados y aseo"
+    detectar_en_descripcion: true
+    palabras_clave:
+      # Insumos médicos de uso general
+      - insumos medicos
+      - guantes
+      - guantes de nitrilo
+      - guantes de latex
+      - guantes de procedimiento
+      - mascarillas
+      - respiradores desechables
+      - respirador n95
+      - respirador n 95
+      - respirador kn95
+      - respirador kn 95
+      - respirador ffp2
+      - respirador ffp 2
+      - pecheras
+      - cofias
+      - jeringas
+      - gasas
+      - apositos
+      - alcohol gel
+      - clorogel
+      - gel hidroalcoholico
+      - gel hidro alcoholico
+      - gel alcoholico
+      - solucion hidroalcoholica
+      - toallas desinfectantes
+      # Productos de aseo (frases, no la palabra "aseo" sola)
+      - articulos de aseo
+      - art de aseo
+      - materiales de aseo
+      - productos de aseo
+      - insumos de aseo
+      - equipos de aseo
+      - utiles de aseo
+      - productos de limpieza
+      - articulos de limpieza
+      - insumos de limpieza
+      - materiales de limpieza
+      - toallas de papel
+      - papel higienico
+      - jabon liquido
+      - jabon
+      - desinfectantes
+      - cloro
+      - detergentes
+      - lavalozas
+      - limpiador de pisos
+      - limpiapisos
+      - limpiavidrios
+      - limpiador multiuso
+      - quitagrasa
+      - cera para pisos
+      - desodorante ambiental
+      - escobas
+      - escobillon
+      - cepillos sanitarios
+      - cepillo para wc
+      - cepillo de wc
+      - cepillo de bano
+      - escobilla de bano
+      - escobilla para wc
+      - escobilla de wc
+      - escobilla sanitaria
+      - traperos
+      - mopas
+      - panos de limpieza
+      - panos multiuso
+      - virutilla
+      - bolsas de basura
+      - bolsas de residuos
+    # Muestra de OC por día para los precios (más que el resto: es el rubro principal).
+      - andadores
+      - andador
+      - bastones ortopedicos
+      - muletas
+      - cojin antiescaras
+      - cojines antiescaras
+      - termometros digitales
+      - termometro digital
+      - esfigmomanometros
+      - esfigmomanometro
+      - fonendoscopios
+      - estetoscopios
+      - tallimetros
+      - basureros
+      - contenedores de basura
+      - contenedores de residuos
+      - papeleros
+      - carros de aseo
+      - carro de aseo
+    oc_maximo_por_dia: 200
+    palabras_candidatas:
+      - insumos clinicos
+      - material clinico
+      - insumos hospitalarios
+    # Frases de uso que se borran antes de evaluar: "Jeringa 3 ml para
+    # administración de medicamentos" no es una compra de medicamentos.
+    ignorar:
+      - administracion de medicamentos
+      - preparacion de medicamentos
+      - dilucion de medicamentos
+      - carro de medicamentos
+      # Categoría ONU de la ropa ("Ropa, maletas y productos de aseo personal"): no
+      # es un producto de aseo.
+      - maletas y productos de aseo personal
+    # Claves que nombran una categoría completa: en una OC de un solo ítem sin
+    # palabra clave no bastan para clasificarlo por el nombre de la OC ("Compra de
+    # insumos médicos" con un monitor o un despacho).
+    palabras_amplias:
+      - insumos medicos
+      - articulos de aseo
+      - art de aseo
+      - materiales de aseo
+      - productos de aseo
+      - insumos de aseo
+      - equipos de aseo
+      - utiles de aseo
+      - productos de limpieza
+      - articulos de limpieza
+      - insumos de limpieza
+      - materiales de limpieza
+    excluir_en_nombre:
+      - farmacos
+      - medicamentos
+      - susp iny
+      - suspension inyectable
+      - solucion inyectable
+      # Radiología (jeringas de inyector): dispositivo especializado
+      - medio de contraste
+      - agente de contraste
+      - inyector de contraste
+      # Servicios (personal de aseo), no venta de productos
+      - servicio de aseo
+      - serv de aseo
+      - servs de aseo
+      - servicio complementario de aseo
+      - servicios externos de aseo
+      - aseo integral
+      - serv integral
+      - provision de personal
+      - servicio de limpieza
+      - serv de limpieza
+      - limpieza de fosas
+      - fosas
+      - alcantarillado
+      - concesion
+      - aseo y ornato
+      # EPP industrial y agua potable: nunca son insumo médico, aunque digan "guantes"/"cloro"
+      - soldador
+      - soldar
+      - tacticos
+      - motorista
+      - anticorte
+      - anti corte
+      - cabritilla
+      - descarne
+      - de cuero
+      - zapatos de seguridad
+      - ropa de trabajo
+      - cascos
+      - cuadrilla
+      - agua potable
+      - apr
+      - sanitario rural
+      - cloro gas
+    # Claves genéricas que no alcanzan para anular una exclusión "salvo clave
+    # específica": "EPP: guantes y lentes" se descarta; "EPP: guantes, mascarillas y
+    # pecheras" no.
+      - jeringa prellenada
+      - jeringas prellenadas
+      - jeringa precargada
+      - jeringas precargadas
+    no_rescatan:
+      - guantes
+      - cloro
+    # Especialidades clínicas: suelen comprar dispositivos técnicos o de marca, no
+    # productos de reventa. Si el nombre las menciona, sus claves genéricas
+    # ("Insumos médicos para angiografía") no bastan: deciden los ítems (una línea
+    # de guantes o gasas sí cuenta). Una clave dentro de la frase ("jeringa
+    # inyectora") nunca cuenta.
+    especialidades:
+      - angiografia
+      - hemodinamia
+      - traumatologia
+      - cardiocirugia
+      - cirugia cardiaca
+      - cirugia robotica
+      - laparoscopia
+      - dialisis
+      - hemodialisis
+      - oftalmologia
+      - neurocirugia
+      - vascular
+      - urologia
+      - endoscopia
+      - radiologia
+      - resonador
+      - resonancia magnetica
+      - jeringa inyectora
+      - formalina
+    # Claves que nombran un tipo de producto sin decir cuál (puede ser regulado o
+    # no): en especialidades no bastan, y para "solo regulados" mandan las líneas.
+      - oculoplastia
+      - pabellon
+    claves_genericas:
+      - insumos medicos
+      - guantes
+      - jeringas
+      - mascarillas
+      - cloro
+    excluir_en_nombre_salvo_clave_especifica:
+      # EPP de soldadura ("bolsas con soldadura estrella" sí se revisan)
+      - guantes de soldadura
+      - guantes para soldadura
+      - trabajos de soldadura
+      # Cloro para tratamiento de agua o de laboratorio (no es producto de aseo)
+      - tratamiento de agua
+      - planta de tratamiento
+      - agua rural
+      - agua de bebida
+      - potabilizacion
+      - analizador de cloro
+      - medidor de cloro
+      - cloro residual
+      - cloro libre y total
+      # Guantes de EPP industrial (si el nombre trae además otra clave, p. ej.
+      # "guantes de nitrilo" o "mascarillas", se revisa igual)
+      - guantes de seguridad
+      - guantes de trabajo
+      - guantes de jardineria
+      - proteccion personal
+      - epp
+      - implementos de seguridad
+      - elementos de seguridad
+      - lentes de seguridad
+    excluir_en_nombre_salvo_clave:
+      # Recolección de basura (servicio), salvo que se compren bolsas, etc.
+      - recoleccion
+      - residuos
+      # Mascarillas que son dispositivos de terapia, no insumo de reventa
+      - mascarillas laringeas
+      - mascarillas de nebulizacion
+      - mascarillas nebulizador
+      - mascarillas de anestesia
+      - mascarillas anestesia
+      - aerocamara
+      # Insumos clínicos especializados (normalmente dispositivos regulados).
+      - cateteres
+      - sondas
+      - endotraqueal
+      - endotqq
+      - tuboendotqq
+      - accesos venosos
+      - suturas quirurgicas
+      - parches dea
+      - stents
+      - angioplastia
+      - implantes
+      - protesis
+      - marcapasos
+      - osteosintesis
+      - nebulizador
+
+  mobiliario:
+    nombre: "Mobiliario de oficina, escolar y almacenaje"
+    # La descripción general menciona mobiliario de paso ("incluye mobiliario"):
+    # solo cuentan nombre e ítems.
+    detectar_en_descripcion: false
+    palabras_clave:
+      - mobiliario
+      - muebles
+      - sillas
+      - sillones
+      - sillas de oficina
+      - sillas ergonomicas
+      - sillas escolares
+      - sillas apilables
+      - mesas
+      - mesas escolares
+      - mesas de reunion
+      - mesas de comedor
+      - mesas de casino
+      - mesas plegables
+      - escritorios
+      - estaciones de trabajo
+      - pupitres
+      - cajoneras
+      - credenzas
+      - kardex
+      - archivadores metalicos
+      - muebles archivadores
+      - estantes
+      - estanterias
+      - repisas
+      - lockers
+      - casilleros
+      - armarios
+      - roperos
+      - camarotes
+      - literas
+      - pizarras
+      - pizarrones
+    palabras_amplias:
+      - mobiliario
+      - muebles
+    excluir_en_nombre:
+      - arriendo
+      - arrendamiento
+      - reparacion
+      - mantencion
+      - mantenimiento
+      - tapizado
+      - retapizado
+      - traslado
+      - mudanza
+      - a medida
+      - fabricacion
+      - bienes muebles
+      - remate
+      - mobiliario urbano
+      - escritorio remoto
+      - escritorio virtual
+      # "Mesa" que no es un mueble
+      - mesa de ayuda
+      - mesa de servicio
+      - mesa de partes
+      - mesa tecnica
+      - mesa de dialogo
+      - mesa territorial
+      - mesa barrial
+      - mesa de coordinacion
+      - mesa comunal
+      - mesa regional
+      - concesion
+      - mobiliario publicitario
+      - restauracion
+      - reacondicionamiento
+      - empotrado
+      - reemplazo de mueble
+      - viviendas
+      - silla rued
+      - diseccion
+    excluir_grupos: [clinico, servicios]
+    excluir_en_nombre_salvo_clave:
+      # "Escritorio" y "mesa" que no son muebles
+      - articulos de escritorio
+      - utiles de escritorio
+      - materiales de escritorio
+      - computadores de escritorio
+      - computador de escritorio
+      - lampara de escritorio
+      - tenis de mesa
+      - juegos de mesa
+      # Mobiliario clínico (no elegido) y "mesas de trabajo" como reuniones
+      - sillas de ruedas
+      - sillas de toma de muestras
+      - sillon dental
+      - sillon odontologico
+      - sillon de dialisis
+      - mobiliario clinico
+      - mobiliario medico
+      - mobiliario hospitalario
+      - sillones reclinables de hospital
+      - mesa quirurgica
+      - mesa de mayo
+      - mesa de examen
+      - mesa ginecologica
+      - mesa de procedimientos
+      - mesas de trabajo
+      - insumos de escritorio
+      - escaner de escritorio
+      - mobiliario de laboratorio
+
+  oficina_libreria:
+    nombre: "Artículos de oficina y librería"
+    detectar_en_descripcion: false
+    palabras_clave:
+      - articulos de oficina
+      - utiles de oficina
+      - materiales de oficina
+      - insumos de oficina
+      - articulos de escritorio
+      - utiles de escritorio
+      - insumos de escritorio
+      - materiales de escritorio
+      - articulos de libreria
+      - materiales de libreria
+      - insumos de libreria
+      - utiles escolares
+      - material escolar
+      - papeleria
+      - resmas
+      - papel fotocopia
+      - papel para fotocopiadora
+      - papel para impresora
+      - papel bond
+      - papel carta
+      - toner
+      - cartuchos de tinta
+      - tintas para impresora
+      - archivadores
+      - carpetas
+      - lapices
+      - lapiz
+      - destacadores
+      - corchetes
+      - corcheteras
+      - perforadoras
+      - notas adhesivas
+      # "Sobre" suelto es preposición ("Curso sobre…", "Sobre techo"): solo frases.
+      - sobres de papel
+      - sobres americanos
+      - sobres de oficio
+      - sobres carta
+      - sobres manila
+      - sobres kraft
+      - cuadernos
+      - etiquetas adhesivas
+      - calculadoras
+      - plumones
+      - cinta adhesiva
+    palabras_amplias:
+      - articulos de oficina
+      - utiles de oficina
+      - materiales de oficina
+      - insumos de oficina
+      - articulos de escritorio
+      - utiles de escritorio
+      - articulos de libreria
+      - materiales de libreria
+      - insumos de libreria
+      - utiles escolares
+      - material escolar
+      - insumos de escritorio
+      - materiales de escritorio
+    excluir_en_nombre:
+      - imprenta
+      - servicio de impresion
+      - servicios de impresion
+      - impresion de
+      # Material gráfico impreso (servicio de imprenta)
+      - papeleria de difusion
+      - material de difusion
+      - folletos
+      - dipticos
+      - tripticos
+      - outsourcing
+      - arriendo
+      - arrendamiento
+      - mantencion
+      - reparacion
+      - carpeta asfaltica
+      - carpeta de rodado
+      # Lápices de insulina ("INSUL GLULI ... LAPIZ REUTIL")
+      - lapices desechables
+      - lapiz desechable
+      - lapiz reutilizable
+      - lapiz reutil
+      - insul
+    excluir_grupos: [clinico, servicios]
+    excluir_en_nombre_salvo_clave:
+      - archivadores metalicos
+      - muebles archivadores
+
+  computacion_electronica:
+    nombre: "Computación y electrónica"
+    detectar_en_descripcion: false
+    palabras_clave:
+      - computadores
+      - computadoras
+      - notebooks
+      - laptops
+      - computadores portatiles
+      - equipos computacionales
+      - equipos de computacion
+      - equipamiento computacional
+      - tablets
+      - monitores
+      - pantallas
+      - televisores
+      - smart tv
+      - proyectores
+      - data show
+      - impresoras
+      - multifuncionales
+      - escaneres
+      - scanner
+      - discos duros
+      - pendrives
+      - memorias usb
+      - teclados
+      - mouse
+      - parlantes
+      - camaras web
+      - webcam
+      - telefonos celulares
+      - celulares
+      - smartphones
+      - telefonos ip
+      - routers
+      - switches
+      - access point
+      - accesorios computacionales
+      - perifericos
+      - componentes computacionales
+      - licencias de software
+      - licencias microsoft
+      - antivirus
+      - servidores
+      - servidor
+      - almacenamiento nas
+      - nas
+      - ups
+      - discos ssd
+      - radios portatiles
+      - radios de comunicacion
+      - equipos de radiocomunicacion
+      - microfonos
+      - camaras fotograficas
+      - amplificadores de audio
+      - consola de audio
+      - equipos de audio
+      - telon de proyeccion
+      - relojes control de asistencia
+      - relojes biometricos
+      - reloj biometrico
+    palabras_amplias:
+      - equipos computacionales
+      - equipos de computacion
+      - equipamiento computacional
+      - accesorios computacionales
+      - perifericos
+      - componentes computacionales
+    excluir_en_nombre:
+      - arriendo
+      - arrendamiento
+      - leasing
+      - mantencion
+      - mantenimiento
+      - reparacion
+      - soporte tecnico
+      - servicio tecnico
+      - desarrollo de software
+      - outsourcing
+      - telefonia movil
+      - planes de telefonia
+      - servicio de telefonia
+      - servicio de impresion
+      - servicios de impresion
+      # Equipos de laboratorio y de eventos
+      - criostato
+      - microtomo
+      - impresora de cassettes
+      - amplificacion e iluminacion
+      - amplificacion iluminacion
+      - sistemas de amplificacion
+      - camaras submarinas
+      # "Monitores" que son personas
+      - ejecutivos de informacion
+      - monitores deportivos
+      - monitores de talleres
+      - contratacion de monitor
+      - coaching
+      - iluminacion escenica
+      - soporte de licencias
+    excluir_grupos: [clinico, servicios]
+    excluir_en_nombre_salvo_clave:
+      # Equipos médicos y EPP que se llaman igual
+      - monitores multiparametro
+      - monitores multiparametricos
+      - monitores de signos vitales
+      - monitores fetales
+      - monitores desfibriladores
+      - monitores des
+      - monitores o medidores
+      # Papel: es de oficina
+      - papel para fotocopiadora o impresora
+      - papel para impresora
+      - monitores cardiacos
+      - monitores de pacientes
+      - pantallas faciales
+      - pantalla de proteccion facial
+
+  ferreteria_herramientas:
+    nombre: "Ferretería y herramientas"
+    detectar_en_descripcion: false
+    palabras_clave:
+      - ferreteria
+      - articulos de ferreteria
+      - materiales de ferreteria
+      - insumos de ferreteria
+      - productos de ferreteria
+      - herramientas
+      - herramientas manuales
+      - herramientas electricas
+      - taladros
+      - atornilladores
+      - esmeriles
+      - sierras electricas
+      - sierra circular
+      - motosierras
+      - martillos
+      - alicates
+      - destornilladores
+      - escaleras de aluminio
+      - escaleras tijera
+      - carretillas
+      - pinturas
+      - esmaltes
+      - brochas
+      - rodillos para pintar
+      - diluyentes
+      - candados
+      - cerraduras
+      - tornillos
+      - pernos
+      - clavos
+      - mangueras
+      - extensiones electricas
+      - alargadores
+      - ampolletas
+      - herramientas de jardin
+      - articulos de jardineria
+      - cortacesped
+      - cortadora de pasto
+      - desbrozadora
+      - desbrozadoras
+      - orilladora
+      - riego por goteo
+      - aspersores
+      - transpaleta
+      - transpaletas
+      - carros de carga
+      - carro de carga
+      - cajas organizadoras
+      - contenedores plasticos
+      - pallets plasticos
+      - estanterias metalicas
+      - racks de bodega
+    palabras_amplias:
+      - ferreteria
+      - articulos de ferreteria
+      - materiales de ferreteria
+      - insumos de ferreteria
+      - productos de ferreteria
+      - herramientas
+    excluir_en_nombre:
+      - reparacion
+      - mantencion
+      - mantenimiento
+      - arriendo
+      - arrendamiento
+      - servicio de pintura
+      - trabajos de pintura
+      - pintado
+      - demarcacion
+      - taller de pintura
+      - curso de pintura
+      - escaleras mecanicas
+      # "Herramientas" que no son de ferretería (consultoría, software)
+      - herramientas de gestion
+      - herramientas digitales
+      - herramientas tecnologicas
+      - herramientas informaticas
+      - herramientas metodologicas
+      - herramientas diagnosticas
+      - servicio de confeccion
+      - radier
+      - reconstruccion
+    excluir_grupos: [clinico, servicios]
+    excluir_en_nombre_salvo_clave:
+      # Cursos, salvo que se compren las herramientas ("Herramientas para taller de capacitación")
+      - capacitacion
+      - curso
+      # Obras: se descartan salvo que se compren materiales ("ferretería para obras menores")
+      - obras
+      - construccion
+      - pinturas artisticas
+
+  hogar_menaje:
+    nombre: "Electrodomésticos, hogar y menaje"
+    detectar_en_descripcion: false
+    palabras_clave:
+      - electrodomesticos
+      - linea blanca
+      - refrigeradores
+      - frigobar
+      - congeladores
+      - lavadoras
+      - secadoras
+      - hornos microondas
+      - microondas
+      - hervidores
+      - cafeteras
+      - termos
+      - estufas
+      - calefactores
+      - ventiladores
+      - aspiradoras
+      - planchas de ropa
+      - planchas a vapor
+      - planchas electricas
+      - licuadoras
+      - batidoras
+      - vajilla
+      - menaje
+      - articulos de menaje
+      - cubiertos
+      - platos
+      - vasos
+      - tazas
+      - ollas
+      - sartenes
+      - utensilios de cocina
+      - ropa de cama
+      - sabanas
+      - frazadas
+      - cobertores
+      - edredones
+      - almohadas
+      - colchones
+      - toallas de bano
+      - cortinas
+      - purificadores de aire
+      - deshumidificadores
+      - aire acondicionado portatil
+      - dispensadores de agua
+      - dispensador de agua
+      - equipamiento de cocina
+      - cocinas industriales
+      - cocina industrial
+      - freidoras
+      - hornos industriales
+      - horno industrial
+      - batidora industrial
+      - termos industriales
+    palabras_amplias:
+      - electrodomesticos
+      - linea blanca
+      - menaje
+      - articulos de menaje
+      - ropa de cama
+      - utensilios de cocina
+      - equipamiento de cocina
+    excluir_en_nombre:
+      - reparacion
+      - mantencion
+      - mantenimiento
+      - arriendo
+      - arrendamiento
+      - instalacion de aire
+      - servicio de alimentacion
+      - servicios de alimentacion
+      - ventiladores mecanicos
+      - ventilacion mecanica
+      - ventiladores hamilton
+      - ventiladores mt
+      - lavado
+      - lavadoras ultrasonicas
+      - lavadoras clinicas
+      - termo panel
+      - termopanel
+      - taza de wc
+      - inodoro
+      - caldera
+    excluir_grupos: [clinico, servicios]
+    excluir_en_nombre_salvo_clave:
+      # Equipos clínicos que se llaman igual
+      - refrigeradores de vacunas
+      - refrigeradores clinicos
+      - refrigeradores farmaceuticos
+      - congeladores clinicos
+      - colchones antiescaras
+      - colchones clinicos
+      - planchas de zinc
+      - planchas de terciado
+      - planchas de osb
+      - planchas de yeso
+      - refrigeradores de farmacia
+      - refrigerador de farmacia
+
+  vestuario_textiles:
+    nombre: "Vestuario, uniformes y textiles"
+    detectar_en_descripcion: false
+    palabras_clave:
+      - vestuario
+      - uniformes
+      - ropa
+      - ropa corporativa
+      - ropa de trabajo
+      - poleras
+      - polerones
+      - camisas
+      - pantalones
+      - parkas
+      - chaquetas
+      - cortavientos
+      - chalecos
+      - delantales
+      - buzos
+      - calzado
+      - calzado de seguridad
+      - zapatos de seguridad
+      - zapatillas
+      - botas
+      - gorros
+      - jockeys
+      - mochilas
+      - trajes
+      - textiles
+      - telas
+    palabras_amplias:
+      - vestuario
+      - uniformes
+      - ropa
+      - textiles
+      - calzado
+      - ropa de trabajo
+    # Unidades compradoras: "Uniformes para la Dirección de Obras" sí es compra.
+    ignorar:
+      - direccion de obras
+      - direccion de obras municipales
+      - departamento de obras
+    excluir_en_nombre:
+      - lavanderia
+      - lavado de ropa
+      - arriendo
+      - reparacion
+      - habilitacion
+      - antibalas
+      - balisticos
+      - plomados
+      # "Vestuarios" y camarines de un recinto (obra)
+      - construccion
+      - obras
+      - camarines
+      # Beneficios en dinero, no prendas
+      - gift card
+      - tarjeta tipo gift card
+      - vales
+      - administracion de beneficios
+      # Ortopedia y ropa quirúrgica
+      - bota de unna
+      - botas de descarga
+      - pavlik
+      - paquetes de ropa
+      - juntas obturadoras
+    excluir_grupos: [clinico, servicios]
+    excluir_en_nombre_salvo_clave:
+      - ropa de cama
+
+  deporte_didactico:
+    nombre: "Deporte, juguetes y material didáctico"
+    detectar_en_descripcion: false
+    palabras_clave:
+      - articulos deportivos
+      - implementos deportivos
+      - equipamiento deportivo
+      - material deportivo
+      - balones
+      - pelotas
+      - colchonetas
+      - maquinas de ejercicio
+      - juguetes
+      - material didactico
+      - materiales didacticos
+      - juegos didacticos
+      - juegos de mesa
+      - instrumentos musicales
+      - trofeos
+      - medallas
+      - galvanos
+      - copas deportivas
+      - estatuillas
+      - articulos de premiacion
+    palabras_amplias:
+      - articulos deportivos
+      - implementos deportivos
+      - equipamiento deportivo
+      - material deportivo
+      - material didactico
+      - materiales didacticos
+    excluir_en_nombre:
+      - arriendo
+      - reparacion
+      - mantencion
+      - juegos infantiles
+      - multicancha
+      - cancha
+      - balon de gas
+      - balones de gas
+      - balon de oxigeno
+    excluir_grupos: [clinico, servicios]
+    excluir_en_nombre_salvo_clave:
+      # Servicios (clases, talleres) salvo que se compren materiales
+      - talleres
+      - clases
+      - escuela deportiva
+
+  # Pedido del 18-11-2026 («agrega el rubro de libros y material educativo»): una Compra Ágil
+  # de 45 diccionarios no calzaba con ningún rubro («libros» estaba en deporte_didactico).
+  libros_educativo:
+    nombre: "Libros y material educativo"
+    detectar_en_descripcion: false
+    palabras_clave:
+      - libros
+      - libro de lectura
+      - diccionarios
+      - enciclopedias
+      - atlas
+      - textos escolares
+      - cuentos
+      - novelas
+      - material educativo
+      - materiales educativos
+      - material pedagogico
+      - materiales pedagogicos
+      - recursos pedagogicos
+      - recursos educativos
+      - laminas educativas
+      - globos terraqueos
+    palabras_amplias:
+      - material educativo
+      - materiales educativos
+      - material pedagogico
+      - materiales pedagogicos
+      - recursos pedagogicos
+      - recursos educativos
+    excluir_en_nombre:
+      # Servicios editoriales y eventos, no libros para revender.
+      - ediciones
+      - edicion
+      - publicacion
+      - impresion
+      - imprenta
+      - diagramacion
+      - fiesta del libro
+      - feria del libro
+      - escritores
+      - cuentacuentos
+      - separadores
+      - libros contables
+      - libro de remuneraciones
+      - plataforma
+      - suscripcion
+      - licencias
+    excluir_grupos: [clinico, servicios]
+
+  # --- Rubros agregados tras el censo de grupos (segmentos ONU 30, 39, 26, 13, 22,
+  # 41, 25, 15, 23, 46): productos que se compran y revenden sin permisos grandes.
+  construccion_electricos:
+    nombre: "Materiales de construcción, eléctricos e iluminación"
+    detectar_en_descripcion: false
+    palabras_clave:
+      - materiales de construccion
+      - materiales para construccion
+      - insumos de construccion
+      - cemento
+      - sacos de cemento
+      - yeso
+      - planchas de yeso
+      - volcanita
+      - fibrocemento
+      - planchas de zinc
+      - planchas osb
+      - terciado
+      - madera dimensionada
+      - pino dimensionado
+      - ceramicas
+      - porcelanato
+      - pegamento para ceramica
+      - fragüe
+      - puertas
+      - ventanas
+      - vidrios
+      - griferia
+      - griferias
+      - artefactos sanitarios
+      - lavamanos
+      - inodoros
+      - tuberias
+      - tubos de pvc
+      - tubos corrugados
+      - canerias
+      - fittings
+      - materiales electricos
+      - materiales de electricidad
+      - insumos electricos
+      - cables electricos
+      - conductores electricos
+      - enchufes
+      - interruptores
+      - tableros electricos
+      - luminarias
+      - focos led
+      - tubos led
+      - paneles led
+      - reflectores led
+      - iluminacion led
+      - articulos de iluminacion
+      - baterias
+      - baterias recargables
+      - pilas
+      - generador electrico
+      - generadores electricos
+      - grupo electrogeno
+      - betonera
+      - placa compactadora
+    palabras_amplias:
+      - materiales de construccion
+      - materiales para construccion
+      - insumos de construccion
+      - materiales electricos
+      - materiales de electricidad
+      - insumos electricos
+    excluir_en_nombre:
+      # Obras, servicios y abreviaturas vistas en el radar (CONSTRUCCION LUMINARIAS, SERV., INST., REP. Y REV.)
+      - construccion luminarias
+      - construccion estaciones
+      - diseno
+      - serv
+      - inst
+      - intalacion
+      - reposicion e instalacion
+      - restauracion
+      - rep y rev
+      - limpieza
+      - combustible
+      - combustibles
+      - obra
+      - obras
+      - construccion de
+      - reposicion de
+      - conservacion
+      - mejoramiento
+      - habilitacion
+      - instalacion
+      - mantencion
+      - mantenimiento
+      - reparacion
+      - arriendo
+      - arrendamiento
+      - servicio
+      - proyecto electrico
+      - conexiones electricas
+      - empalme
+      - alumbrado publico
+      - fotovoltaico
+      - fotovoltaicos
+      - asfalto
+      - mezcla asfaltica
+      - emulsion
+      - hormigon premezclado
+      - pavimento
+      - pavimentos
+      - aridos
+      - material petreo
+      - puertas automaticas
+      # A medida: se fabrican, no se revenden
+      - termo panel
+      - termopanel
+      - a medida
+      - ventanas de oportunidad
+      - ventana de atencion
+      # "Vidrio" como material de otro producto (matraz de vidrio pyrex)
+      - pyrex
+      - borosilicato
+      - matraz
+      - baterias de cocina
+      - bateria de cocina
+      - baterias de test
+      - bateria de test
+      - bateria de pruebas
+      - baterias de pruebas
+      - bateria psicometrica
+    excluir_grupos: [clinico, servicios]
+    excluir_en_nombre_salvo_clave:
+      - vivienda
+      - viviendas
+
+  laboratorio:
+    nombre: "Instrumental e insumos de laboratorio (sin reactivos)"
+    detectar_en_descripcion: false
+    palabras_clave:
+      - material de laboratorio
+      - materiales de laboratorio
+      - insumos de laboratorio
+      - articulos de laboratorio
+      - instrumental de laboratorio
+      - equipamiento de laboratorio
+      - equipos de laboratorio
+      - material de vidrio
+      - vidrieria de laboratorio
+      - matraces
+      - matraz
+      - probetas
+      - vasos precipitados
+      - pipetas
+      - micropipetas
+      - puntas para micropipeta
+      - tubos de ensayo
+      - placas petri
+      - gradillas
+      - microscopio
+      - microscopios
+      - estereoscopio
+      - lupas
+      - balanza analitica
+      - balanzas analiticas
+      - balanza de precision
+      - balanzas de precision
+      - phmetro
+      - phmetros
+      - termometros
+      - termohigrometros
+      - data logger
+      - dataloggers
+      - manometro
+      - manometros
+      - agitador magnetico
+      - agitadores magneticos
+      - placa calefactora
+      - centrifuga
+      - centrifugas
+      - estufa de cultivo
+      - bano termoregulado
+      - instrumentos de medicion
+      - instrumentos de medida
+      - kit de ciencias
+      - laboratorio de ciencias
+    palabras_amplias:
+      - material de laboratorio
+      - materiales de laboratorio
+      - insumos de laboratorio
+      - articulos de laboratorio
+      - equipamiento de laboratorio
+      - equipos de laboratorio
+      - instrumentos de medicion
+      - instrumentos de medida
+    excluir_en_nombre:
+      - reactivos
+      - reactivo
+      - examenes
+      - examen de
+      - test reportado
+      - comodato
+      - tecnica automatizada
+      - inmunohistoquimica
+      - hematologia
+      - bacteriologia
+      - microbiologia clinica
+      # Reactivos/kits de identificación microbiológica (el ítem ONU dice "Reactivos…")
+      - kit de identificacion
+      - streptococcus
+      - oxidasa
+      - banco de sangre
+      - pcr
+      - calibracion
+      - certificacion
+      - mantencion
+      - mantenimiento
+      - reparacion
+      - arriendo
+      - servicio
+      - analisis de
+      - toma de muestras
+      - laboratorio clinico
+      - mobiliario de laboratorio
+    excluir_grupos: [clinico, servicios]
+
+  repuestos_vehiculos:
+    nombre: "Repuestos, neumáticos, lubricantes y accesorios vehiculares"
+    detectar_en_descripcion: false
+    palabras_clave:
+      - repuestos
+      - repuestos automotrices
+      - repuestos para vehiculos
+      - repuestos vehiculares
+      - repuestos de maquinaria
+      - neumaticos
+      - neumatico
+      - camaras de neumatico
+      - baterias para vehiculos
+      - bateria para vehiculo
+      - baterias automotrices
+      - lubricantes
+      - aceites lubricantes
+      - aceite de motor
+      - aceites de motor
+      - aceite hidraulico
+      - aceites hidraulicos
+      - grasas lubricantes
+      - liquido de frenos
+      - refrigerante para motor
+      - filtros de aceite
+      - filtros de aire
+      - filtros de combustible
+      - pastillas de freno
+      - plumillas
+      - accesorios para vehiculos
+      - accesorios vehiculares
+      - bicicletas
+      - cascos para motocicleta
+    palabras_amplias:
+      - repuestos
+      - accesorios para vehiculos
+      - accesorios vehiculares
+    excluir_en_nombre:
+      # Repuestos de equipos que no son vehículos
+      - construccion estaciones
+      - construccion de
+      - cerec
+      - dental
+      - insumos impresion
+      - insumos de impresion
+      - adquisicion de vehiculo
+      - adquisicion de vehiculos
+      - adquisicion de camion
+      - adquisicion de camioneta
+      - adquisicion de ambulancia
+      - arriendo
+      - arrendamiento
+      - leasing
+      - mantencion
+      - mantenimiento
+      - reparacion
+      - servicio
+      - transporte
+      - combustible
+      - combustibles
+      - petroleo
+      - gasolina
+      - diesel
+      - parafina
+      - kerosene
+      - lubricantes oculares
+      - lubricante ocular
+      - lubricante vaginal
+      - lubricantes vaginales
+      - repuestos medicos
+      - repuestos de equipos medicos
+      - autoclave
+      - autoclaves
+      - campana de extraccion
+      - dron
+      - drones
+      - aeronave
+      - aeronaves
+      - simulador
+    excluir_grupos: [clinico, servicios]
+
+  seguridad_epp:
+    nombre: "Seguridad, EPP, señalética y protección contra incendios"
+    detectar_en_descripcion: false
+    palabras_clave:
+      - elementos de proteccion personal
+      - elementos de proteccion
+      - equipos de proteccion personal
+      - articulos de seguridad
+      - implementos de seguridad
+      - epp
+      - cascos de seguridad
+      - lentes de seguridad
+      - antiparras
+      - protectores auditivos
+      - fonos auditivos
+      - guantes de seguridad
+      - guantes de trabajo
+      - arnes de seguridad
+      - chalecos reflectantes
+      - chaleco reflectante
+      - chalecos geologos
+      - conos de seguridad
+      - conos viales
+      - cinta de peligro
+      - barreras peatonales
+      - senaletica
+      - senaleticas
+      - letreros de seguridad
+      - extintores
+      - extintor
+      - gabinetes de incendio
+      - detectores de humo
+      - detector de humo
+      - luces de emergencia
+      - camaras de seguridad
+      - camaras de vigilancia
+      - botiquines
+      - botiquin
+      - kits de emergencia
+      - kit de emergencia
+    palabras_amplias:
+      - elementos de proteccion personal
+      - elementos de proteccion
+      - equipos de proteccion personal
+      - articulos de seguridad
+      - implementos de seguridad
+      - epp
+    excluir_en_nombre:
+      # Recambio de cámaras: servicio
+      - servicio de recambio
+      - recambio de camaras
+      - servicio de seguridad
+      - servicios de seguridad
+      - guardias
+      - vigilantes
+      - vigilancia de
+      - monitoreo
+      - recarga de extintores
+      - mantencion de extintores
+      - mantencion
+      - mantenimiento
+      - reparacion
+      - instalacion de camaras
+      - instalacion de senaletica
+      - provision e instalacion
+      - suministro e instalacion
+      - sistema de televigilancia
+      - cctv
+      - capacitacion
+      - curso
+      - armamento
+      - armas
+      - municion
+      - municiones
+      - chalecos antibalas
+      - antibalas
+      - balisticos
+      - senaletica vial
+      - demarcacion
+      - senales verticales
+    excluir_grupos: [clinico, servicios]
+
+  consultoria_gestion_bi:
+    nombre: "Consultoría en gestión, BI y control de gestión"
+    # La descripción general suele nombrar unidades ("Depto. de Planificación
+    # Estratégica y Control de Gestión"): para este rubro solo cuentan nombre e ítems.
+    detectar_en_descripcion: false
+    # La categoría/producto ONU "Servicios de consultoría de gestión" se usa para
+    # casi cualquier servicio profesional (médicos, abogados…): no cuenta.
+    usar_clasificacion_onu: false
+    palabras_clave:
+      - consultoria en gestion
+      - consultoria para la gestion
+      - asesoria en gestion
+      - gestion estrategica
+      - modelo de gestion
+      - gestion de procesos
+      - mejora de procesos
+      - mejoramiento de procesos
+      - levantamiento de procesos
+      - rediseno de procesos
+      - plan estrategico
+      - inteligencia de negocios
+      - business intelligence
+      - servicios bi
+      - solucion bi
+      - plataforma bi
+      - power bi
+      - microstrategy
+      - tableau
+      - qlik
+      - dashboard
+      - tablero de control de gestion
+      - tablero de gestion
+      - tablero de indicadores
+      - cuadro de mando
+      - sistema de indicadores
+      - indicadores de desempeno
+      - kpi
+      - analisis de datos
+      - analitica de datos
+      - visualizacion de datos
+      - ciencia de datos
+      - arquitectura de datos
+      - arquitectura de informacion
+      - arquitectura empresarial
+      - arquitectura de procesos
+      - gestion financiera
+      - control presupuestario
+      - control financiero
+      - modelo de costos
+      - estudio de costos
+      - reportabilidad
+    # Débiles: también son nombres de unidades o frases de informes ("reporte con
+    # indicadores de gestión"). Cuentan en el nombre; en ítems, solo junto a otra clave.
+      - capacitacion en power bi
+      - curso de power bi
+      - capacitacion en excel
+      - curso de excel
+      - excel avanzado
+      - capacitacion en indicadores
+      - capacitacion en control de gestion
+      - capacitacion en analisis de datos
+      - curso de analisis de datos
+    palabras_debiles:
+      - tablero de control
+      - control de gestion
+      - planificacion estrategica
+      - indicadores de gestion
+    oc_maximo_por_dia: 100
+    palabras_candidatas:
+      - consultoria
+      - asesoria
+      - servicios profesionales
+    # Órdenes de compra. El producto de cada ítem suele ser el nombre ONU:
+    #   productos_genericos: productos ONU que se usan para cualquier servicio
+    #     profesional; no cuentan por sí solos (se mira la especificación).
+    #   especificacion_si_producto: si el producto no trae palabra clave, la
+    #     especificación del comprador solo se revisa en estos productos ("Servicios
+    #     de catering" para una "jornada de plan estratégico" no es consultoría).
+    productos_genericos:
+      - servicios de consultoria de gestion
+      - servicios de asesoria de gestion
+      - consultoria de gestion
+      - asesoria de gestion
+    especificacion_si_producto:
+      - consultoria
+      - asesoria
+      - servicios profesionales
+      - apoyo gerencial
+      - software
+      - licencias
+      - sistemas de informacion
+      - servicios informaticos
+      - plataforma
+      - capacitacion
+      - formacion
+      - cursos
+      - diplomado
+      - estudios
+    ignorar:
+      - direccion de obras
+      - direccion de obras municipales
+      - direccion de obras hidraulicas
+      - direccion de obras portuarias
+      - direccion general de obras publicas
+      - ministerio de obras publicas
+    excluir_en_nombre:
+      - asesoria juridica
+      - asesoria legal
+      - consultoria juridica
+      - inspeccion tecnica
+      - inspeccion fiscal
+      - pavimentacion
+      - repavimentacion
+      # Formación académica y trámites sanitarios, no consultoría de gestión
+      - diplomado
+      - resolucion sanitaria
+      - resoluciones sanitarias
+      - gestion documental
+      - modalidad saas
+    excluir_en_nombre_salvo_clave:
+      # "Tablero de control" también es un tablero eléctrico.
+      - tablero de control electrico
+      - tablero electrico
+      - tablero de fuerza
+      # Construcción e ingeniería (salvo que el nombre traiga gestión/BI).
+      - obras
+      - obras civiles
+      - construccion
+      - arquitectura
+      - ingenieria civil
+      - impacto ambiental
+
+# Alertas regulatorias (ISP / Minsal). No excluyen nada: agregan las columnas
+# "alertas_regulatorias" y "solo_regulados" (= todo lo detectado es producto con
+# registro obligatorio), para filtrar en Power BI. "excepto": frases que se borran
+# antes de revisar (p. ej. "libre de látex" no es un guante de látex).
+# Fuente: investigación del 12-10-2026 con normativa del ISP, Minsal y BCN;
+# confírmalo con el ISP antes de comprometer contratos.
+alertas_regulatorias:
+  - palabras: [guantes de latex, guante latex, latex, guantes quirurgicos, guantes esteriles]
+    excepto: [libre de latex, libres de latex, sin latex, no latex, exento de latex, exentos de latex,
+              libre de polvo y latex, libres de polvo y latex, sin polvo ni latex, polvo ni latex,
+              latex free, pintura latex, pintura al latex, no contiene latex]
+    # En guantes de nitrilo o vinilo, "sin"/"libre de"/"s/" hasta 3 palabras antes de
+    # "látex" lo niega: "Guante nitrilo libre de polvo, látex".
+    negada_si_contiene: [nitrilo, vinilo]
+    nota: "Guantes de látex/quirúrgicos: registro ISP + conformidad por lote (DE 342/2004)"
+  - palabras: [jeringas, agujas hipodermicas, agujas desechables, aguja de jeringa]
+    nota: "Jeringas/agujas: registro ISP + conformidad por lote (DE 47/2025)"
+  - palabras: [n95, n 95, kn95, kn 95, ffp2, ffp 2, ffp3, ffp 3, respirador n95, respiradores desechables,
+               respirador desechable]
+    nota: "Respiradores N95/KN95: EPP inscrito en el RFI del ISP (Res. 45/2023)"
+  - palabras: [alcohol gel, clorogel, gel hidroalcoholico, gel hidro alcoholico, gel alcoholico,
+               solucion hidroalcoholica, gel antiseptico, gel desinfectante, higienizante de manos]
+    nota: "Alcohol gel: registro ISP como cosmético (Res. Minsal 199/2021)"
+  - palabras: [desinfectantes, cloro, hipoclorito, amonio cuaternario, sanitizantes, toallas desinfectantes]
+    excepto: [resistente a desinfectantes, compatible con desinfectantes, sin cloro, libre de cloro,
+              libres de cloro, exento de cloro, blanqueado sin cloro, analizador de cloro,
+              medidor de cloro, cloro residual, cloro libre y total, no desinfectante]
+    nota: "Desinfectantes/cloro: registro ISP 'D' (DS 157)"
+  - palabras: [jabon liquido, jabon de manos, jabon antibacterial]
+    nota: "Jabón de manos: producto de higiene con trámite ISP (DS 239/2002)"
+
+# Licitaciones activas: solo se pide el detalle de las que pasan el
+# filtro preliminar por nombre (ahorra llamadas). Con "false" se pide el
+# detalle de todas (mucho más lento).
+filtro_preliminar_por_nombre: true
+
+# Detalle de licitaciones: el de una licitación ya conocida se reutiliza (no se
+# vuelve a pedir) hasta que cambie su fecha de cierre o pasen estos días.
+refrescar_detalle_licitacion_dias: 7
+
+# Evaluación comercial (scripts/evaluar_licitaciones.py → informes/evaluacion/): costos que
+# se suman al precio de mercado para decidir GO / NO GO. Son supuestos: ajústalos a tu caso.
+evaluacion:
+  max_evaluadas: 10              # informes, GO/NO GO y correos para las mejores N
+  valor_hora: 6000               # CLP por hora de trabajo propio
+  horas_base: 4                  # preparar oferta, aceptar OC, facturar y cobrar
+  horas_por_linea: 0.25          # cotizar y comprar cada línea
+  horas_por_entrega: 3           # retirar y entregar
+  tasa_financiera_mensual: 0.015 # costo de financiar la compra hasta el pago (30 días)
+  # ¿Recuperas el IVA de tus compras como crédito fiscal (giro con IVA y facturas a tu nombre)?
+  # Si no, el IVA de la compra es costo y el de la venta se paga entero al SII: costos y ofertas
+  # se calculan sobre el precio con IVA.
+  recupera_iva_compras: true   # 02-12-2026: se postula con la empresa (1ª categoría, afecta a IVA)
+  # Bajo este % de líneas con precio no hay decisión: ⚪ FALTA PRECIO (el margen saldría de una parte del pedido).
+  cobertura_minima: 0.8
+  # Sin monto estimado publicado, el techo es lo que el Estado pagó en OC parecidas: NO GO si la oferta de esas
+  # líneas lo supera en más de tolerancia_sobre_oc, siempre que haya referencia en al menos referencia_minima
+  # de las líneas con precio.
+  tolerancia_sobre_oc: 0.20
+  referencia_minima: 0.5
+  utm: 72151                     # CLP (octubre 2026, por confirmar en sii.cl)
+  garantia_desde_utm: 1000       # fiel cumplimiento sobre 1.000 UTM
+  garantia_pct: 0.05
+  costo_emision_garantia_pct: 0.02
+  logistica_pct:                 # despacho desde Santiago, % del costo de la mercadería
+    cercana: 0.03                # Región Metropolitana
+    media: 0.06                  # Valparaíso, O'Higgins, Maule
+    lejana: 0.09                 # Coquimbo a Los Ríos
+    extrema: 0.12                # Arica a Antofagasta, Los Lagos a Magallanes
+  remitente:                     # firma de los borradores de correo a proveedores
+    empresa: "[Empresa]"
+    nombre: "[Nombre]"
+    cargo: "[Cargo]"
+    contacto: "[Contacto]"
+
+# Proveedores en la plataforma: al abrir una licitación o Compra Ágil, Claude busca en la web a
+# quién comprarle (necesita el secreto `anthropic_api_key` en Streamlit) y deja listo el correo
+# de solicitud de cotización. Cada búsqueda cuesta de ~US$0,30 (Haiku) a ~US$2 (Opus), según el modelo y las páginas que lea y queda
+# guardada en la rama `proveedores` (con el secreto `github_token`), así que no se paga dos veces.
+proveedores:
+  # Claude Haiku 5.5 (02-11): en la prueba encontró precio para 7/7 líneas por US$0,31; Opus gastó
+  # ~US$1,5–2 por búsqueda. Otros: claude-sonnet-5-5 (~US$0,50) o claude-opus-5-5 (caro).
+  modelo: "claude-haiku-5-5"
+  esfuerzo: "medium"             # low / medium / high: más esfuerzo, búsquedas más completas y caras
+  max_busquedas: 5               # búsquedas web por licitación (US$0,01 cada una)
+  max_paginas: 6                 # páginas que Claude abre: cada una se reenvía en cada ronda (lo que más gasta)
+  max_tokens_pagina: 8000        # cada página se corta en este largo
+  tope_usd_por_busqueda: 0.60    # la búsqueda se corta si pasa este gasto
+  tope_usd_diario: 3.0           # suma de las búsquedas del día en la plataforma (además pon un límite en
+                                 # console.anthropic.com › Facturación › Límites de gasto)
+  maximo: 6                      # proveedores por licitación
+  precios_por_linea: 3           # alternativas de precio por línea, de fuentes distintas (la evaluación usa la más barata)
+  # Apagada el 02-11: en la prueba, Claude Opus gastó ~US$1,5–2 por búsqueda (lee hasta 12 páginas y las
+  # reenvía en cada ronda). Encender solo con un modelo más barato y un límite de gasto en console.anthropic.com.
+  buscar_al_abrir: false         # true: busca sola al abrir la ficha; false: solo con el botón «Buscar proveedores»
+  maximo_al_abrir_por_dia: 10    # tope diario de búsquedas automáticas, sumando todas las sesiones (cuida el gasto)
+  # La búsqueda automática solo corre si falta precio (menos de evaluacion.cobertura_minima de las líneas) y el
+  # monto estimado llega a este mínimo (sin monto publicado sí busca). Con el botón se puede buscar igual.
+  monto_minimo_al_abrir: 1000000
+  rama: "proveedores"
+  precio_usd:                    # búsqueda web (las tarifas por token de cada modelo están en radar/proveedores.py)
+    busqueda: 0.01
+
+# Órdenes de compra: para los precios basta una muestra. Se piden a lo más estas
+# OC por rubro y día (cada rubro puede cambiarlo con oc_maximo_por_dia).
+ordenes_compra:
+  maximo_por_rubro_y_dia: 60
+
+rutas:
+  base_datos: "data/radar.db"
+  exportaciones: "data/exportaciones"
+  compras_agiles: "data/compras_agiles.json"
+  compra_agil_estado: "data/compra_agil_estado.json"

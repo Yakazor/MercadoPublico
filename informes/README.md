@@ -1,0 +1,40 @@
+# Informes
+
+Presupuestos de licitaciones con precios del mercado chileno (tiendas con link) y el precio que el
+Estado ya pagó en órdenes de compra. Se generan con `scripts/presupuesto.py`; los precios de mercado
+están en `informes/mercado/` con su fecha de consulta.
+
+- [Guía de uso y de postulación a Mercado Público (PDF)](Guia_Radar_Licitaciones.pdf) · [erratas y actualizaciones](Guia_erratas.md)
+- [Grupos de licitaciones: todos los segmentos vs los rubros del radar](grupos_licitaciones.md)
+- [Versiones en PDF de los informes](pdf/)
+
+Actualizado: 2026-12-02. Margen 20 %, otros costos 5 %, IVA 19 %.
+
+## Licitaciones vigentes
+
+Alertas: «supera monto» (la oferta total pasa el monto estimado), «faltan N precios» (ítems sin precio de mercado, fuera de los totales), «línea global» (unidad Global, Kit, Servicio o Lote: la cantidad real está en las bases) y «sin verificar» (algún precio usado no se confirmó en la página de la tienda).
+
+| Licitación | Rubro | Cierre | Ítems con precio | Costo neto | Oferta total (c/IVA) | Utilidad | Monto estimado | Alertas |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| [1428662-187-COT26](presupuestos/1428662-187-COT26.md) ADQUISICION DE JUEGOS DIDACTICOS, RECREATIVOS Y MATERIALES DE APOYO | Deporte, juguetes y material didáctico | 2026-12-03 | 2/18 | $68.771 | $98.204 | $13.754 | $260.000 | faltan 16 precios, sin verificar |
+| [2249-185-COT26](presupuestos/2249-185-COT26.md) MATERIALES DE FERRETERÍA PARA REMODELACIÓN DE OFICINA -- E102RT9 | Ferretería y herramientas | 2026-12-03 | 1/12 | $4.235 | $6.048 | $847 | $1.440.000 | faltan 11 precios, sin verificar |
+| [623-336-COT26](presupuestos/623-336-COT26.md) DGP-Adquisición de menaje | Electrodomésticos, hogar y menaje | 2026-12-03 | 0/5 | $0 | $0 | $0 | $150.000 | faltan 5 precios |
+| [3907-15-LE26](presupuestos/3907-15-LE26.md) ADQUISICIÓN DE JUGUETES Y CONFITES NAVIDAD COMUNAL 2026 PARA NIÑOS Y N | Deporte, juguetes y material didáctico | 2026-12-03 | 3/15 | $13.642.674 | $19.481.738 | $2.728.535 | — | faltan 12 precios |
+| [3756-55-LE26](presupuestos/3756-55-LE26.md) ADQUISICIÓN JUGUETES NAVIDAD 2026 MUNICIPALIDAD DE PELARCO | Deporte, juguetes y material didáctico | 2026-12-03 | 0/13 | $0 | $0 | $0 | — | faltan 13 precios |
+| [4513-10-LE26](presupuestos/4513-10-LE26.md) ADQUISICIÓN DE UNIFORMES PARA LA MUNICIPALIDAD | Vestuario, uniformes y textiles | 2026-12-03 | 0/16 | $0 | $0 | $0 | — | faltan 16 precios |
+| [691944-46-L126](presupuestos/691944-46-L126.md) Adquisición malla faenera esmalte corrosivo y otros | Ferretería y herramientas | 2026-12-03 | 0/17 | $0 | $0 | $0 | $4.148.000 | faltan 17 precios |
+| [2063-4-L126](presupuestos/2063-4-L126.md) Artículos de oficina | Artículos de oficina y librería | 2026-12-03 | 2/13 | $729.530 | $1.041.768 | $145.906 | $1.090.000 | faltan 11 precios, sin verificar |
+| [4323-243-COT26](presupuestos/4323-243-COT26.md) Recursos pedagógicos y sensoriales para la enseñanza a estudiantes no  | Libros y material educativo | 2026-12-04 | 1/19 | $39.662 | $56.637 | $7.932 | $950.000 | faltan 18 precios, sin verificar |
+| [4238-97-LE26](presupuestos/4238-97-LE26.md) EQUIPOS-EQUIPAMIENTO E INSUMOS CLINICOS -HAB. NUEVOS ESPACIOS DEPENDIE | Insumos médicos no regulados y aseo | 2026-12-04 | 0/19 | $0 | $0 | $0 | — | faltan 19 precios |
+| [2785-964-COT26](presupuestos/2785-964-COT26.md) SDA 6690 UTILES DE ASEO Y PRESENTACIÓN PERSONAL CONVENIO COMUNIDAD CRE | Insumos médicos no regulados y aseo | 2026-12-04 | 16/17 | $745.129 | $1.064.045 | $149.026 | $797.000 | supera monto, falta 1 precio, sin verificar |
+| [1481-35-COT26](presupuestos/1481-35-COT26.md) Cotización Artículos de Librería y otros – Saat Colegio Alta Cordiller | Artículos de oficina y librería | 2026-12-05 | 11/14 | $2.273.896 | $3.247.123 | $454.779 | $3.000.000 | supera monto, faltan 3 precios, sin verificar |
+| [3827-390-COT26](presupuestos/3827-390-COT26.md) Apósitos. S.C 3802 | Insumos médicos no regulados y aseo | 2026-12-05 | 0/4 | $0 | $0 | $0 | $6.895.500 | faltan 4 precios |
+| [5178-5766-COT26](presupuestos/5178-5766-COT26.md) INSUMOS DE LABORATORIO/ SP 1078074/NG | Instrumental e insumos de laboratorio (sin reactivos) | 2026-12-07 | 0/5 | $0 | $0 | $0 | $6.080.305 | faltan 5 precios |
+| [2467-135-LE26](presupuestos/2467-135-LE26.md) ADQUISICIÓN DE MAQUINARIAS Y HERRAMIENTAS | Ferretería y herramientas | 2026-12-07 | 1/17 | $179.700 | $256.611 | $35.940 | — | faltan 16 precios, sin verificar |
+| [3145-9-LE26](presupuestos/3145-9-LE26.md) SA 65 ADQ. PINTURAS DE INFRAESTRUCTURAS DE LA IBA | Ferretería y herramientas | 2026-12-07 | 2/14 | $642.424 | $917.381 | $128.485 | — | faltan 12 precios, sin verificar |
+| [1376-23-LE26](presupuestos/1376-23-LE26.md) ADQUISICIÓN DE MATERIALES DE CONSTRUCCIÓN Y OTROS | Materiales de construcción, eléctricos e iluminación | 2026-12-09 | 3/20 | $377.612 | $539.229 | $75.522 | — | faltan 17 precios, sin verificar |
+| [1952-103-LP26](presupuestos/1952-103-LP26.md) CONVENIO SUMINISTRO INSUMOS MEDICOS SUTURAS SEGUNDO LLAMADO PARA EL HO | Insumos médicos no regulados y aseo | 2026-12-09 | 0/20 | $0 | $0 | $0 | — | faltan 20 precios |
+| [693-38-LE26](presupuestos/693-38-LE26.md) INSUM TECNOLOGÍA FERRETERÍA Y ELÉCTR 2-19859 LAJ | Ferretería y herramientas | 2026-12-11 | 0/17 | $0 | $0 | $0 | — | faltan 17 precios |
+| [608-236-LR26](presupuestos/608-236-LR26.md) CME ADQUISICIÓN DE INSUMOS CLÍNICOS Y MATERIAL MÉDICO QUIRÚRGICO PARA  | Insumos médicos no regulados y aseo | 2026-12-11 | 0/17 | $0 | $0 | $0 | — | faltan 17 precios |
+
+Licitaciones ya cerradas: 308. Sus precios de mercado quedan archivados en `informes/mercado/cerradas/` (no se vuelven a verificar ni generan informes).

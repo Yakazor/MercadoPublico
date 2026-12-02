@@ -1,0 +1,20 @@
+{
+ "codigo": "889473-66-LE26",
+ "nombre": "SC 8750 - Mobiliario orquesta de cámara UOH",
+ "fecha_consulta": "2026-10-18",
+ "verificacion": "Precios tomados de resultados de búsqueda; GitHub los verifica abriendo cada página.",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Mobiliario",
+   "consulta": "silla orquesta músico banqueta contrabajo precio Chile",
+   "nota": "Mobiliario según bases (sillas/atriles de orquesta) sin detalle; solo aparecieron banquetas decorativas de Lider, que no corresponden.",
+   "opciones": []
+  }
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-11-10",
+  "opciones": 0,
+  "verificadas": 0
+ }
+}

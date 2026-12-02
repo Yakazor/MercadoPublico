@@ -1,0 +1,38 @@
+{
+ "codigo": "1033392-3-L126",
+ "nombre": "Adquisición de juguetes de navidad 2026 para hijos de funcionarios afiliados al Servicio de Bienestar.",
+ "fecha_consulta": "2026-10-18",
+ "verificacion": "Precios tomados de resultados de búsqueda; GitHub los verifica abriendo cada página.",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Juguetes didácticos",
+   "consulta": "juguetes didácticos niños precio Chile Lider",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Caja de herramientas de madera tipo Montessori",
+     "url": "https://www.lider.cl/browse/Mundo-Bebe/Actividades-y-Estimulacion/Juguetes-Didacticos/40094495_80102111_71038261",
+     "precio": 14990.0,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 12596.64,
+     "coincidencia": "aproximada",
+     "verificado": true,
+     "nota": "Edad de destino no definida Precio actualizado al que mostró la página el 2026-10-20 (antes $13.990).",
+     "fecha_consulta": "2026-10-18",
+     "precio_pagina": 14990.0,
+     "verificacion_pagina": "2026-11-10: la página muestra $14.990.",
+     "verificado_en": "2026-11-10"
+    }
+   ],
+   "nota": "[Auditoría 2026-10-21] El monto da unos $15.000 con IVA por juguete: con precio de tienda la oferta lo supera; cotizar con mayorista."
+  }
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-11-10",
+  "opciones": 1,
+  "verificadas": 1
+ }
+}

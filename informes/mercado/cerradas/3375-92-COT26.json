@@ -1,0 +1,29 @@
+{
+ "codigo": "3375-92-COT26",
+ "nombre": "Adquisición de equipos computacionales para ser utilizados en las oficinas de la AF-142",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Notebook, laptop o computador portátil excepto Tablet PC",
+   "opciones": [],
+   "nota": "Especificaciones en archivo adjunto: sin precio verificable."
+  },
+  {
+   "linea": 2,
+   "producto": "Notebook, laptop o computador portátil excepto Tablet PC",
+   "opciones": [],
+   "nota": "Especificaciones en archivo adjunto: sin precio verificable."
+  },
+  {
+   "linea": 3,
+   "producto": "Escáner",
+   "opciones": [],
+   "nota": "Especificaciones en archivo adjunto: sin precio verificable."
+  }
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-01",
+  "opciones": 0,
+  "verificadas": 0
+ }
+}
