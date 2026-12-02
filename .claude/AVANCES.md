@@ -139,6 +139,13 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-02 — Rutina ACTUALIZACIÓN (tarde)
+
+- El radar corrió a las 15:02 y a las 18:56 UTC y terminó bien. Compras Ágiles corrió a las 17:35 UTC y quedó al día hasta las 14:35 (hora de Chile), frenada por HTTP 429.
+- Lote: 2249-185-COT26 (ferretería para oficina, 1/12 con precio), 3827-390-COT26 (apósitos, 0/4), 4323-243-COT26 (recursos pedagógicos y braille, Araucanía, 1/19) y 693-38-LE26 (repuestos técnicos, 0/17).
+- Evaluación: 0 GO, 2 falta precio, 8 NO GO, con cobertura muy baja. Claude Log registrado. Sin ofertas, porque la factura electrónica sigue pendiente.
+- 259 Compras Ágiles abiertas: 253 de 2º llamado, 6 de 1er llamado y 26 en Los Lagos. Pruebas OK.
+
 ### 2026-12-02 — Rutina ACTUALIZACIÓN (mañana)
 
 - El radar programado corrió a las 07:54 UTC (con atraso) y terminó bien, así que no se disparó. Compras Ágiles quedó al día hasta el 01-12 18:32 y otra vez se detuvo por HTTP 429.

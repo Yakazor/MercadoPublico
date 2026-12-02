@@ -1,0 +1,134 @@
+{
+ "codigo": "4323-243-COT26",
+ "nombre": "Recursos pedagógicos y sensoriales para la enseñanza a estudiantes no videntes",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Papel de escribir",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 2,
+   "producto": "Tuercas cuadradas",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 3,
+   "producto": "Adhesivos de láminas",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 4,
+   "producto": "Bastones para vestir para personas con discapacidad física",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 5,
+   "producto": "Teclados",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 6,
+   "producto": "Teclados",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 7,
+   "producto": "Lápices de colores",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 8,
+   "producto": "Conjunto de lápiz o bolígrafo",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 9,
+   "producto": "Libros de recursos o conceptos para la enseñanza básica",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 10,
+   "producto": "Libros de recursos o conceptos para la enseñanza básica",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 11,
+   "producto": "Tablillas de escritura",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 12,
+   "producto": "Juguetes didácticos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 13,
+   "producto": "Juguetes didácticos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 14,
+   "producto": "Juguetes didácticos",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Arena mágica Mideer 1 kg juego sensorial para niños",
+     "url": "https://www.easy.cl/arena-magica-mideer-1-kg-juego-sensorial-para-ninos-mkumqi97nv/p",
+     "precio": 8990,
+     "iva_incluido": true,
+     "contenido": "1 kg",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 7554.62,
+     "coincidencia": "exacta",
+     "nota": "Marketplace de Easy; stock para 5 kg por confirmar.",
+     "fecha_consulta": "2026-12-02"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 15,
+   "producto": "Juguetes didácticos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 16,
+   "producto": "Juguetes didácticos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 17,
+   "producto": "Juguetes didácticos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 18,
+   "producto": "Juguetes didácticos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 19,
+   "producto": "Rompecabezas",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  }
+ ]
+}
