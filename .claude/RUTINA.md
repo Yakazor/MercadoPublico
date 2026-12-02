@@ -58,7 +58,7 @@ Hay tres pedidos posibles:
    un loop de Bash en segundo plano (nunca un sleep largo en primer plano), hasta ver dos
    cambios o 100 minutos en total.
 5. Vuelve a clonar la rama datos (paso 2, borrando antes `<tmp>/datos`).
-5b. **Precios de mercado** (gasta créditos; máximo 8 licitaciones por corrida, pedido del 02-11):
+5b. **Precios de mercado** (gasta créditos; máximo 4 licitaciones por corrida, como manda la tarea programada):
    1. `python3 scripts/seleccionar_mercado.py --items <tmp>/datos/items.json --licitaciones <tmp>/datos/licitaciones.json --salida <tmp>/lote.json --maximo 4 --compras-agiles 2`
       (primero las que tienen líneas que **nunca se buscaron** —`"completar": true` en el lote—, solo con
       esas líneas y salvo que ya sean NO GO por monto; `guardar_mercado.py` las suma a lo que había. Una línea
