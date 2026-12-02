@@ -355,7 +355,7 @@ como caché/artefacto.
 La plataforma (`plataforma/app.py`, https://radar-mercadopublico.streamlit.app) y el antiguo
 dashboard leen los JSON de la rama `datos`. La **tarea programada de Claude «Actualizar Radar de
 Licitaciones»** (todos los días 7:59 y 15:59, hora de Chile; usa los créditos de la cuenta de Claude, no una API
-key) busca precios de mercado para hasta 4 licitaciones nuevas por día (2 cupos para Compras Ágiles de
+key) busca precios de mercado para hasta 4 licitaciones nuevas por corrida (dos corridas al día) (2 cupos para Compras Ágiles de
 la Región Metropolitana), arma presupuestos y la evaluación con proveedores y Claude Log, y publica
 (instrucciones en `.claude/RUTINA.md`).
 
