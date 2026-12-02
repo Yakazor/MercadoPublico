@@ -4,7 +4,7 @@ Instrucciones para la sesión de Claude que mantiene al día el radar. Repositor
 Yakazor/MercadoPublico, rama `feature/api-mercadopublico`. La plataforma
 (https://radar-mercadopublico.streamlit.app, `plataforma/app.py`) lee sola la rama `datos` y
 `informes/`: no hay que subirle nada. Los datos de la API se actualizan solos en GitHub (radar
-todos los días a las 7 de la mañana; Compras Ágiles cada hora, que se publican al terminar); esta
+dos veces al día, 10:07 y 18:07 UTC, aunque GitHub suele atrasarlo; Compras Ágiles cada hora, que se publican al terminar); esta
 rutina agrega lo que necesita a Claude y gasta créditos: precios de mercado, proveedores y el
 análisis. Escribe todo (mensajes y commits) en español. El
 ticket `MP_TICKET` nunca va en código, logs ni mensajes. Cada pedido es independiente:
@@ -14,7 +14,7 @@ sigue los pasos desde el principio aunque esta conversación tenga pedidos anter
 Hay tres pedidos posibles:
 
 - **ACTUALIZACIÓN** (la tarea programada «Actualizar Radar de Licitaciones», todos los días 7:59
-  hora de Chile, o «actualiza el radar» en el chat): revisa que los datos estén al día, busca
+  y 15:59 hora de Chile, o «actualiza el radar» en el chat): revisa que los datos estén al día, busca
   precios de mercado para hasta 4 licitaciones nuevas (elegidas solas: compra y venta directa,
   ítems concretos, 3+ días para el cierre; Compras Ágiles con 1+ día, de 1er y 2º llamado:
   la usuaria es EMT desde el 29-11-2026), presupuestos, evaluación comercial y publica.
@@ -39,7 +39,7 @@ Hay tres pedidos posibles:
    **Compras Ágiles al día:** si `compras_agiles_listado_hasta` de `<tmp>/datos/meta.json` (hora de Chile) tiene más de
    **2 horas**, o `compras_agiles_detenida` trae un HTTP 429, lánzalas aunque el radar esté al día:
    `gh workflow run compra-agil.yml -R Yakazor/MercadoPublico --ref feature/api-mercadopublico`, espera hasta 15 min a
-   que termine (sondeo con `gh api .../actions/workflows/compra-agil.yml/runs?per_page=1`) y vuelve a clonar `datos`.
+   que termine (sondeo con `gh api "repos/Yakazor/MercadoPublico/actions/workflows/compra-agil.yml/runs?per_page=1" --jq '.workflow_runs[0] | [.status, .conclusion] | @tsv'`) y vuelve a clonar `datos`.
    Si sigue atrasado, sigue con lo publicado y dilo en el resumen.
 3. Dispara los workflows (radar y OC) con un push al archivo disparador. Cada paso va en
    su propia llamada, sin `;`, `&&`, `cd` ni pipes (así calzan con los permisos de
@@ -59,7 +59,7 @@ Hay tres pedidos posibles:
    cambios o 100 minutos en total.
 5. Vuelve a clonar la rama datos (paso 2, borrando antes `<tmp>/datos`).
 5b. **Precios de mercado** (gasta créditos; máximo 8 licitaciones por corrida, pedido del 02-11):
-   1. `python3 scripts/seleccionar_mercado.py --items <tmp>/datos/items.json --licitaciones <tmp>/datos/licitaciones.json --salida <tmp>/lote.json --maximo 8 --compras-agiles 2`
+   1. `python3 scripts/seleccionar_mercado.py --items <tmp>/datos/items.json --licitaciones <tmp>/datos/licitaciones.json --salida <tmp>/lote.json --maximo 4 --compras-agiles 2`
       (primero las que tienen líneas que **nunca se buscaron** —`"completar": true` en el lote—, solo con
       esas líneas y salvo que ya sean NO GO por monto; `guardar_mercado.py` las suma a lo que había. Una línea
       ya buscada sin precio **no vuelve** (desde el 10-11: del 03 al 09-11 se repitieron cada día sin resultado):
