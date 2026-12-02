@@ -66,6 +66,17 @@ def licitacion(codigo: str, carpeta: Path, s: requests.Session, max_archivos: in
     r["links"] = [h for h in re.findall(r'href="([^"]+)"', pagina.text) if "javascript" in h or "Download" in h
                   or "Attachment" in h][:15]
     r["filas"] = len(re.findall(r"<tr", pagina.text, re.I))
+    # La lista se carga por AJAX: el código que la pide y las dos páginas internas.
+    r["js_ajax"] = [re.sub(r"\s+", " ", pagina.text[max(0, m.start() - 700):m.end() + 900])
+                    for m in re.finditer(r"ajax=1", pagina.text)][:2]
+    enc = url.split("enc=", 1)[1]
+    lc = s.get(f"https://www.mercadopublico.cl/Procurement/Modules/Attachment/ViewAttachmentLC.aspx?enc={enc}", timeout=60)
+    (carpeta / "adjuntos_lc.html").write_text(lc.text, encoding="utf-8")
+    r["lc"] = [lc.status_code, lc.headers.get("Content-Type", ""), len(lc.text)]
+    r["lc_inputs"] = [(_attr(t, "type"), _attr(t, "name"), (_attr(t, "value") or "")[:30])
+                      for t in re.findall(r"<input[^>]*>", lc.text, re.I) if _attr(t, "type") != "hidden"][:25]
+    r["lc_texto"] = re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", lc.text,
+                                              flags=re.S | re.I))[:2500]
     cuerpo = pagina.text[pagina.text.lower().find("<body"):]
     r["largo_cuerpo"] = len(cuerpo)
     r["iframes"] = re.findall(r'<iframe[^>]+src="([^"]+)"', cuerpo, re.I)[:5]
