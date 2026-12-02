@@ -1,0 +1,122 @@
+"""PRUEBA: ¿se pueden descargar solos los adjuntos (bases y anexos) de la ficha de Mercado Público?
+
+Uso (en GitHub Actions, que tiene salida a mercadopublico.cl):
+    python scripts/descargar_bases.py --salida bases_prueba 3794-80-LE26 1058900-100-COT26
+
+Para cada licitación guarda el HTML de la ficha y de la página de adjuntos, intenta descargar cada
+archivo (la página es ASP.NET: cada archivo se pide con un POST que reenvía su __VIEWSTATE) y deja
+un resumen en resumen.json. Para las Compras Ágiles revisa qué campos de adjuntos trae la API v2.
+"""
+import argparse
+import html
+import json
+import re
+import sys
+import time
+from pathlib import Path
+from urllib.parse import urljoin
+
+import requests
+
+import _ruta  # noqa: F401
+from radar.config import obtener_ticket
+
+FICHA = "https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion={}"
+ADJUNTOS = re.compile(r"(?:/Procurement/Modules/Attachment/)?ViewAttachment\.aspx\?enc=[^'\"\s<>]+", re.I)
+OCULTOS = re.compile(r'<input[^>]+type="hidden"[^>]*>', re.I)
+IMAGENES = re.compile(r'<input[^>]+type="image"[^>]*>', re.I)
+ATRIBUTO = r'{}="([^"]*)"'
+NAVEGADOR = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                           "Chrome/124.0 Safari/537.36", "Accept-Language": "es-CL,es;q=0.9"}
+
+
+def _attr(etiqueta: str, nombre: str) -> str | None:
+    m = re.search(ATRIBUTO.format(nombre), etiqueta, re.I)
+    return html.unescape(m.group(1)) if m else None
+
+
+def _nombre_archivo(resp: requests.Response, defecto: str) -> str:
+    cd = resp.headers.get("Content-Disposition", "")
+    m = re.search(r'filename\*?=(?:UTF-8\'\')?"?([^";]+)', cd, re.I)
+    nombre = m.group(1) if m else defecto
+    return re.sub(r"[^\w.\- ]", "_", nombre)[:120]
+
+
+def licitacion(codigo: str, carpeta: Path, s: requests.Session, max_archivos: int) -> dict:
+    r = {"codigo": codigo, "tipo": "licitacion"}
+    ficha = s.get(FICHA.format(codigo), timeout=60)
+    r["ficha_status"] = ficha.status_code
+    (carpeta / "ficha.html").write_text(ficha.text, encoding="utf-8")
+    m = ADJUNTOS.search(html.unescape(ficha.text))
+    if not m:
+        r["error"] = "no se encontró el link a los adjuntos en la ficha"
+        return r
+    url = urljoin("https://www.mercadopublico.cl/Procurement/Modules/Attachment/", m.group(0).split("/")[-1])
+    r["adjuntos_url"] = url
+    pagina = s.get(url, timeout=60)
+    r["adjuntos_status"] = pagina.status_code
+    (carpeta / "adjuntos.html").write_text(pagina.text, encoding="utf-8")
+    ocultos = {_attr(t, "name"): _attr(t, "value") or "" for t in OCULTOS.findall(pagina.text) if _attr(t, "name")}
+    botones = [_attr(t, "name") for t in IMAGENES.findall(pagina.text) if _attr(t, "name")]
+    r["botones"] = botones
+    r["archivos"] = []
+    for nombre in botones[:max_archivos]:
+        time.sleep(1.5)
+        datos = dict(ocultos, **{f"{nombre}.x": "8", f"{nombre}.y": "8"})
+        resp = s.post(url, data=datos, timeout=120)
+        tipo = resp.headers.get("Content-Type", "")
+        info = {"boton": nombre, "status": resp.status_code, "content_type": tipo, "bytes": len(resp.content)}
+        if resp.ok and "html" not in tipo.lower():
+            archivo = _nombre_archivo(resp, f"{nombre.replace('$', '_')}.bin")
+            (carpeta / archivo).write_bytes(resp.content)
+            info["archivo"] = archivo
+        r["archivos"].append(info)
+    return r
+
+
+def compra_agil(codigo: str, carpeta: Path, s: requests.Session) -> dict:
+    r = {"codigo": codigo, "tipo": "compra_agil"}
+    resp = s.get(f"https://api2.mercadopublico.cl/v2/compra-agil/{codigo}",
+                 headers={"ticket": obtener_ticket("MP_TICKET_COMPRA_AGIL")}, timeout=90)
+    r["api_status"] = resp.status_code
+    try:
+        payload = resp.json().get("payload") or {}
+    except ValueError:
+        payload = {}
+    (carpeta / "detalle_api.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    r["claves"] = sorted(payload) if isinstance(payload, dict) else []
+    texto = json.dumps(payload, ensure_ascii=False)
+    r["menciona_adjuntos"] = sorted(set(re.findall(r'"(\w*(?:adjunt|archiv|document|anexo|url)\w*)"', texto, re.I)))
+    ficha = s.get(f"https://buscador.mercadopublico.cl/ficha?code={codigo}", timeout=60)
+    r["ficha_status"] = ficha.status_code
+    (carpeta / "ficha.html").write_text(ficha.text, encoding="utf-8")
+    r["ficha_scripts"] = re.findall(r'<script[^>]+src="([^"]+)"', ficha.text)[:10]
+    return r
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("codigos", nargs="+")
+    p.add_argument("--salida", default="bases_prueba")
+    p.add_argument("--max-archivos", type=int, default=8)
+    args = p.parse_args()
+    salida = Path(args.salida)
+    resumen = []
+    for codigo in args.codigos:
+        carpeta = salida / codigo
+        carpeta.mkdir(parents=True, exist_ok=True)
+        s = requests.Session()
+        s.headers.update(NAVEGADOR)
+        try:
+            r = compra_agil(codigo, carpeta, s) if codigo.upper().endswith(("COT26", "COT25", "COT27")) \
+                else licitacion(codigo, carpeta, s, args.max_archivos)
+        except requests.RequestException as e:
+            r = {"codigo": codigo, "error": f"{type(e).__name__}: {e}"}
+        resumen.append(r)
+        print(json.dumps(r, ensure_ascii=False))
+        time.sleep(2)
+    (salida / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
