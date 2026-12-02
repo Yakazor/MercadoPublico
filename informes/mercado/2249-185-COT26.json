@@ -77,7 +77,8 @@
      "precio_unitario_neto": 4033.61,
      "coincidencia": "exacta",
      "nota": "Precio de buscador; confirmar vigente.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -88,5 +89,10 @@
    "opciones": [],
    "nota": "Sin precio con link verificable en esta corrida."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-02",
+  "opciones": 1,
+  "verificadas": 0
+ }
 }

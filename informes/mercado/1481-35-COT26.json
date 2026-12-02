@@ -63,7 +63,7 @@
      "verificado": true,
      "verificado_en": "2026-12-02",
      "precio_pagina": 49990.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $49.990."
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 403."
     },
     {
      "tienda": "Paris",
@@ -80,7 +80,7 @@
      "verificado": true,
      "verificado_en": "2026-12-02",
      "precio_pagina": 59990.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $59.990."
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""

@@ -104,5 +104,10 @@
    "opciones": [],
    "nota": "Repuesto técnico o industrial: sin precio con link verificable."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-02",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

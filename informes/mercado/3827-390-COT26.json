@@ -26,5 +26,10 @@
    "opciones": [],
    "nota": "Insumo clínico (apósitos avanzados): no cotizable en retail, requiere distribuidor médico."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-02",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }
