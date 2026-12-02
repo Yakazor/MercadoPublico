@@ -110,7 +110,12 @@ def ocds(codigo: str, carpeta: Path, s: requests.Session) -> dict:
     except ValueError:
         r["texto"] = resp.text[:500]
         return r
-    docs = [d for rel in datos.get("releases") or [] for d in ((rel.get("tender") or {}).get("documents") or [])]
+    r["claves_release"] = sorted({k for rel in datos.get("releases") or [] for k in rel})
+    r["claves_tender"] = sorted({k for rel in datos.get("releases") or [] for k in (rel.get("tender") or {})})
+    r["fechas"] = [(rel.get("date"), rel.get("tag")) for rel in datos.get("releases") or []][:5]
+    docs = [d for rel in datos.get("releases") or [] for sec in ("tender", "awards", "contracts")
+            for parte in ((rel.get(sec) or []) if isinstance(rel.get(sec), list) else [rel.get(sec) or {}])
+            for d in (parte.get("documents") or [])]
     r["n_documentos"] = len(docs)
     r["documentos"] = [{k: d.get(k) for k in ("id", "documentType", "title", "url", "format", "datePublished")}
                        for d in docs[:8]]
