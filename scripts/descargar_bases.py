@@ -66,8 +66,13 @@ def licitacion(codigo: str, carpeta: Path, s: requests.Session, max_archivos: in
     r["links"] = [h for h in re.findall(r'href="([^"]+)"', pagina.text) if "javascript" in h or "Download" in h
                   or "Attachment" in h][:15]
     r["filas"] = len(re.findall(r"<tr", pagina.text, re.I))
-    i = pagina.text.find("<table")
-    r["muestra"] = re.sub(r"\s+", " ", pagina.text[i:i + 2500]) if i >= 0 else pagina.text[:1500]
+    cuerpo = pagina.text[pagina.text.lower().find("<body"):]
+    r["largo_cuerpo"] = len(cuerpo)
+    r["iframes"] = re.findall(r'<iframe[^>]+src="([^"]+)"', cuerpo, re.I)[:5]
+    r["urls_js"] = sorted(set(re.findall(r'["\']([^"\']*(?:\.asmx|\.ashx|/api/|Download|Archivo|adjunto|attachment)[^"\']*)["\']',
+                                         pagina.text, re.I)))[:20]
+    texto = re.sub(r"<script.*?</script>|<style.*?</style>", " ", cuerpo, flags=re.S | re.I)
+    r["muestra"] = re.sub(r"\s+", " ", texto)[:3000]
     r["archivos"] = []
     for nombre in botones[:max_archivos]:
         time.sleep(1.5)
@@ -97,6 +102,19 @@ def compra_agil(codigo: str, carpeta: Path, s: requests.Session) -> dict:
     texto = json.dumps(payload, ensure_ascii=False)
     r["menciona_adjuntos"] = sorted(set(re.findall(r'"(\w*(?:adjunt|archiv|document|anexo|url)\w*)"', texto, re.I)))
     r["documentos"] = (payload.get("documentos") if isinstance(payload, dict) else None)
+    # ¿Hay un recurso de la API para bajar un documento? Solo GET, una vez por ruta candidata.
+    r["descarga_api"] = {}
+    for doc in (r["documentos"] or [])[:1]:
+        for ruta in (f"/v2/compra-agil/{codigo}/documentos/{doc['id']}", f"/v2/compra-agil/documentos/{doc['id']}",
+                     f"/v2/compra-agil/{codigo}/documento/{doc['id']}", f"/v2/documentos/{doc['id']}"):
+            time.sleep(4)
+            d = s.get("https://api2.mercadopublico.cl" + ruta, headers={"ticket": obtener_ticket("MP_TICKET_COMPRA_AGIL")},
+                      timeout=90)
+            r["descarga_api"][ruta] = [d.status_code, d.headers.get("Content-Type", ""), len(d.content),
+                                       d.text[:200] if "json" in d.headers.get("Content-Type", "") else ""]
+            if d.ok and "pdf" in d.headers.get("Content-Type", "").lower():
+                (carpeta / doc["nombre"].replace("/", "_")).write_bytes(d.content)
+                break
     ficha = s.get(f"https://buscador.mercadopublico.cl/ficha?code={codigo}", timeout=60)
     r["ficha_status"] = ficha.status_code
     (carpeta / "ficha.html").write_text(ficha.text, encoding="utf-8")
