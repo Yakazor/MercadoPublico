@@ -1,0 +1,136 @@
+{
+ "codigo": "2785-964-COT26",
+ "nombre": "SDA 6690 UTILES DE ASEO Y PRESENTACIÓN PERSONAL CONVENIO COMUNIDAD CRECE",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Pasta de dientes",
+   "opciones": [
+    {
+     "tienda": "Salcobrand",
+     "producto_mercado": "Pack pasta dental Pepsodent Triple+ 3x90 g",
+     "url": "https://salcobrand.cl/products/pack-pasta-dental-pepsodent-triple-mas",
+     "precio": 4399,
+     "iva_incluido": true,
+     "contenido": "3x90 g",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 3696.64,
+     "coincidencia": "exacta",
+     "nota": "Precio farmacia internet; stock para 10 packs por confirmar.",
+     "fecha_consulta": "2026-12-02"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 2,
+   "producto": "Cepillos de dientes",
+   "opciones": [
+    {
+     "tienda": "Salcobrand",
+     "producto_mercado": "Cepillo de dientes Colgate Twister medio 3 unidades",
+     "url": "https://salcobrand.cl/products/cepillo-de-dientes-colgate-twister-medio-3-unidades",
+     "precio": 4899,
+     "iva_incluido": true,
+     "contenido": "3 unidades",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 4116.81,
+     "coincidencia": "exacta",
+     "nota": "Precio farmacia internet; stock por confirmar.",
+     "fecha_consulta": "2026-12-02"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 3,
+   "producto": "Desodorantes",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 4,
+   "producto": "Desodorantes",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 5,
+   "producto": "Jabones",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 6,
+   "producto": "Jabones",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 7,
+   "producto": "Jabones",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 8,
+   "producto": "Protector solar",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 9,
+   "producto": "Cremas o lociones homeopáticas o naturales",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 10,
+   "producto": "Perfumes o colonias o fragancias",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 11,
+   "producto": "Perfumes o colonias o fragancias",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 12,
+   "producto": "Perfumes o colonias o fragancias",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 13,
+   "producto": "Perfumes o colonias o fragancias",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 14,
+   "producto": "Shampoo",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 15,
+   "producto": "Shampoo",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 16,
+   "producto": "kits para maquillaje",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 17,
+   "producto": "kits para maquillaje",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  }
+ ]
+}

@@ -1,10 +1,10 @@
 ﻿codigo;linea;producto;descripcion;categoria;cantidad;unidad;ref_producto;ref_mediana;ref_p25;ref_p75;ref_n_ordenes;ref_similitud;tienda;producto_mercado;url;fecha_consulta;coincidencia;verificado;unidad_global;costo_unitario_neto;oferta_unitaria_neta;subtotal_costo;subtotal_oferta;referencia_comparable;referencia_confiable;margen_vs_referencia
 2793-1173-COT26;1;Sillas;"SILLA ERGONOMICA DE OFICINA
 
-((REVISAR DETALLES EN EL REQUERIMIENTO ADJUNTO PARA MAS ESPECIFICACIONES))";;4,0;EA;sillas;61142,0;27515,0;99653,0;312;1,0;;;;;;;False;;;;;;;
+((REVISAR DETALLES EN EL REQUERIMIENTO ADJUNTO PARA MAS ESPECIFICACIONES))";;4,0;EA;sillas;61100,0;27000,0;98911,0;319;1,0;;;;;;;False;;;;;;;
 2793-1173-COT26;2;Escritorios;"ESCRITORIO CON ARCHIVADOR.
 
-((REVISAR DETALLES EN EL REQUERIMIENTO ADJUNTO PARA MAS ESPECIFICACIONES))";;4,0;EA;escritorios;144607,0;96244,0;225527,0;138;1,0;;;;;;;False;;;;;;;
+((REVISAR DETALLES EN EL REQUERIMIENTO ADJUNTO PARA MAS ESPECIFICACIONES))";;4,0;EA;escritorios;144607,0;95256,0;223000,0;142;1,0;;;;;;;False;;;;;;;
 2793-1173-COT26;3;Muebles o escritorio no modular;"ESTANTE ARMARIO METALICO DE CUATRO PUERTAS.
 
-((REVISAR DETALLES EN EL REQUERIMIENTO ADJUNTO PARA MAS ESPECIFICACIONES))";;4,0;EA;muebles o escritorio no modular;135500,0;87344,0;192500,0;31;1,0;;;;;;;False;;;;;;;
+((REVISAR DETALLES EN EL REQUERIMIENTO ADJUNTO PARA MAS ESPECIFICACIONES))";;4,0;EA;muebles o escritorio no modular;133000,0;82000,0;190000,0;32;1,0;;;;;;;False;;;;;;;

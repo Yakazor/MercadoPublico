@@ -1,0 +1,117 @@
+{
+ "codigo": "1481-35-COT26",
+ "nombre": "Cotización Artículos de Librería y otros – Saat Colegio Alta Cordillera RBD:40064-5",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Pilas alcalinas",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 2,
+   "producto": "Accesorios de cable",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 3,
+   "producto": "Atriles de pie",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 4,
+   "producto": "Pelotas de voleibol",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 5,
+   "producto": "Almacenamiento de balones o redes de vóleibol",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 6,
+   "producto": "Estándar de cancha de vóleibol",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 7,
+   "producto": "Taca-Taca o futbolines",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 8,
+   "producto": "Parlantes",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Parlante JBL Clip 5 Bluetooth 5.3 IP67 azul",
+     "url": "https://www.paris.cl/parlante-jbl-clip-5-bluetooth-53-ip67-12h-azul-MK2MTEULNL.html",
+     "precio": 49990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 42008.4,
+     "coincidencia": "exacta",
+     "nota": "Vendedor de marketplace (New Horizons); confirmar original y garantía.",
+     "fecha_consulta": "2026-12-02"
+    },
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Parlante JBL Clip 5 azul",
+     "url": "https://www.paris.cl/parlante-clip-5-azul-MKUOITDWHX.html",
+     "precio": 59990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 50411.76,
+     "coincidencia": "exacta",
+     "nota": "Vendedor de marketplace (TecnoCheap).",
+     "fecha_consulta": "2026-12-02"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 9,
+   "producto": "Audífonos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 10,
+   "producto": "Micrófonos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 11,
+   "producto": "Diccionarios",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 12,
+   "producto": "Materiales de enseñanza de artes gráficas o fotografía",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 13,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 14,
+   "producto": "Juegos de estrategia",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  }
+ ]
+}

@@ -139,6 +139,13 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-02 — Rutina ACTUALIZACIÓN (mañana)
+
+- El radar programado corrió a las 07:54 UTC (con atraso) y terminó bien, así que no se disparó. Compras Ágiles quedó al día hasta el 01-12 18:32 y otra vez se detuvo por HTTP 429.
+- Lote: 5178-5766-COT26 (laboratorio, 0/5), 623-336-COT26 (menaje, 0/5), 2785-964-COT26 (aseo personal, Biobío, 2/17) y 1481-35-COT26 (librería, audio y deportes, Coquimbo, 1/14).
+- Evaluación: 0 GO, 2 falta precio, 8 NO GO. Los NO GO de 2785-964 y 1481-35 se deben a la poca cobertura de precios. Claude Log registrado. Sin ofertas, porque la factura electrónica sigue pendiente.
+- 319 Compras Ágiles abiertas: 310 de 2º llamado, 9 de 1er llamado y 32 en Los Lagos. Pruebas OK.
+
 ### 2026-12-01 — Rutina ACTUALIZACIÓN (tarde)
 
 - **GitHub no lanzó las corridas programadas:** el radar de las 10:07 y las 18:07 UTC, y Compras Ágiles desde las 02:34 UTC. Los workflows siguen activos. Se lanzaron a mano: el radar (run 46724781102) terminó bien y Compras Ágiles (run 46721162486) seguía poniéndose al día al cerrar.
