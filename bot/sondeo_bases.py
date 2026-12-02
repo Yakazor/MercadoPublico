@@ -1,7 +1,7 @@
-"""PRUEBA: ¿se pueden descargar solos los adjuntos (bases y anexos) de la ficha de Mercado Público?
+"""INVESTIGACIÓN (no es un bot): ¿se pueden obtener solos los adjuntos (bases y anexos) de una licitación?
 
-Uso (en GitHub Actions, que tiene salida a mercadopublico.cl):
-    python scripts/descargar_bases.py --salida bases_prueba 3794-80-LE26 1058900-100-COT26
+Resultados en bot/README.md. Uso (en GitHub Actions, que tiene salida a mercadopublico.cl):
+    python bot/sondeo_bases.py --salida bases_prueba 5574-15-LP26 1058900-100-COT26
 
 Para cada licitación guarda el HTML de la ficha y de la página de adjuntos, intenta descargar cada
 archivo (la página es ASP.NET: cada archivo se pide con un POST que reenvía su __VIEWSTATE) y deja
@@ -18,7 +18,7 @@ from urllib.parse import urljoin
 
 import requests
 
-import _ruta  # noqa: F401
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from radar.config import obtener_ticket
 
 FICHA = "https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion={}"
