@@ -49,11 +49,14 @@ def combinar(destino: Path, nueva: dict) -> dict:
             continue
         # Una opción descartada a mano sigue descartada aunque la búsqueda nueva traiga el mismo link
         # (auditoría 02-12-2026: volvía a contar como precio).
-        descartadas = {o.get("url"): o for o in viejo.get("opciones") or [] if o.get("descartado")}
+        # Por URL y producto: una página de categoría repite el link para productos distintos.
+        descartadas = {(o.get("url"), o.get("producto_mercado")): o for o in viejo.get("opciones") or []
+                       if o.get("descartado")}
         for o in item.get("opciones") or []:
-            if o.get("url") in descartadas:
+            previa = descartadas.get((o.get("url"), o.get("producto_mercado")))
+            if previa:
                 o["descartado"] = True
-                o.setdefault("motivo_descarte", descartadas[o["url"]].get("motivo_descarte"))
+                o.setdefault("motivo_descarte", previa.get("motivo_descarte"))
         urls = {o.get("url") for o in item.get("opciones") or []}
         item["opciones"] = sorted((item.get("opciones") or []) + [o for o in viejo.get("opciones") or []
                                                                  if o.get("url") not in urls],

@@ -125,5 +125,10 @@ def test_guardar_mercado_no_revive_una_opcion_descartada(tmp_path):
     nueva = {"codigo": "1-1-LE26", "items": [{"linea": 1, "opciones": [
         {"url": "https://a.cl/1", "precio_unitario_neto": 90}, {"url": "https://b.cl/1", "precio_unitario_neto": 120}]}]}
     ops = {o["url"]: o for o in guardar_mercado.combinar(destino, nueva)["items"][0]["opciones"]}
+    # Otro producto con el mismo link (página de categoría) no queda descartado.
+    otro = {"codigo": "1-1-LE26", "items": [{"linea": 1, "opciones": [
+        {"url": "https://a.cl/1", "producto_mercado": "Otro producto", "precio_unitario_neto": 95}]}]}
+    assert not next(o for o in guardar_mercado.combinar(destino, otro)["items"][0]["opciones"]
+                    if o.get("producto_mercado") == "Otro producto").get("descartado")
     assert ops["https://a.cl/1"]["descartado"] and ops["https://a.cl/1"]["motivo_descarte"] == "otra medida"
     assert not ops["https://b.cl/1"].get("descartado")

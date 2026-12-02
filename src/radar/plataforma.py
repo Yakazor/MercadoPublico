@@ -399,7 +399,7 @@ def datos_orden(lic: dict, p: dict, tienda: str | None = None) -> dict:
         if costo and it.get("packs"):
             # Se compra por packs enteros: la orden pide packs al precio del pack de la tienda.
             ue = it["unidades_por_pack"]
-            unidad, cantidad, costo = f"pack de {ue:g} {it.get('unidad') or 'unidades'}", it["packs"], costo * ue
+            unidad, cantidad, costo = f"pack de {ue:g} un.", it["packs"], costo * ue
         items.append({"descripcion": " ".join(str(descripcion or "").split())[:200], "unidad": unidad,
                       "cantidad": cantidad, "precio_unitario_neto": round(costo) if costo else None})
     condiciones = {}
