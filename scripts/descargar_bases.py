@@ -59,6 +59,15 @@ def licitacion(codigo: str, carpeta: Path, s: requests.Session, max_archivos: in
     ocultos = {_attr(t, "name"): _attr(t, "value") or "" for t in OCULTOS.findall(pagina.text) if _attr(t, "name")}
     botones = [_attr(t, "name") for t in IMAGENES.findall(pagina.text) if _attr(t, "name")]
     r["botones"] = botones
+    # Diagnóstico de la estructura de la página (prueba)
+    r["inputs"] = [(_attr(t, "type"), _attr(t, "name"), (_attr(t, "value") or "")[:30])
+                   for t in re.findall(r"<input[^>]*>", pagina.text, re.I) if _attr(t, "type") != "hidden"][:25]
+    r["postbacks"] = sorted(set(re.findall(r"__doPostBack\(&#39;([^&]+)&#39;|__doPostBack\('([^']+)'", pagina.text)))[:15]
+    r["links"] = [h for h in re.findall(r'href="([^"]+)"', pagina.text) if "javascript" in h or "Download" in h
+                  or "Attachment" in h][:15]
+    r["filas"] = len(re.findall(r"<tr", pagina.text, re.I))
+    i = pagina.text.find("<table")
+    r["muestra"] = re.sub(r"\s+", " ", pagina.text[i:i + 2500]) if i >= 0 else pagina.text[:1500]
     r["archivos"] = []
     for nombre in botones[:max_archivos]:
         time.sleep(1.5)
@@ -87,6 +96,7 @@ def compra_agil(codigo: str, carpeta: Path, s: requests.Session) -> dict:
     r["claves"] = sorted(payload) if isinstance(payload, dict) else []
     texto = json.dumps(payload, ensure_ascii=False)
     r["menciona_adjuntos"] = sorted(set(re.findall(r'"(\w*(?:adjunt|archiv|document|anexo|url)\w*)"', texto, re.I)))
+    r["documentos"] = (payload.get("documentos") if isinstance(payload, dict) else None)
     ficha = s.get(f"https://buscador.mercadopublico.cl/ficha?code={codigo}", timeout=60)
     r["ficha_status"] = ficha.status_code
     (carpeta / "ficha.html").write_text(ficha.text, encoding="utf-8")
