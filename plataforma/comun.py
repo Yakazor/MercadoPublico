@@ -145,7 +145,7 @@ def datos_generados(meta: dict) -> pd.Timestamp | None:
         return None
 
 
-@st.cache_data
+@st.cache_data(ttl=600)  # un cambio en config.yaml se ve sin reiniciar la app
 def _supuestos_base() -> dict:
     return supuestos_config()
 

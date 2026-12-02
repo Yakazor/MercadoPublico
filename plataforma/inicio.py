@@ -45,7 +45,8 @@ def pagina() -> None:
                 "⚙️ Supuestos o ingresa cotizaciones en Evaluación.")
     else:
         # Con pocas líneas con precio el margen y la oferta salen de una parte del pedido: no se muestran.
-        parcial = {l["codigo"]: e.cobertura < SUPUESTOS["cobertura_minima"] for l, _, e in top}
+        minima = comun.supuestos().get("cobertura_minima", SUPUESTOS["cobertura_minima"])
+        parcial = {l["codigo"]: e.cobertura < minima for l, _, e in top}
         datos = {l["codigo"]: [("Margen neto", "faltan precios" if parcial[l["codigo"]]
                                 else f"{(e.margenes['neto_pct'] or 0) * 100:.0f} %"),
                                ("Oferta c/IVA", f"{e.cobertura:.0%} cotizado" if parcial[l["codigo"]]

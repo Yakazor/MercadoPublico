@@ -171,6 +171,15 @@ def items_licitacion_presupuesto(codigo: str, rubro: str | None, detalle: dict,
     return filas
 
 
+def precio_por_packs_enteros(precio_unitario: float, unidades_por_pack: float | None, cantidad: float) -> float:
+    """Precio neto por unidad pedida comprando packs enteros: con packs de `unidades_por_pack`
+    unidades, `cantidad` exige ceil(cantidad / unidades_por_pack) packs."""
+    if not unidades_por_pack or unidades_por_pack <= 1 or not cantidad or cantidad <= 0:
+        return precio_unitario
+    packs = math.ceil(round(cantidad / unidades_por_pack, 9))
+    return precio_unitario * packs * unidades_por_pack / cantidad
+
+
 def armar_presupuesto(items: list[dict], mercado: list[dict], margen: float = 0.20,
                       otros_costos: float = 0.05, iva_es_costo: bool = False) -> dict:
     """Presupuesto por ítem con el mejor precio de mercado encontrado.
@@ -194,7 +203,10 @@ def armar_presupuesto(items: list[dict], mercado: list[dict], margen: float = 0.
     """
     # El más barato entre los productos iguales o equivalentes; uno solo "aproximado"
     # (otra marca o medida) se usa cuando no hay otro.
-    por_linea, prioridad = {}, {}
+    # Los packs se compran enteros: 50 pilas con un pack de 36 son 2 packs (auditoría 02-12-2026: se
+    # costeaba 50/36 de pack y el costo quedaba bajo). El precio por unidad pedida sube en proporción.
+    cantidades = {it.get("linea"): _numero(it.get("cantidad")) or 0.0 for it in items}
+    por_linea, prioridad, aproximadas = {}, {}, {}
     for m in mercado:
         # Las descartadas quedan en el JSON como registro de la auditoría, pero no cuentan.
         if m.get("descartado"):
@@ -202,8 +214,12 @@ def armar_presupuesto(items: list[dict], mercado: list[dict], margen: float = 0.
         precio = _numero(m.get("precio_unitario_neto"))
         if precio is None or precio <= 0:
             continue
-        nota = (0 if m.get("coincidencia") in ("exacta", "equivalente") else 1, precio)
         linea = m.get("linea")
+        precio = precio_por_packs_enteros(precio, _numero(m.get("unidades_equivalentes")), cantidades.get(linea, 0.0))
+        aproximada = m.get("coincidencia") not in ("exacta", "equivalente")
+        if aproximada and (linea not in aproximadas or precio < aproximadas[linea]["precio_unitario_neto"]):
+            aproximadas[linea] = m | {"precio_unitario_neto": precio}
+        nota = (1 if aproximada else 0, precio)
         if linea not in prioridad or nota < prioridad[linea]:
             por_linea[linea], prioridad[linea] = m | {"precio_unitario_neto": precio}, nota
     filas, costo_total, oferta_total, referencia_total, oferta_con_referencia = [], 0.0, 0.0, 0.0, 0.0
@@ -247,6 +263,9 @@ def armar_presupuesto(items: list[dict], mercado: list[dict], margen: float = 0.
             "verificado": bool(mejor.get("verificado")) if mejor else None,
             "unidad_global": es_global,
             "costo_unitario_neto": costo,
+            # Una opción «aproximada» más barata que la elegida: puede servir si cumple las bases (mejor margen).
+            "aproximada_mas_barata": (aproximadas[item.get("linea")] if mejor and item.get("linea") in aproximadas
+                                      and aproximadas[item.get("linea")]["precio_unitario_neto"] < costo else None),
             "oferta_unitaria_neta": oferta,
             "subtotal_costo": costo_gastos * cantidad if costo_gastos is not None else None,
             "subtotal_oferta": oferta * cantidad if oferta is not None else None,

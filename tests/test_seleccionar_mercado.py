@@ -114,3 +114,16 @@ def test_guardar_mercado_combina_con_lo_que_habia(tmp_path):
     assert [o["url"] for o in r["items"][1]["opciones"]] == ["https://b.cl/2", "https://a.cl/2"]   # sin repetir
     assert r["nombre"] == "Sillas" and r["fecha_consulta"] == "2026-11-03"
     assert guardar_mercado.combinar(tmp_path / "no-existe.json", nueva) == nueva
+
+
+def test_guardar_mercado_no_revive_una_opcion_descartada(tmp_path):
+    # Auditoría 02-12-2026: la misma URL en una búsqueda nueva volvía a contar como precio.
+    import guardar_mercado
+    destino = tmp_path / "1-1-LE26.json"
+    destino.write_text(json.dumps({"codigo": "1-1-LE26", "items": [{"linea": 1, "opciones": [
+        {"url": "https://a.cl/1", "precio_unitario_neto": 100, "descartado": True, "motivo_descarte": "otra medida"}]}]}))
+    nueva = {"codigo": "1-1-LE26", "items": [{"linea": 1, "opciones": [
+        {"url": "https://a.cl/1", "precio_unitario_neto": 90}, {"url": "https://b.cl/1", "precio_unitario_neto": 120}]}]}
+    ops = {o["url"]: o for o in guardar_mercado.combinar(destino, nueva)["items"][0]["opciones"]}
+    assert ops["https://a.cl/1"]["descartado"] and ops["https://a.cl/1"]["motivo_descarte"] == "otra medida"
+    assert not ops["https://b.cl/1"].get("descartado")

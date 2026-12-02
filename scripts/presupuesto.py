@@ -178,6 +178,13 @@ def markdown(lic: dict, mercado: dict, p: dict) -> str:
     if no_comparables:
         lineas += [f"> Ref. OC «no comparable» en {_lineas(no_comparables)}: la mediana de OC difiere más de "
                    "10 veces del costo unitario (probablemente otra presentación) y no entra en lo que pagó el Estado.", ""]
+    baratas = [it for it in p["items"] if it.get("aproximada_mas_barata")]
+    if baratas:
+        detalle = [f"{it.get('linea')} ({_link(it['aproximada_mas_barata'].get('tienda'), it['aproximada_mas_barata'].get('url'))} "
+                   f"a {_clp(it['aproximada_mas_barata'].get('precio_unitario_neto'))} neto vs "
+                   f"{_clp(it.get('costo_unitario_neto'))})" for it in baratas]
+        lineas += [f"> Mejor margen posible: hay una opción «aproximada» más barata en {_lineas(detalle)}. "
+                   "Revisa si cumple las bases (marca «o similar», medidas, contenido) antes de usarla.", ""]
     lineas += [
         "## Ítems",
         "",

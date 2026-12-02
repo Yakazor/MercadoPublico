@@ -25,7 +25,7 @@ from radar.presupuesto import IVA
 def neto_por_unidad(op: dict) -> float | None:
     try:
         precio = float(op["precio"])
-        unidades = float(op.get("unidades_equivalentes") or 1)
+        unidades = float(op["unidades_equivalentes"]) if op.get("unidades_equivalentes") is not None else 1.0
     except (KeyError, TypeError, ValueError):
         return None
     if precio <= 0 or unidades <= 0:
@@ -47,6 +47,13 @@ def combinar(destino: Path, nueva: dict) -> dict:
         if item is None:
             items.append(viejo)
             continue
+        # Una opción descartada a mano sigue descartada aunque la búsqueda nueva traiga el mismo link
+        # (auditoría 02-12-2026: volvía a contar como precio).
+        descartadas = {o.get("url"): o for o in viejo.get("opciones") or [] if o.get("descartado")}
+        for o in item.get("opciones") or []:
+            if o.get("url") in descartadas:
+                o["descartado"] = True
+                o.setdefault("motivo_descarte", descartadas[o["url"]].get("motivo_descarte"))
         urls = {o.get("url") for o in item.get("opciones") or []}
         item["opciones"] = sorted((item.get("opciones") or []) + [o for o in viejo.get("opciones") or []
                                                                  if o.get("url") not in urls],

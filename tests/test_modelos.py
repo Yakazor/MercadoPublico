@@ -114,7 +114,7 @@ OC_REAL = {
         "NombreOrganismo": "DIVISION LOGISTICA DEL EJERCITO",
         "RegionUnidad": "Región de Magallanes y de la Antártica",
     },
-    "Proveedor": {"Nombre": "VIOLETA DEL CARMEN ", "RutSucursal": "76.490.442-7"},
+    "Proveedor": {"Nombre": "PROVEEDOR DE PRUEBA ", "RutSucursal": "11.111.111-1"},
     "Items": {"Cantidad": 1, "Listado": [{
         "Correlativo": 1,
         "Categoria": "Artículos de fabricación y producción / Pinturas, diluyentes y accesorios",
@@ -133,7 +133,7 @@ OC_REAL = {
 def test_orden_compra_real_recalcula_total_y_limpia_textos():
     filtro = FiltroRubros({"pinturas": {"nombre": "Pinturas", "palabras_clave": ["brocha"]}})
     f = filas_orden_compra(OC_REAL | {"Nombre": "Compra de brochas"}, filtro)[0]
-    assert f["proveedor"] == "VIOLETA DEL CARMEN"
+    assert f["proveedor"] == "PROVEEDOR DE PRUEBA"
     assert f["precio_unitario_neto"] == 4516.0
     assert f["total_item"] == 8 * 4516.0
     assert f["fecha_creacion"] == "2026-04-20 10:28:25.683000"

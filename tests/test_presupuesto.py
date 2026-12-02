@@ -304,3 +304,17 @@ def test_verificar_precios_solo_revisa_las_licitaciones_abiertas(tmp_path):
     assert verificar_precios.solo_abiertas(rutas, lista) == rutas                 # lista corta: datos incompletos
     assert verificar_precios.solo_abiertas(rutas, None) == rutas
     assert verificar_precios.solo_abiertas(rutas, tmp_path / "no-existe.json") == rutas
+
+
+def test_los_packs_se_compran_enteros_y_avisa_la_aproximada_mas_barata():
+    # Auditoría 02-12-2026: 50 pilas con un pack de 36 se costeaban como 50/36 de pack (costo bajo).
+    items = [{"linea": 1, "cantidad": 50}]
+    pack = {"linea": 1, "tienda": "Pack 36", "precio_unitario_neto": 100, "unidades_equivalentes": 36,
+            "coincidencia": "exacta"}
+    fila = armar_presupuesto(items, [pack])["items"][0]
+    assert fila["costo_unitario_neto"] == pytest.approx(100 * 72 / 50)        # 2 packs de 36
+    assert armar_presupuesto([{"linea": 1, "cantidad": 72}], [pack])["items"][0]["costo_unitario_neto"] == 100
+    barata = {"linea": 1, "tienda": "Similar", "precio_unitario_neto": 90, "coincidencia": "aproximada"}
+    fila = armar_presupuesto(items, [pack, barata])["items"][0]
+    assert fila["tienda"] == "Pack 36" and fila["aproximada_mas_barata"]["tienda"] == "Similar"
+    assert armar_presupuesto(items, [barata])["items"][0]["aproximada_mas_barata"] is None

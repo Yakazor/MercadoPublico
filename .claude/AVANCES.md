@@ -139,6 +139,17 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-02 — Auditoría con 5 agentes (100 simulaciones c/u) y correcciones
+
+- Primera ronda: evaluación ✅, selección ✅, presupuestos ❌ (45/100), plataforma ❌ (2 pruebas), datos ❌ (pruebas, corridas saltadas).
+- Corregido:
+  1. `src/radar/presupuesto.py`: los packs se compran enteros (`precio_por_packs_enteros`: 50 con pack de 36 = 2 packs), y cada línea informa `aproximada_mas_barata`. `scripts/presupuesto.py` avisa «Mejor margen posible» en el informe.
+  2. `scripts/guardar_mercado.py`: una opción descartada sigue descartada aunque la búsqueda nueva traiga la misma URL. `unidades_equivalentes: 0` ya no se trata como 1.
+  3. `tests/test_plataforma.py`: las 2 pruebas de 1er llamado fijan `soy_emt: false`, y se agregó una prueba con EMT.
+  4. `.claude/RUTINA.md`: el radar se relanza si no corrió en 4 h, y Compras Ágiles si `listado_hasta` tiene más de 2 h o trae un 429. Además se actualizó el texto del 1er llamado.
+- Menores: `plataforma/inicio.py` y `plataforma/evaluar.py` toman la cobertura mínima de config y el ranking deja vacío el margen con cobertura baja. `comun._supuestos_base` tiene caché de 10 min. En `tests/test_modelos.py` el RUT y el nombre reales se cambiaron por ficticios.
+- Nuevas pruebas de packs, de la aproximada más barata y de las descartadas. Total: 609 OK.
+
 ### 2026-12-02 — Investigación: bot que lea las bases (solo investigación, sin bot)
 
 - Pedido: ¿un bot que entre a cada licitación, baje las bases y vea si es factible? La usuaria pidió **no crear

@@ -553,7 +553,17 @@ def test_sin_resultados_lo_dice_en_vez_de_una_tabla_vacia(tmp_path, monkeypatch)
     assert not at.dataframe and any("Sin resultados" in i.value for i in at.info)
 
 
+def _sin_emt(monkeypatch):
+    """Estas pruebas son para quien no es EMT (1er llamado bloqueado): no dependen de config.yaml,
+    donde desde el 29-11-2026 la usuaria sí es EMT."""
+    import radar.plataforma as plat
+    real = plat.cargar_config()
+    monkeypatch.setattr(plat, "cargar_config",
+                        lambda: real | {"compra_agil": {**(real.get("compra_agil") or {}), "soy_emt": False}})
+
+
 def test_compras_agiles_sin_2o_llamado_ofrece_ver_las_de_1er_llamado(tmp_path, monkeypatch):
+    _sin_emt(monkeypatch)
     at = _en_tabla(_app(tmp_path, monkeypatch, "explorar", "compras_agiles")).run()
     assert not at.exception, [e.value for e in at.exception]
     assert any("Hay 1 de 1er llamado" in i.value for i in at.info) and not at.dataframe
@@ -561,6 +571,18 @@ def test_compras_agiles_sin_2o_llamado_ofrece_ver_las_de_1er_llamado(tmp_path, m
     assert not at.exception, [e.value for e in at.exception]
     assert list(at.dataframe[0].value["Código"]) == ["2-2-COT26"]
 
+
+
+def test_con_emt_las_de_1er_llamado_se_ven_de_partida(tmp_path, monkeypatch):
+    # 29-11-2026: la usuaria creó su empresa (EMT): sin aviso ni botón, y la de 1er llamado ya en la tabla.
+    import radar.plataforma as plat
+    real = plat.cargar_config()
+    monkeypatch.setattr(plat, "cargar_config",
+                        lambda: real | {"compra_agil": {**(real.get("compra_agil") or {}), "soy_emt": True}})
+    at = _en_tabla(_app(tmp_path, monkeypatch, "explorar", "compras_agiles")).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert not any(b.label == "Ver las de 1er llamado" for b in at.button)
+    assert "2-2-COT26" in list(at.dataframe[0].value["Código"])
 
 def _pagina_como_app(modulo: str, funcion: str, raiz: str) -> None:
     """Como `_pagina`, pero conservando el estado al inicio de cada corrida igual que app.py."""
@@ -585,6 +607,7 @@ def test_cambiar_un_filtro_con_el_boton_de_1er_llamado_a_la_vista(tmp_path, monk
     pytest.importorskip("streamlit")
     from streamlit.testing.v1 import AppTest
 
+    _sin_emt(monkeypatch)
     datos = _datos()
     for lic in datos["licitaciones"]:
         lic["fecha_cierre"] = "2099-01-01 12:00:00"

@@ -14,26 +14,26 @@
 
 | Concepto | Monto (neto) |
 |---|---:|
-| Costos directos (mercadería a precio de tienda) | $292.880 |
-| Logística (despacho 9 %, zona lejana) | $26.359 |
+| Costos directos (mercadería a precio de tienda) | $359.630 |
+| Logística (despacho 9 %, zona lejana) | $32.367 |
 | Horas hombre (12 h × $6.000) | $72.000 |
 | Garantía de fiel cumplimiento | $0 |
-| Costo financiero (30 días hasta el pago) | $5.228 |
+| Costo financiero (30 días hasta el pago) | $6.419 |
 | Subcontratación | $0 |
-| **Costo total** | **$396.468** |
-| Ingreso (oferta sugerida) | $369.029 |
-| **Margen bruto** | $76.149 (21 %) |
-| **Margen neto** | $-27.438 (-7 %) |
-| Rentabilidad sobre costos | -7 % |
-| Punto de equilibrio (oferta mínima con IVA) | $471.796 |
-| Oferta sugerida con IVA | $439.145 |
+| **Costo total** | **$470.416** |
+| Ingreso (oferta sugerida) | $453.134 |
+| **Margen bruto** | $93.504 (21 %) |
+| **Margen neto** | $-17.282 (-4 %) |
+| Rentabilidad sobre costos | -4 % |
+| Punto de equilibrio (oferta mínima con IVA) | $559.795 |
+| Oferta sugerida con IVA | $539.229 |
 
 **Riesgos financieros:** 17 de 20 ítems sin precio de mercado: el costo real es mayor.; La mayoría de los precios no está verificada en la página de la tienda.; Sin monto estimado publicado: no hay una referencia precisa de OC con qué comparar la oferta; el tipo LE admite hasta 1.000 UTM ($72.151.000)..
 
 ## Análisis operacional
 
 - **Capacidad de cumplimiento:** factibilidad operativa baja, complejidad media.
-- **Recursos requeridos:** capital de trabajo de unos $348.528 con IVA para comprar la mercadería, 12 horas de trabajo y transporte a Región de Atacama.
+- **Recursos requeridos:** capital de trabajo de unos $427.960 con IVA para comprar la mercadería, 12 horas de trabajo y transporte a Región de Atacama.
 - **Dependencias críticas:** stock y precio del proveedor al momento de la orden de compra; precios de tienda sin verificar hasta abrir cada link.
 - **Requisitos técnicos, garantías, experiencia y certificaciones:** están en las bases y anexos de la ficha (la API no los entrega). Revísalos antes de ofertar.
 

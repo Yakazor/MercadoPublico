@@ -257,11 +257,13 @@ def _ranking(prep: dict) -> None:
         if sel and sel[0] < len(codigos):
             st.session_state.update(codigo=codigos[sel[0]], eval_vista=VISTAS[0])
 
+    minima = comun.supuestos().get("cobertura_minima", 0.8)
     st.dataframe(pd.DataFrame([{
         "Código": l["codigo"], "Nombre": ("⚡ " if es_compra_agil(l) else "") + (l.get("nombre") or ""),
         "Decisión": comun.DECISION_CORTA[e.decision],
         "Compra-venta": comun.COMPRA_VENTA[cv.get(l["codigo"], (None, ""))[0]],
-        "Margen neto": (e.margenes["neto_pct"] or 0) * 100,
+        # Con pocas líneas con precio el margen sale de una parte del pedido (-975 %): vacío.
+        "Margen neto": None if e.cobertura < minima else (e.margenes["neto_pct"] or 0) * 100,
         "Oferta c/IVA": comun.pesos(e.ingresos["oferta_total"]),
         "Monto estimado": comun.pesos(e.ingresos["monto_estimado"]), "Cierre": comun.dias_texto(l.get("dias_restantes")),
     } for l, p, e in filas]), hide_index=True, key="rank_tabla", on_select=abrir, selection_mode="single-row",
