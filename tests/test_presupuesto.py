@@ -318,3 +318,18 @@ def test_los_packs_se_compran_enteros_y_avisa_la_aproximada_mas_barata():
     fila = armar_presupuesto(items, [pack, barata])["items"][0]
     assert fila["tienda"] == "Pack 36" and fila["aproximada_mas_barata"]["tienda"] == "Similar"
     assert armar_presupuesto(items, [barata])["items"][0]["aproximada_mas_barata"] is None
+
+
+def test_la_orden_al_proveedor_pide_packs_enteros_al_precio_de_la_tienda():
+    # Auditoría ronda 2: la orden mandaba 50 unidades a un precio unitario inflado por el ajuste de packs.
+    from radar.plataforma import datos_orden
+    items = [{"linea": 1, "cantidad": 50, "unidad": "Unidad", "producto": "Pilas"}]
+    pack = {"linea": 1, "tienda": "Tienda", "url": "https://t.cl/p", "precio_unitario_neto": 100,
+            "unidades_equivalentes": 36, "coincidencia": "exacta"}
+    p = armar_presupuesto(items, [pack])
+    fila = p["items"][0]
+    assert fila["precio_tienda_neto"] == 100 and fila["packs"] == 2 and fila["unidades_por_pack"] == 36
+    orden = datos_orden({"codigo": "1-1-LE26", "tipo": "LE"}, p)["items"][0]
+    assert orden["cantidad"] == 2 and orden["precio_unitario_neto"] == 3600 and "pack de 36" in orden["unidad"]
+    sin_pack = armar_presupuesto(items, [pack | {"unidades_equivalentes": 1}])
+    assert datos_orden({"codigo": "1-1-LE26", "tipo": "LE"}, sin_pack)["items"][0]["cantidad"] == 50

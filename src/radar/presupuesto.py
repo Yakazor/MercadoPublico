@@ -180,6 +180,14 @@ def precio_por_packs_enteros(precio_unitario: float, unidades_por_pack: float | 
     return precio_unitario * packs * unidades_por_pack / cantidad
 
 
+def _packs(opcion: dict | None, cantidad: float) -> dict:
+    """{unidades_por_pack, packs} si la opción se vende de a más de una unidad; si no, ambos None."""
+    ue = _numero((opcion or {}).get("unidades_equivalentes"))
+    if not ue or ue <= 1 or not cantidad or cantidad <= 0:
+        return {"unidades_por_pack": None, "packs": None}
+    return {"unidades_por_pack": ue, "packs": math.ceil(round(cantidad / ue, 9))}
+
+
 def armar_presupuesto(items: list[dict], mercado: list[dict], margen: float = 0.20,
                       otros_costos: float = 0.05, iva_es_costo: bool = False) -> dict:
     """Presupuesto por ítem con el mejor precio de mercado encontrado.
@@ -198,8 +206,9 @@ def armar_presupuesto(items: list[dict], mercado: list[dict], margen: float = 0.
     - todo en CLP neto; el total con IVA se agrega al final;
     - `iva_es_costo`: sin crédito fiscal (sin giro con IVA, o compras con boleta) el IVA de la
       compra no se recupera y es costo: el costo con gastos y la oferta se calculan sobre el
-      precio con IVA (`iva_compras` dice cuánto suma). `costo_unitario_neto` sigue siendo el
-      precio sin IVA de la tienda (la orden al proveedor lo usa).
+      precio con IVA (`iva_compras` dice cuánto suma). `costo_unitario_neto` es el costo sin IVA
+      por unidad pedida comprando packs enteros; `precio_tienda_neto` es el de la tienda sin ese
+      ajuste, y `unidades_por_pack`/`packs` dicen cuántos packs comprar (la orden al proveedor los usa).
     """
     # El más barato entre los productos iguales o equivalentes; uno solo "aproximado"
     # (otra marca o medida) se usa cuando no hay otro.
@@ -215,6 +224,7 @@ def armar_presupuesto(items: list[dict], mercado: list[dict], margen: float = 0.
         if precio is None or precio <= 0:
             continue
         linea = m.get("linea")
+        m = m | {"precio_tienda_neto": precio}      # precio de la tienda por unidad, sin el ajuste por packs
         precio = precio_por_packs_enteros(precio, _numero(m.get("unidades_equivalentes")), cantidades.get(linea, 0.0))
         aproximada = m.get("coincidencia") not in ("exacta", "equivalente")
         if aproximada and (linea not in aproximadas or precio < aproximadas[linea]["precio_unitario_neto"]):
@@ -263,6 +273,10 @@ def armar_presupuesto(items: list[dict], mercado: list[dict], margen: float = 0.
             "verificado": bool(mejor.get("verificado")) if mejor else None,
             "unidad_global": es_global,
             "costo_unitario_neto": costo,
+            # Precio de la tienda sin el ajuste por packs (la orden al proveedor y la ⭐ lo usan) y los
+            # packs enteros que hay que comprar cuando la tienda vende de a más de una unidad.
+            "precio_tienda_neto": mejor.get("precio_tienda_neto") if mejor else None,
+            **_packs(mejor, cantidad),
             # Una opción «aproximada» más barata que la elegida: puede servir si cumple las bases (mejor margen).
             "aproximada_mas_barata": (aproximadas[item.get("linea")] if mejor and item.get("linea") in aproximadas
                                       and aproximadas[item.get("linea")]["precio_unitario_neto"] < costo else None),

@@ -149,6 +149,7 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   4. `.claude/RUTINA.md`: el radar se relanza si no corrió en 4 h, y Compras Ágiles si `listado_hasta` tiene más de 2 h o trae un 429. Además se actualizó el texto del 1er llamado.
 - Menores: `plataforma/inicio.py` y `plataforma/evaluar.py` toman la cobertura mínima de config y el ranking deja vacío el margen con cobertura baja. `comun._supuestos_base` tiene caché de 10 min. En `tests/test_modelos.py` el RUT y el nombre reales se cambiaron por ficticios.
 - Nuevas pruebas de packs, de la aproximada más barata y de las descartadas. Total: 609 OK.
+- Ronda 2: evaluación ✅ y selección ✅. Presupuestos ❌: el ajuste de packs cambiaba `costo_unitario_neto` y la ⭐ de explorar.py y la orden al proveedor (`datos_orden`) lo usaban como precio de tienda. Corregido: `armar_presupuesto` agrega `precio_tienda_neto`, `unidades_por_pack` y `packs`; la ⭐ usa el precio de tienda y la orden pide packs enteros al precio del pack. Prueba nueva.
 
 ### 2026-12-02 — Investigación: bot que lea las bases (solo investigación, sin bot)
 

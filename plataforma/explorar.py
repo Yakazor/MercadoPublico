@@ -245,7 +245,8 @@ def ficha(lic: dict, prep: dict) -> None:
             # La misma tienda y link pueden repetirse (página de categoría): el precio desempata.
             def opcion(linea, tienda, url, precio) -> tuple:
                 return linea, tienda, url, round(float(precio or 0), 2)
-            elegidas = {opcion(f["linea"], f["tienda"], f.get("url"), f.get("costo_unitario_neto"))
+            # precio_tienda_neto: el de la tienda, sin el ajuste por packs enteros del costo.
+            elegidas = {opcion(f["linea"], f["tienda"], f.get("url"), f.get("precio_tienda_neto"))
                         for f in armar_presupuesto(items, mercado)["items"] if f.get("tienda")}
             def mejor(op: dict) -> bool:
                 return opcion(op.get("linea"), op.get("tienda"), op.get("url"), op.get("precio_unitario_neto")) in elegidas

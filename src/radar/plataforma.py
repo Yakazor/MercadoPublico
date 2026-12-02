@@ -394,9 +394,14 @@ def datos_orden(lic: dict, p: dict, tienda: str | None = None) -> dict:
             continue
         descripcion = it.get("producto_mercado") or (
             it.get("descripcion") if es_compra_agil(lic) and it.get("descripcion") else it.get("producto"))
-        costo = None if it.get("coincidencia") == ESTIMADA_OC else it.get("costo_unitario_neto")
-        items.append({"descripcion": " ".join(str(descripcion or "").split())[:200], "unidad": it.get("unidad"),
-                      "cantidad": it.get("cantidad"), "precio_unitario_neto": round(costo) if costo else None})
+        costo = None if it.get("coincidencia") == ESTIMADA_OC else (it.get("precio_tienda_neto") or it.get("costo_unitario_neto"))
+        unidad, cantidad = it.get("unidad"), it.get("cantidad")
+        if costo and it.get("packs"):
+            # Se compra por packs enteros: la orden pide packs al precio del pack de la tienda.
+            ue = it["unidades_por_pack"]
+            unidad, cantidad, costo = f"pack de {ue:g} {it.get('unidad') or 'unidades'}", it["packs"], costo * ue
+        items.append({"descripcion": " ".join(str(descripcion or "").split())[:200], "unidad": unidad,
+                      "cantidad": cantidad, "precio_unitario_neto": round(costo) if costo else None})
     condiciones = {}
     if lic.get("direccion_entrega"):
         condiciones["lugar_entrega"] = f"{lic['direccion_entrega']} ({lic.get('organismo') or ''})".replace(" ()", "")
