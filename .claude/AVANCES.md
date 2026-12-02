@@ -139,9 +139,9 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
-### 2026-12-02 — Tope de $200.000 para postular
+### 2026-12-02 — Monto para partir: recomendación, no filtro
 
-- La usuaria quiere partir postulando a compras de **máximo $200.000**. Se agregó `compra_agil.monto_maximo_postular: 200000` en config.yaml. `seleccionar_mercado.py` lo usa como `--monto-maximo` por defecto: la rutina solo cotiza compras hasta ese monto, y las que no informan monto entran igual. La plataforma abre «Compras Ágiles» con ese «Monto máximo» puesto (se puede cambiar). Se agregó una prueba, y las demás pruebas de selección quedaron aisladas del tope.
+- Primero se puso un tope de $200.000 que filtraba la rutina y la plataforma. La usuaria aclaró que quiere **ver todas** las Compras Ágiles de 1er y 2º llamado, de cualquier monto, y que se le **recomiende** según el monto con que quiere partir. Se revirtió el filtro: el código, las pruebas y la plataforma quedan como antes. Ahora solo queda `compra_agil.monto_recomendado_partir: 200000` en config.yaml, que no filtra nada, más la regla en EMPRESA.md y RUTINA.md: destacar primero las de hasta $200.000.
 
 ### 2026-12-02 — Rutina ACTUALIZACIÓN (tarde)
 

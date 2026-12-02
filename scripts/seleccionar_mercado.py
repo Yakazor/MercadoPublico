@@ -89,8 +89,7 @@ def main():
     ap.add_argument("--mercado", default=str(ruta_proyecto("informes/mercado")))
     ap.add_argument("--maximo", type=int, default=4)
     ap.add_argument("--por-rubro", type=int, default=2)
-    ap.add_argument("--monto-maximo", type=float, default=None,
-                    help="monto estimado máximo en CLP (por defecto compra_agil.monto_maximo_postular de config.yaml)")
+    ap.add_argument("--monto-maximo", type=float, default=60_000_000, help="monto estimado máximo en CLP")
     ap.add_argument("--codigos", default="", help="códigos separados por coma (se buscan sí o sí)")
     ap.add_argument("--reintentar", action="store_true",
                     help="vuelve a buscar también las líneas ya buscadas sin precio (por defecto no se repiten)")
@@ -108,8 +107,6 @@ def main():
     hoy = hoy_chile()
     config = cargar_config()
     emt = soy_emt(config)
-    if args.monto_maximo is None:
-        args.monto_maximo = float((config.get("compra_agil") or {}).get("monto_maximo_postular") or 60_000_000)
     supuestos = supuestos_config(config)
     por_codigo = defaultdict(list)
     for it in items:

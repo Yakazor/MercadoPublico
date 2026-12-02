@@ -7,7 +7,7 @@ import cotizar
 import estilo
 import manuales
 from radar.evaluacion import CONDICIONADO, GO, NO_GO
-from radar.plataforma import (AYUDA_MONTO, es_compra_agil, monto_maximo_postular, es_nueva, filtrar, monto_referencial, ranking, solo_emt,
+from radar.plataforma import (AYUDA_MONTO, es_compra_agil, es_nueva, filtrar, monto_referencial, ranking, solo_emt,
                               soy_emt)
 from radar.presupuesto import armar_presupuesto
 
@@ -58,8 +58,7 @@ def _explorar(compra_agil: bool) -> None:
         a, b, c, d = st.columns(4)
         max_dias = a.slider("Cierra en máximo (días)", 0, 30, 30, key=f"{pre}_dias")
         monto_min = b.number_input("Monto mínimo ($)", 0, step=100_000, key=f"{pre}_min")
-        monto_max = c.number_input("Monto máximo ($)", 0, value=monto_maximo_postular() if compra_agil else 0,
-                                   step=100_000, key=f"{pre}_max",
+        monto_max = c.number_input("Monto máximo ($)", 0, step=100_000, key=f"{pre}_max",
                                    help="0 = sin tope. Las que no informan monto se muestran igual.")
         if monto_min and monto_max and monto_min > monto_max:
             st.warning("El monto mínimo es mayor que el máximo: no se aplica el filtro de monto. Corrige uno de los dos.")

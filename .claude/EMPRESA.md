@@ -67,8 +67,9 @@ conviene agregarlo en la ficha de proveedor para recibir las invitaciones.
 | Contador / F29 | Primer F29 vence el **20-12-2026** |
 
 ## Reglas para postular con la empresa
-- **Tope para partir: compras de hasta $200.000** de monto estimado (pedido de la usuaria, 02-12-2026;
-  `compra_agil.monto_maximo_postular` en config.yaml). Proponerle solo esas; las mayores, solo si ella lo pide.
+- **Monto para partir: hasta $200.000** (`compra_agil.monto_recomendado_partir`). **No se filtra nada**: el radar
+  muestra todas las Compras Ágiles de 1er y 2º llamado, de cualquier monto. Cuando la usuaria pregunte qué le
+  conviene, o en el resumen de la rutina, destacar primero las de **hasta $200.000** y decirle cuáles son.
 - Ofertar siempre con el RUT de la empresa y como **persona jurídica**.
 - Margen: la empresa recupera el IVA crédito de lo que compra (factura a nombre de la SpA). Calcular
   el margen **neto de IVA** y repartirlo 50/50 entre la usuaria y su pareja.
