@@ -17,6 +17,10 @@ compra_agil:
   # cotizan en la rutina y la plataforma muestra de partida solo las de 2º llamado.
   # 29-11-2026: la usuaria creó su empresa (EMT): se cotizan también las de 1er llamado.
   soy_emt: true
+  # Tope para postular al partir (02-12-2026, pedido de la usuaria): la rutina solo busca precios para
+  # compras con monto estimado hasta este valor (las que no informan monto entran igual) y la plataforma
+  # filtra las Compras Ágiles con este «Monto máximo» de partida. 0 = sin tope.
+  monto_maximo_postular: 200000
   # Regiones del organismo comprador (1 a 16; 13 = Metropolitana, 5 = Valparaíso,
   # 6 = O'Higgins). Vacío = todo Chile (en el dashboard se filtra por región).
   regiones: []

@@ -139,6 +139,10 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-02 — Tope de $200.000 para postular
+
+- La usuaria quiere partir postulando a compras de **máximo $200.000**. Se agregó `compra_agil.monto_maximo_postular: 200000` en config.yaml. `seleccionar_mercado.py` lo usa como `--monto-maximo` por defecto: la rutina solo cotiza compras hasta ese monto, y las que no informan monto entran igual. La plataforma abre «Compras Ágiles» con ese «Monto máximo» puesto (se puede cambiar). Se agregó una prueba, y las demás pruebas de selección quedaron aisladas del tope.
+
 ### 2026-12-02 — Rutina ACTUALIZACIÓN (tarde)
 
 - El radar corrió a las 15:02 y a las 18:56 UTC y terminó bien. Compras Ágiles corrió a las 17:35 UTC y quedó al día hasta las 14:35 (hora de Chile), frenada por HTTP 429.

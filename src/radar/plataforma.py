@@ -339,6 +339,11 @@ def ranking(prep: dict, supuestos: dict | None = None, margen: float = 0.20, otr
     return sorted(filas, key=lambda t: -puntaje(t[2]))
 
 
+def monto_maximo_postular(config: dict | None = None) -> int:
+    """`compra_agil.monto_maximo_postular` de config.yaml (0 = sin tope): tope de monto para postular."""
+    return int(((config if config is not None else cargar_config()).get("compra_agil") or {}).get("monto_maximo_postular") or 0)
+
+
 def soy_emt(config: dict | None = None) -> bool:
     """`compra_agil.soy_emt` de config.yaml: sin EMT no se puede cotizar en el 1er llamado de Compra Ágil."""
     return bool(((config if config is not None else cargar_config()).get("compra_agil") or {}).get("soy_emt", True))

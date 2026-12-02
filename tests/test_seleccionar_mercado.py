@@ -5,6 +5,17 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _sin_tope_de_monto(monkeypatch):
+    """Las pruebas no dependen del tope `monto_maximo_postular` de config.yaml (lo prueba la suya)."""
+    import seleccionar_mercado as script
+    real = script.cargar_config
+    monkeypatch.setattr(script, "cargar_config",
+                        lambda: real() | {"compra_agil": {**(real().get("compra_agil") or {}), "monto_maximo_postular": 0}})
+
 
 def _lic(codigo, cierre, **cambios):
     return {"codigo": codigo, "nombre": "Sillas", "rubro": "mobiliario", "tipo": "LE", "region": "Región del Maule",
@@ -114,3 +125,13 @@ def test_guardar_mercado_combina_con_lo_que_habia(tmp_path):
     assert [o["url"] for o in r["items"][1]["opciones"]] == ["https://b.cl/2", "https://a.cl/2"]   # sin repetir
     assert r["nombre"] == "Sillas" and r["fecha_consulta"] == "2026-11-03"
     assert guardar_mercado.combinar(tmp_path / "no-existe.json", nueva) == nueva
+
+
+def test_tope_de_monto_para_postular_sale_de_config(tmp_path, monkeypatch):
+    import seleccionar_mercado as script
+    lics = [_lic("1-1-LE26", "2026-10-30 15:00:00", monto_estimado=150_000),
+            _lic("2-2-LE26", "2026-10-30 15:00:00", monto_estimado=900_000),
+            _lic("3-3-LE26", "2026-10-30 15:00:00", monto_estimado=None)]
+    monkeypatch.setattr(script, "cargar_config", lambda: {"compra_agil": {"soy_emt": True, "monto_maximo_postular": 200_000}})
+    assert sorted(_elegir(tmp_path, monkeypatch, lics)) == ["1-1-LE26", "3-3-LE26"]
+    assert sorted(_elegir(tmp_path, monkeypatch, lics, "--monto-maximo", "1000000", "--por-rubro", "5")) == ["1-1-LE26", "2-2-LE26", "3-3-LE26"]
