@@ -99,6 +99,39 @@ def licitacion(codigo: str, carpeta: Path, s: requests.Session, max_archivos: in
     return r
 
 
+def ocds(codigo: str, carpeta: Path, s: requests.Session) -> dict:
+    """API de datos abiertos (OCDS) de ChileCompra: ¿trae los documentos de la licitación y se pueden bajar?"""
+    r = {"codigo": codigo, "tipo": "ocds"}
+    resp = s.get(f"https://api.mercadopublico.cl/APISOCDS/OCDS/tender/{codigo}", timeout=90)
+    r["status"] = [resp.status_code, resp.headers.get("Content-Type", ""), len(resp.content)]
+    (carpeta / "ocds.json").write_text(resp.text, encoding="utf-8")
+    try:
+        datos = resp.json()
+    except ValueError:
+        r["texto"] = resp.text[:500]
+        return r
+    docs = [d for rel in datos.get("releases") or [] for d in ((rel.get("tender") or {}).get("documents") or [])]
+    r["n_documentos"] = len(docs)
+    r["documentos"] = [{k: d.get(k) for k in ("id", "documentType", "title", "url", "format", "datePublished")}
+                       for d in docs[:8]]
+    r["descargas"] = []
+    for d in docs[:2]:
+        if not d.get("url"):
+            continue
+        time.sleep(2)
+        dl = s.get(d["url"], timeout=120, allow_redirects=True)
+        tipo = dl.headers.get("Content-Type", "")
+        info = {"url": d["url"][:200], "final": dl.url[:200], "status": dl.status_code, "content_type": tipo,
+                "bytes": len(dl.content), "recaptcha": "recaptcha" in dl.text[:20000].lower() if "html" in tipo else False}
+        if dl.ok and "html" not in tipo.lower():
+            nombre = _nombre_archivo(dl, (d.get("title") or str(d.get("id")) or "documento"))
+            (carpeta / nombre).write_bytes(dl.content)
+            info["archivo"] = nombre
+            info["inicio"] = dl.content[:8].hex()
+        r["descargas"].append(info)
+    return r
+
+
 def compra_agil(codigo: str, carpeta: Path, s: requests.Session) -> dict:
     r = {"codigo": codigo, "tipo": "compra_agil"}
     resp = s.get(f"https://api2.mercadopublico.cl/v2/compra-agil/{codigo}",
@@ -147,8 +180,9 @@ def main():
         s = requests.Session()
         s.headers.update(NAVEGADOR)
         try:
+            # Las licitaciones se prueban solo por OCDS: la página de anexos exige reCAPTCHA (no se elude).
             r = compra_agil(codigo, carpeta, s) if codigo.upper().endswith(("COT26", "COT25", "COT27")) \
-                else licitacion(codigo, carpeta, s, args.max_archivos)
+                else ocds(codigo, carpeta, s)
         except requests.RequestException as e:
             r = {"codigo": codigo, "error": f"{type(e).__name__}: {e}"}
         resumen.append(r)
