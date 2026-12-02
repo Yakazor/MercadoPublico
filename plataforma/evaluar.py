@@ -264,7 +264,7 @@ def _ranking(prep: dict) -> None:
         "Compra-venta": comun.COMPRA_VENTA[cv.get(l["codigo"], (None, ""))[0]],
         # Con pocas líneas con precio el margen sale de una parte del pedido (-975 %): vacío.
         "Margen neto": None if e.cobertura < minima else (e.margenes["neto_pct"] or 0) * 100,
-        "Oferta c/IVA": comun.pesos(e.ingresos["oferta_total"]),
+        "Oferta c/IVA": None if e.cobertura < minima else comun.pesos(e.ingresos["oferta_total"]),
         "Monto estimado": comun.pesos(e.ingresos["monto_estimado"]), "Cierre": comun.dias_texto(l.get("dias_restantes")),
     } for l, p, e in filas]), hide_index=True, key="rank_tabla", on_select=abrir, selection_mode="single-row",
         height=560, column_config={

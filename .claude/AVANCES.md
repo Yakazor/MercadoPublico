@@ -139,6 +139,13 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-03 — Auditoría cerrada: 5 de 5 con visto bueno
+
+- Ronda 3 y siguientes: presupuestos ✅ (100/100: ⭐ y orden al proveedor por packs), datos ✅ (99/100; la que falla es 2026-586-COT26, que la API entregó sin ítems) y plataforma ✅ (100/100, navegador sin errores). Evaluación ✅ y selección ✅ desde la ronda 2.
+- Menores aplicados: las opciones descartadas se reconocen por URL y producto (una página de categoría repite el link), la unidad de la orden dice «pack de N un.», el README habla de 4 por corrida y el Ranking deja vacía la oferta parcial con cobertura baja.
+- Un commit (50c85a7d) se subió con 2 pruebas fallando, porque una variable pisaba el archivo previo en `combinar`. Se corrigió de inmediato en 995bd3ac. Lección: no encadenar `pytest | tail` con `&&`, porque el código de salida es el de `tail`.
+- Pendientes de la usuaria: (1) agregar `Bash(gh api:*)` y `Bash(gh workflow run:*)` a `.claude/settings.json`; (2) región de preferencia (Metropolitana o Los Lagos); (3) reiniciar la app en Streamlit (⋮ → Reboot app).
+
 ### 2026-12-02 — Auditoría con 5 agentes (100 simulaciones c/u) y correcciones
 
 - Primera ronda: evaluación ✅, selección ✅, presupuestos ❌ (45/100), plataforma ❌ (2 pruebas), datos ❌ (pruebas, corridas saltadas).
