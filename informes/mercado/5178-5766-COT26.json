@@ -32,5 +32,10 @@
    "opciones": [],
    "nota": "Insumo de laboratorio de reproducción asistida: no cotizable en retail."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-02",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

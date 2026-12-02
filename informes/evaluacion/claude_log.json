@@ -748,20 +748,20 @@
  },
  {
   "fecha": "2026-12-02",
-  "autor": "Sistema (script)",
-  "licitaciones_procesadas": "721 vigentes; 10 evaluadas; informes de 10",
-  "resultado": "0 GO, 0 con condiciones, 2 falta precio, 8 NO GO",
-  "riesgos": "1 de 2 precios son de productos aproximados (otra medida, marca o modelo).; 11 de 13 ítems sin precio de mercado; 12 de 14 ítems sin precio de mercado; 12 de 15 ítems sin precio de mercado; 13 de 14 ítems sin precio de mercado; 15 de 17 ítems sin precio de mercado; 16 de 17 ítems sin precio de mercado; 16 de 18 ítems sin precio de mercado; 17 de 18 ítems sin precio de mercado; 17 de 20 ítems sin precio de mercado; 4 de 6 ítems sin precio de mercado; Cierra en 0 día(s); Cierra en 1 día(s); Cierra",
-  "decisiones": "3907-15-LE26: FALTA PRECIO; 3145-9-LE26: FALTA PRECIO; 2452-30-LE26: NO GO; 3328-1700-COT26: NO GO; 2063-4-L126: NO GO; 1428662-187-COT26: NO GO; 2785-964-COT26: NO GO; 1481-35-COT26: NO GO; 2467-135-LE26: NO GO; 1376-23-LE26: NO GO",
-  "recomendaciones": "- **3907-15-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 3 de 15 el margen sale de una parte del pedido. - **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido."
- },
- {
-  "fecha": "2026-12-02",
   "autor": "Claude",
   "licitaciones_procesadas": "Lote del 02-12 (mañana): 5178-5766-COT26 (insumos de laboratorio de reproducción asistida, RM, 0/5), 623-336-COT26 (menaje para 30 personas, RM, $150.000, 0/5), 2785-964-COT26 (útiles de aseo personal, Biobío, $797.000, 2/17) y 1481-35-COT26 (librería, audio y deportes, Coquimbo, $3 M, 1/14).",
   "resultado": "0 GO, 0 GO con condiciones, 2 falta precio, 8 NO GO. 2785-964-COT26 y 1481-35-COT26 salen NO GO solo porque los costos indirectos pesan sobre muy pocas líneas con precio (2/17 y 1/14): no es una decisión firme.",
   "riesgos": "Compras Ágiles sigue frenándose por HTTP 429 (al día hasta el 01-12 18:32). La corrida programada del radar partió con 3 horas de atraso. Precios de resultados de búsqueda (Salcobrand y vendedores de marketplace de Paris).",
   "decisiones": "Sin ofertas: la factura electrónica de la empresa sigue pendiente.",
   "recomendaciones": "Hay 319 Compras Ágiles abiertas: 310 de 2º llamado, 9 de 1er llamado y 32 en Los Lagos. 2785-964-COT26 (aseo personal, cierra el 04-12) es de rubro aseo y productos de supermercado o farmacia: vale la pena cotizar las 17 líneas."
+ },
+ {
+  "fecha": "2026-12-02",
+  "autor": "Sistema (script)",
+  "licitaciones_procesadas": "721 vigentes; 10 evaluadas; informes de 10",
+  "resultado": "0 GO, 0 con condiciones, 2 falta precio, 8 NO GO",
+  "riesgos": "1 de 2 precios son de productos aproximados (otra medida, marca o modelo).; 11 de 13 ítems sin precio de mercado; 12 de 14 ítems sin precio de mercado; 12 de 15 ítems sin precio de mercado; 13 de 14 ítems sin precio de mercado; 15 de 17 ítems sin precio de mercado; 16 de 17 ítems sin precio de mercado; 16 de 18 ítems sin precio de mercado; 17 de 18 ítems sin precio de mercado; 17 de 20 ítems sin precio de mercado; 4 de 6 ítems sin precio de mercado; Cierra en 0 día(s); Cierra en 1 día(s); Cierra",
+  "decisiones": "3907-15-LE26: FALTA PRECIO; 3145-9-LE26: FALTA PRECIO; 2452-30-LE26: NO GO; 3328-1700-COT26: NO GO; 2063-4-L126: NO GO; 1428662-187-COT26: NO GO; 2785-964-COT26: NO GO; 1481-35-COT26: NO GO; 2467-135-LE26: NO GO; 1376-23-LE26: NO GO",
+  "recomendaciones": "- **3907-15-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 3 de 15 el margen sale de una parte del pedido. - **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido."
  }
 ]

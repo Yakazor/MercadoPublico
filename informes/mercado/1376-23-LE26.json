@@ -48,7 +48,9 @@
      "coincidencia": "exacta",
      "nota": "Precio de buscador; despacho a Atacama por confirmar.",
      "fecha_consulta": "2026-12-01",
-     "verificacion_pagina": "2026-12-01: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $3.190, no $2.800: puede haber cambiado.",
+     "verificado": false,
+     "precio_pagina": 3190.0
     }
    ],
    "nota": ""
@@ -88,8 +90,8 @@
      "nota": "Pack de 36; precio de buscador.",
      "fecha_consulta": "2026-12-01",
      "verificado": false,
-     "precio_pagina": 70990.0,
-     "verificacion_pagina": "2026-12-01: la página abrió y el precio más parecido es $70.990, no $64.990: puede haber cambiado."
+     "precio_pagina": 71990.0,
+     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $71.990, no $64.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -111,8 +113,8 @@
      "nota": "Pack de 36; precio de buscador.",
      "fecha_consulta": "2026-12-01",
      "verificado": false,
-     "precio_pagina": 70990.0,
-     "verificacion_pagina": "2026-12-01: la página abrió y el precio más parecido es $70.990, no $64.990: puede haber cambiado."
+     "precio_pagina": 71990.0,
+     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $71.990, no $64.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -173,7 +175,7 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-01",
+  "fecha": "2026-12-02",
   "opciones": 3,
   "verificadas": 0
  }

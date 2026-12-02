@@ -25,9 +25,9 @@
      "nota": "Tapa por confirmar (se exige con tapa); precio de buscador.",
      "fecha_consulta": "2026-12-01",
      "verificado": true,
-     "verificado_en": "2026-12-01",
+     "verificado_en": "2026-12-02",
      "precio_pagina": 2490.0,
-     "verificacion_pagina": "2026-12-01: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-02: la página muestra $2.490."
     }
    ],
    "nota": ""
@@ -67,16 +67,16 @@
      "nota": "Marca Mary o equivalente; vidrio templado y medidas por confirmar. Stock para 50 unidades por confirmar.",
      "fecha_consulta": "2026-12-01",
      "verificado": true,
-     "verificado_en": "2026-12-01",
+     "verificado_en": "2026-12-02",
      "precio_pagina": 17990.0,
-     "verificacion_pagina": "2026-12-01: la página muestra $17.990."
+     "verificacion_pagina": "2026-12-02: la página muestra $17.990."
     }
    ],
    "nota": ""
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-01",
+  "fecha": "2026-12-02",
   "opciones": 2,
   "verificadas": 2
  }

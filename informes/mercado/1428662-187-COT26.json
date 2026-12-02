@@ -36,7 +36,7 @@
      "coincidencia": "exacta",
      "nota": "Vendido por Lider; precio rebajado (antes $15.990).",
      "fecha_consulta": "2026-12-01",
-     "verificacion_pagina": "2026-12-01: la tienda respondió HTTP 404."
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
     },
     {
      "tienda": "Lider",
@@ -52,7 +52,7 @@
      "fecha_consulta": "2026-12-01",
      "verificado": false,
      "precio_pagina": 20990.0,
-     "verificacion_pagina": "2026-12-01: la página abrió y el precio más parecido es $20.990, no $19.990: puede haber cambiado."
+     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $20.990, no $19.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -109,7 +109,7 @@
      "coincidencia": "exacta",
      "nota": "Vendido por Lider; precio rebajado (antes $15.990).",
      "fecha_consulta": "2026-12-01",
-     "verificacion_pagina": "2026-12-01: la tienda respondió HTTP 404."
+     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
     }
    ],
    "nota": ""
@@ -158,7 +158,7 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-01",
+  "fecha": "2026-12-02",
   "opciones": 3,
   "verificadas": 0
  }

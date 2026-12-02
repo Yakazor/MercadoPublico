@@ -29,7 +29,7 @@
 | Punto de equilibrio (oferta mínima con IVA) | $334.488 |
 | Oferta sugerida con IVA y despacho | $299.820 |
 
-**Riesgos financieros:** 13 de 14 ítems sin precio de mercado: el costo real es mayor.; La mayoría de los precios no está verificada en la página de la tienda..
+**Riesgos financieros:** 13 de 14 ítems sin precio de mercado: el costo real es mayor..
 
 ## Análisis operacional
 
@@ -47,7 +47,6 @@
 ## Riesgos detectados
 
 - 13 de 14 ítems sin precio de mercado: el costo real es mayor.
-- La mayoría de los precios no está verificada en la página de la tienda.
 - Cierra en 3 día(s): poco tiempo para cotizar con proveedores.
 - Entrega en Región de Coquimbo: despacho caro y lento desde Santiago.
 

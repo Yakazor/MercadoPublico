@@ -59,7 +59,11 @@
      "precio_unitario_neto": 42008.4,
      "coincidencia": "exacta",
      "nota": "Vendedor de marketplace (New Horizons); confirmar original y garantía.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 49990.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $49.990."
     },
     {
      "tienda": "Paris",
@@ -72,7 +76,11 @@
      "precio_unitario_neto": 50411.76,
      "coincidencia": "exacta",
      "nota": "Vendedor de marketplace (TecnoCheap).",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 59990.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $59.990."
     }
    ],
    "nota": ""
@@ -113,5 +121,10 @@
    "opciones": [],
    "nota": "Sin precio con link verificable en esta corrida."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-02",
+  "opciones": 2,
+  "verificadas": 2
+ }
 }

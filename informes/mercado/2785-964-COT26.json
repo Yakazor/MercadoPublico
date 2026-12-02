@@ -17,7 +17,11 @@
      "precio_unitario_neto": 3696.64,
      "coincidencia": "exacta",
      "nota": "Precio farmacia internet; stock para 10 packs por confirmar.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 4399.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $4.399."
     }
    ],
    "nota": ""
@@ -37,7 +41,11 @@
      "precio_unitario_neto": 4116.81,
      "coincidencia": "exacta",
      "nota": "Precio farmacia internet; stock por confirmar.",
-     "fecha_consulta": "2026-12-02"
+     "fecha_consulta": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-02",
+     "precio_pagina": 4899.0,
+     "verificacion_pagina": "2026-12-02: la página muestra $4.899."
     }
    ],
    "nota": ""
@@ -132,5 +140,10 @@
    "opciones": [],
    "nota": "Sin precio con link verificable en esta corrida."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-02",
+  "opciones": 2,
+  "verificadas": 2
+ }
 }
