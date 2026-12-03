@@ -8,6 +8,8 @@ $datos
 ## La empresa que postula
 $empresa
 
+$escaneados
+
 ## Qué escribir
 Sigue **el formato del ejemplo aprobado** (abajo): título `# <código> — <qué se compra>, <comuna> (<región>)`,
 tabla de datos, y estas secciones en este orden:

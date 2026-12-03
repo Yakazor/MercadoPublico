@@ -154,6 +154,16 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   `read_text()` sin encoding: es anterior a esta rama).
 - **Falta (la usuaria):** instalar el CLI `claude`, perfiles de Chrome por descargador, clon de publicación;
   luego la prueba con una licitación y una Compra Ágil, y recién después `instalar_tareas.ps1` con 1 + 1.
+- **Prueba real (02-12, 22:05–22:15), con el Chrome de la usuaria y su carpeta Descargas (`--descargas`):**
+  - `claude -p --chrome` sí llega a Claude en Chrome (1 navegador conectado). El CLI hijo debe correr sin las
+    variables de una sesión de Claude Code (si no, «Not logged in»): `claude_cli.entorno_limpio`.
+  - 1057822-70-LE26 (41 computadores, CESFAM O'Higgins): 2/2 archivos en 50 s. El 1er intento paró por el
+    captcha fijo de «Descargar seleccionados» (falsa alarma; prompt aclarado, DETENER lo quitó la usuaria).
+  - 2318-795-COT26 (muebles, San Javier, $850.000): ficha + EE.TT. en 49 s.
+  - Análisis Sonnet: ~35 s cada uno, sin datos sensibles. La Compra Ágil leyó su PDF escaneado de 7 páginas
+    como imagen. **Las bases de la licitación (PDF escaneado de 9 MB) no se pudieron leer:** Claude Code necesita
+    `pdftoppm` (Poppler) para PDF grandes; el análisis lo dice y deja el semáforo como provisorio.
+  - Falta: Poppler o `pypdfium2` (pasar páginas a imagen) para PDF escaneados grandes; perfiles de Chrome propios.
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).
 

@@ -147,7 +147,8 @@ def test_bloques_de_salida():
 def test_plantillas_sin_variables_sueltas(nombre):
     texto = claude_cli.plantilla(nombre, codigo="1-1-LE26", url="u", descargas="d", navegador="n", pausa_min=1,
                                  pausa_max=10, tipo="t", datos="d", empresa="e", ejemplo="x", nota_director="",
-                                 raiz="r", resumen="r", estado="e", registro="r", por_revisar="p", detenido="no")
+                                 raiz="r", resumen="r", estado="e", registro="r", por_revisar="p", detenido="no",
+                                 escaneados="")
     assert not re.findall(r"\$[a-z_]+", texto)
 
 
@@ -272,6 +273,28 @@ def test_analista_alterna_y_escribe(carpetas, cfg, tmp_path):
     assert leer_json(carpetas.publicados, {})["licitaciones/1-1-LE26"]["estado"] == "por_revisar"
     assert "Bases: plazo 5 días" in prompts[0] and "EMPRESA" in prompts[0]
     assert "1-1-LE26" not in trabajadores.candidatas(carpetas)["licitaciones"]
+
+
+def test_analista_lee_escaneados_con_read(carpetas, cfg):
+    c = _lista(carpetas, "licitaciones", "1-1-LE26")
+    (c / "BASES.pdf").write_bytes(b"%PDF")
+    escribir_json(c / "resultado.json", {"extraccion": {"escaneados": ["BASES.pdf"]}})
+    visto = {}
+
+    def ejecutar(cli, prompt, modelo, **kw):
+        visto.update(kw, prompt=prompt)
+        return "# 1-1-LE26 — algo"
+
+    assert trabajadores.analizar_una(carpetas, cfg, "licitaciones", "1-1-LE26", "E", "X", 1, ejecutar)
+    assert visto["herramientas"] == ["Read"] and visto["dirs"] == [c]
+    assert str(c / "BASES.pdf") in visto["prompt"]
+    # sin escaneados no se dan herramientas
+    trabajadores.analizar_una(carpetas, cfg, "licitaciones", "1-1-LE26", "E", "X", 1,
+                              lambda cli, p, m, **kw: visto.update(kw) or "# x")
+    escribir_json(c / "resultado.json", {"extraccion": {"escaneados": []}})
+    trabajadores.analizar_una(carpetas, cfg, "licitaciones", "1-1-LE26", "E", "X", 1,
+                              lambda cli, p, m, **kw: visto.update(kw) or "# x")
+    assert visto["herramientas"] is None
 
 
 def test_analista_rechaza_respuesta_sin_formato(carpetas, cfg):

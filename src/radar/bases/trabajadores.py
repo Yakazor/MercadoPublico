@@ -199,14 +199,27 @@ def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empres
             texto = texto[:tope] + f"\n\n[Texto cortado: tenía {len(texto)} caracteres; revisar el resto en los archivos]"
         datos = leer_json(carpetas.catalogo, {}).get(codigo, {"codigo": codigo})
         nota = leer_json(carpetas.publicados, {}).get(clave, {}).get("nota", "")
+        # PDF escaneados sin OCR: el analista los lee como imagen (solo lectura y solo esa carpeta).
+        escaneados = [carpeta / f for f in leer_json(carpeta / "resultado.json", {}).get("extraccion", {}).get("escaneados", [])
+                      if (carpeta / f).exists()]
+        aviso_escaneados = ""
+        if escaneados:
+            aviso_escaneados = (
+                "## Archivos escaneados (sin texto)\n"
+                "Estos PDF no traen texto, así que no aparecen en <bases>. **Léelos tú con la herramienta Read** "
+                "(como imagen; de a 20 páginas con el parámetro `pages`). Suelen ser las bases o resoluciones: "
+                "son lo más importante. Si no puedes leer alguno, dilo en «Archivos leídos».\n"
+                + "\n".join(f"- {p}" for p in escaneados))
         prompt = claude_cli.plantilla(
             "analista", codigo=codigo,
             tipo="Compra Ágil" if equipo == "compras_agiles" else "licitación",
             datos="\n".join(f"- {k}: {v}" for k, v in datos.items() if v not in (None, "")),
             empresa=empresa, ejemplo=ejemplo,
             nota_director=f"El director devolvió el análisis anterior con esta nota: {nota}" if nota else "",
+            escaneados=aviso_escaneados,
         ) + f"\n\n<bases>\n{texto}\n</bases>\n"
         salida = ejecutar(cfg.get("claude_cli", "claude"), prompt, cfg["modelos"]["analista"],
+                          herramientas=["Read"] if escaneados else None, dirs=[carpeta] if escaneados else None,
                           timeout_s=cfg.get("timeout_analista_s", 840))
         analisis = claude_cli.bloque_texto(salida, "ANALISIS") or salida.strip()
         if not analisis.lstrip().startswith("#"):
