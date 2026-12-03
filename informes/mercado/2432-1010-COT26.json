@@ -43,7 +43,9 @@
      "fecha_consulta": "2026-12-03",
      "verificado": false,
      "precio_pagina": 59990.0,
-     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $59.990, no $69.990: puede haber cambiado."
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $59.990, no $69.990: puede haber cambiado.",
+     "descartado": true,
+     "motivo_descarte": "Adjunto «Solicitud de compra»: respaldo de malla alto, brazos regulables, base cromada, mecanismo reclinable y cabecero. No está confirmado que cumpla (base cromada y reclinable)."
     },
     {
      "tienda": "Lider",
@@ -60,10 +62,12 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 109990.0,
-     "verificacion_pagina": "2026-12-03: la página muestra $109.990."
+     "verificacion_pagina": "2026-12-03: la página muestra $109.990.",
+     "descartado": true,
+     "motivo_descarte": "Adjunto «Solicitud de compra»: respaldo de malla alto, brazos regulables, base cromada, mecanismo reclinable y cabecero. No está confirmado que cumpla (base cromada y reclinable)."
     }
    ],
-   "nota": ""
+   "nota": "Especificación completa en el adjunto «Solicitud-de-compra-muebles.docx»; precio de producto que cumpla todo: por confirmar."
   },
   {
    "linea": 3,
@@ -84,7 +88,9 @@
      "verificado": true,
      "verificacion_pagina": "2026-12-03: la página muestra $64.990.",
      "verificado_en": "2026-12-03",
-     "precio_pagina": 64990.0
+     "precio_pagina": 64990.0,
+     "descartado": true,
+     "motivo_descarte": "Adjunto «Solicitud de compra»: estante alto 2 puertas, laminado alta presión, 80x40x180 cm, cerezo-negro, con llaves. Este no cumple (color, llave o medidas)."
     },
     {
      "tienda": "Easy",
@@ -101,10 +107,12 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 89990.0,
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403.",
+     "descartado": true,
+     "motivo_descarte": "Adjunto «Solicitud de compra»: estante alto 2 puertas, laminado alta presión, 80x40x180 cm, cerezo-negro, con llaves. Este no cumple (color, llave o medidas)."
     }
    ],
-   "nota": ""
+   "nota": "Especificación completa en el adjunto «Solicitud-de-compra-muebles.docx»; precio de producto que cumpla todo: por confirmar."
   }
  ],
  "verificacion_paginas": {

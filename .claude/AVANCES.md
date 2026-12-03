@@ -139,6 +139,17 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-03 — 2432-1010-COT26 (mobiliario): el GO no se sostiene con los adjuntos
+
+- La usuaria mandó los 3 adjuntos: «Solicitud de compra muebles», «Términos administrativos» y «Anexo N°1». Con ellos, el GO de la mañana (calculado solo con la descripción corta de la ficha) **no se sostiene**:
+  - **Sillas (4):** respaldo de malla alto, brazos regulables, **base cromada**, **mecanismo reclinable** y cabecero. La de Sodimac ($69.990) no confirma base cromada ni reclinable, y la malla Sodimac 1698052 **no es reclinable**. Las que cumplen todo están en ~$100.000–135.000 c/u (p. ej. Dominus Pro en Easy, $134.990). El comprador estimó $83.490 neto c/u.
+  - **Estante:** alto, 2 puertas, **laminado de alta presión, 80x40x180 cm, cerezo-negro, con llaves**. La biblioteca blanca de Lider no cumple. Lo más cercano: Robust 180x80x40 (Easy, $118.993, metálico) y Be Design canela/negro con llave (Easy, $92.990, 187x61x37). El comprador estimó $152.300 neto.
+  - **Mesas:** tipo maleta 150x74x74 blanca. La de Sodimac (152 cm, $24.990) sirve.
+  - **Además:** servicio de **armado**, traslado y descarga con personal propio en Estación Central (5° piso), con **plazo de 1 día** según la ficha (el anexo pide días corridos; la fecha «puede ser referencial» previa coordinación). Garantía de 6 meses y oferta vigente 30 días. Ya había 1 cotización.
+- Las opciones que no cumplen quedaron marcadas `descartado` en `informes/mercado/2432-1010-COT26.json`: la evaluación pasa a FALTA PRECIO.
+- Conclusión: con productos que cumplen todo, más armado y flete en Santiago desde Puerto Varas, el costo se acerca o pasa los $600.000. **No conviene.**
+- Lección, ya escrita en POSTULAR_COMPRA_AGIL.md: no dar GO con la descripción corta. Una ficha que dice «según listado adjunto» queda en FALTA PRECIO hasta leer el adjunto.
+
 ### 2026-12-03 — Ficha sin precios: «¿Me conviene?»
 
 - Pedido de la usuaria: en una compra sin precios, la ficha solo decía «copia este texto» y mostraba el correo al proveedor. Ella quiere saber qué proveedores convienen y a cuánto ofertar según lo publicado.
