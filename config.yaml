@@ -1794,7 +1794,7 @@ bases:
     compras_agiles: 1
   # Partir con 1 + 1 y subir de a uno mirando registro.log; nunca más de 3 + 3 sin la usuaria.
   descargadores:
-    licitaciones: 1                          # 03-12 00:10: vuelta a 1 tras un bloqueo 403 (perfil 2 listo para reactivar)
+    licitaciones: 2                          # 03-12 20:30: 2 (perfil «Bot licitaciones 2» reactivado a pedido de la usuaria)
     compras_agiles: 1
   maximo_por_equipo: 3
   analistas: 1                               # 03-12 08:30: 1 (con 3, el límite de 5 h de Claude duró ~40 min)

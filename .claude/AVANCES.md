@@ -1013,3 +1013,4 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   Pedido nuevo: bitácora, botón de actualización, manuales en PDF, auditoría.
 
 - 2026-12-03 18:05 — A pedido de la usuaria se reactivaron **solo los descargadores Haiku** (licitaciones-1 y compras_agiles-1) más elector, vigilante y reanudador. Analistas (Sonnet), director (Opus), publicador y ordenador siguen **desactivados** hasta que ella diga. Para encender todo: `bot\windows\reanudar_bot.ps1`.
+- 2026-12-03 20:30 — A pedido de la usuaria: 2.º descargador de licitaciones (perfil «Bot licitaciones 2», `bases.descargadores.licitaciones: 2`; tarea creada copiando la del agente 1, sin reinstalar) y **1 analista Sonnet** encendido. Director, publicador, ordenador y analistas 2–3 siguen desactivados.
