@@ -1011,3 +1011,5 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   487 pruebas OK. Falta: auditoría y la falla de «Órdenes de compra históricas».
 - 2026-10-25: plataforma web publicada en la rama `feature/plataforma` (PR #3), 482 pruebas OK.
   Pedido nuevo: bitácora, botón de actualización, manuales en PDF, auditoría.
+
+- 2026-12-03 18:05 — A pedido de la usuaria se reactivaron **solo los descargadores Haiku** (licitaciones-1 y compras_agiles-1) más elector, vigilante y reanudador. Analistas (Sonnet), director (Opus), publicador y ordenador siguen **desactivados** hasta que ella diga. Para encender todo: `bot\windows\reanudar_bot.ps1`.
