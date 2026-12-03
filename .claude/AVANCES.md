@@ -139,6 +139,13 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-03 — Rutina ACTUALIZACIÓN (mañana)
+
+- Datos atrasados: radar de 13 h y Compras Ágiles de 20 h con HTTP 429. Se aplicó la regla nueva: se relanzó Compras Ágiles (run 47091734973, seguía en curso a los 15 min) y se disparó el radar (terminó bien a las 11:00 UTC).
+- Lote: 2432-1010-COT26 (mobiliario, RM, $600.000, **3/3 con precio**), 1457282-179-COT26 (aislación HVAC, 0/3), 3537-78-LE26 (neumáticos, 0/13) y 1452433-213-COT26 (mercería, 0/13).
+- **Primer GO CON CONDICIONES: 2432-1010-COT26.** Costo $410.985 neto, oferta sugerida $521.552 c/IVA (margen 6 %); ofertando cerca de $590.000 el margen sube a ~18 %. Hay que confirmar las medidas de la mesa y el stock de las sillas. Cierra el 06-12 09:49.
+- 188 Compras Ágiles abiertas: 184 de 2º llamado, 4 de 1er llamado y 20 en Los Lagos. Pruebas OK.
+
 ### 2026-12-03 — Auditoría cerrada: 5 de 5 con visto bueno
 
 - Ronda 3 y siguientes: presupuestos ✅ (100/100: ⭐ y orden al proveedor por packs), datos ✅ (99/100; la que falla es 2026-586-COT26, que la API entregó sin ítems) y plataforma ✅ (100/100, navegador sin errores). Evaluación ✅ y selección ✅ desde la ronda 2.

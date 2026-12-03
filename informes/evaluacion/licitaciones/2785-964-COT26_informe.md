@@ -39,15 +39,15 @@
 
 ## Análisis de plazos
 
-- **Días para el cierre:** 2 · **plazo de entrega:** 5 días
-- **Viabilidad:** Media.
+- **Días para el cierre:** 1 · **plazo de entrega:** 5 días
+- **Viabilidad:** Baja.
 - **Mitigación:** pedir cotización hoy (correos abajo), confirmar stock por escrito y tener un segundo proveedor.
 
 ## Riesgos detectados
 
 - 1 de 17 ítems sin precio de mercado: el costo real es mayor.
 - 6 de 16 precios son de productos aproximados (otra medida, marca o modelo).
-- Cierra en 2 día(s): poco tiempo para cotizar con proveedores.
+- Cierra en 1 día(s): poco tiempo para cotizar con proveedores.
 - Entrega en Región del Biobío: despacho caro y lento desde Santiago.
 - La oferta ($1.064.045) supera el monto estimado ($797.000): para entrar habría que comprar al menos un 25% más barato (pide precio de distribuidor).
 

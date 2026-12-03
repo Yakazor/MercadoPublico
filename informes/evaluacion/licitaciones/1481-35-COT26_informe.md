@@ -39,7 +39,7 @@
 
 ## Análisis de plazos
 
-- **Días para el cierre:** 3 · **plazo de entrega:** 5 días
+- **Días para el cierre:** 2 · **plazo de entrega:** 5 días
 - **Viabilidad:** Media.
 - **Mitigación:** pedir cotización hoy (correos abajo), confirmar stock por escrito y tener un segundo proveedor.
 
@@ -47,7 +47,7 @@
 
 - 3 de 14 ítems sin precio de mercado: el costo real es mayor.
 - 4 de 11 precios son de productos aproximados (otra medida, marca o modelo).
-- Cierra en 3 día(s): poco tiempo para cotizar con proveedores.
+- Cierra en 2 día(s): poco tiempo para cotizar con proveedores.
 - Entrega en Región de Coquimbo: despacho caro y lento desde Santiago.
 - La oferta ($3.247.123) supera el monto estimado ($3.000.000): para entrar habría que comprar al menos un 8% más barato (pide precio de distribuidor).
 

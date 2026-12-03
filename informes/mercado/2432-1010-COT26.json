@@ -1,0 +1,92 @@
+{
+ "codigo": "2432-1010-COT26",
+ "nombre": "SOL. 912/SEGURIDAD/Mobiliarios varios (Lazos)/CRISTIAN CASTAÑEDA",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Mesas de camping",
+   "opciones": [
+    {
+     "tienda": "Sodimac",
+     "producto_mercado": "Mesa plegable tipo maleta 152 cm (Just Home Collection)",
+     "url": "https://www.sodimac.cl/sodimac-cl/product/3308790/mesa-plegable-tipo-maleta-152-cm",
+     "precio": 34990,
+     "iva_incluido": true,
+     "contenido": "1 mesa",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 29403.36,
+     "coincidencia": "aproximada",
+     "nota": "152 cm de largo; ancho y alto (70x74) por confirmar. Otro listado la muestra a $27.990: se usa el mayor.",
+     "fecha_consulta": "2026-12-03"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 2,
+   "producto": "Sillas",
+   "opciones": [
+    {
+     "tienda": "Sodimac",
+     "producto_mercado": "Silla de oficina para escritorio con apoyacabeza y brazo regulable negra",
+     "url": "https://www.sodimac.cl/sodimac-cl/articulo/150996096/silla-de-oficina-para-escritorio-con-apoyacabeza-brazo-regulable-negra/150996097",
+     "precio": 69990,
+     "iva_incluido": true,
+     "contenido": "1 silla",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 58815.13,
+     "coincidencia": "equivalente",
+     "nota": "Precio de oferta; respaldo alto por confirmar en la ficha. Stock para 4 por confirmar.",
+     "fecha_consulta": "2026-12-03"
+    },
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Silla de oficina premium ergonómica con reposacabezas, apoyabrazos ajustables y reposapiés negra",
+     "url": "https://www.lider.cl/ip/home-office/silla-de-oficina-premium-ergonomica-con-reposacabezas-apoyabrazos-ajustables-y-reposapies-negra/00074186920022",
+     "precio": 109990,
+     "iva_incluido": true,
+     "contenido": "1 silla",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 92428.57,
+     "coincidencia": "exacta",
+     "nota": "Vendida por Beyai; despacho a Santiago.",
+     "fecha_consulta": "2026-12-03"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 3,
+   "producto": "Bibliotecas",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Biblioteca 2 puertas 4 niveles blanco",
+     "url": "https://www.lider.cl/ip/living-y-sala-de-estar/biblioteca-2-puertas-4-niveles-blanco/00770706232902",
+     "precio": 63990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 53773.11,
+     "coincidencia": "equivalente",
+     "nota": "Precio de oferta (antes $104.990).",
+     "fecha_consulta": "2026-12-03"
+    },
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Estante E4 2 puertas Home blanco",
+     "url": "https://www.easy.cl/estante-e4-2-puertas-home-blanco-1403546/p",
+     "precio": 89990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 75621.85,
+     "coincidencia": "equivalente",
+     "nota": "",
+     "fecha_consulta": "2026-12-03"
+    }
+   ],
+   "nota": ""
+  }
+ ]
+}

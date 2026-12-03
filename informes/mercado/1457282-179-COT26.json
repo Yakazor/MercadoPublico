@@ -1,0 +1,24 @@
+{
+ "codigo": "1457282-179-COT26",
+ "nombre": " Adquisición de aislante térmico cañería de chiller de agua fría - DIYGP Operaciones",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Sistemas de aplicación de cola o adhesivo",
+   "opciones": [],
+   "nota": "Aislación HVAC (Armaflex/Meister): no está en retail con precio; cotizar con distribuidor de climatización."
+  },
+  {
+   "linea": 2,
+   "producto": "Cinta adhesiva de tela metálica",
+   "opciones": [],
+   "nota": "Aislación HVAC (Armaflex/Meister): no está en retail con precio; cotizar con distribuidor de climatización."
+  },
+  {
+   "linea": 3,
+   "producto": "Tablillas aislantes",
+   "opciones": [],
+   "nota": "Aislación HVAC (Armaflex/Meister): no está en retail con precio; cotizar con distribuidor de climatización."
+  }
+ ]
+}
