@@ -483,3 +483,30 @@ def test_analista_no_espera_si_ya_hay_carpetas(carpetas, cfg, tmp_path):
     trabajadores.bucle_analista(carpetas, cfg, 1, tmp_path, retraso_min=16, vueltas=1,
                                 ejecutar=lambda *a, **k: "# 1-1-LE26 — x", dormir=esperas.append)
     assert 960 not in esperas and carpetas.analisis("licitaciones", "1-1-LE26").exists()
+
+
+@pytest.mark.parametrize("mensaje", ["You've hit your limit · resets 3am (America/Santiago)",
+                                     "Claude AI usage limit reached|1796280000",
+                                     "API Error: 429 rate_limit_error"])
+def test_detecta_limite_de_uso(mensaje):
+    correr = lambda cmd, **kw: subprocess.CompletedProcess(cmd, 1, mensaje.encode(), b"")
+    with pytest.raises(claude_cli.ErrorLimite):
+        claude_cli.ejecutar("claude", "x", "m", correr=correr)
+
+
+def test_sin_creditos_libera_y_espera_30_min(carpetas, cfg):
+    _preparar_listado(carpetas, "1-1-LE26")
+    llamadas, esperas = [], []
+
+    def ejecutar(*a, **k):
+        llamadas.append(1)
+        raise claude_cli.ErrorLimite("sin créditos o límite de uso: You've hit your limit")
+
+    trabajadores.bucle_descargador(carpetas, {**cfg, "espera_sin_creditos_min": 30}, "licitaciones", 1, vueltas=1,
+                                   ejecutar=ejecutar, dormir=esperas.append)
+    assert esperas[-1] == 30 * 60 and len(llamadas) == 1
+    assert not (carpetas.tomadas("licitaciones") / "1-1-LE26").exists()       # vuelve a la cola
+    assert not (carpetas.agente("licitaciones", 1) / "1-1-LE26").exists()
+    assert leer_json(carpetas.latidos / "descargador-licitaciones-1.json", {})["estado"].startswith("sin créditos")
+    # el vigilante no lo reinicia mientras espera sus 30 min
+    assert vigilante.plazo_min("sin créditos, reintenta a las 23:59", cfg) == ("latido", 30 + cfg["vigilante_sin_avance_min"])

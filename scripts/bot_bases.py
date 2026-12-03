@@ -111,6 +111,9 @@ def main(argv=None) -> int:
         print(json.dumps(extractor.extraer_carpeta(args.carpeta, cfg.get("pdftotext", "pdftotext"),
                                                    cfg.get("ocrmypdf", "ocrmypdf")), ensure_ascii=False))
     elif args.orden == "dirigir":
+        if not cfg.get("director_activo", True):
+            print("El director está pausado (bases.director_activo = false).")
+            return 3
         print(director.dirigir(carpetas, cfg))
     elif args.orden == "publicar":
         print(publicador.publicar(carpetas, cfg))

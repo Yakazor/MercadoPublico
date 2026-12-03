@@ -7,6 +7,7 @@ from __future__ import annotations
 import os
 import random
 import time
+from datetime import timedelta
 from pathlib import Path
 
 from . import claude_cli
@@ -99,6 +100,10 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
                           herramientas=["mcp__claude-in-chrome"],
                           timeout_s=cfg.get("timeout_descargador_s", 720))
         resultado = claude_cli.bloque_json(salida, "RESULTADO") or {"estado": "error", "nota": "sin RESULTADO"}
+    except claude_cli.ErrorLimite as e:
+        carpetas.liberar(carpetas.tomadas(equipo), codigo)
+        carpetas.anotar(quien, f"{codigo}: {e}"[:300], "AVISO")
+        return "sin_creditos"
     except claude_cli.ErrorClaude as e:
         salida, resultado = "", {"estado": "error", "nota": str(e)}
     estado = resultado.get("estado", "error")
@@ -161,6 +166,15 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
     return estado
 
 
+def esperar_creditos(carpetas: Carpetas, cfg: dict, quien: str, dormir=time.sleep) -> None:
+    """Sin créditos o con el límite del plan: esperar y volver a intentar (por defecto cada 30 min)."""
+    minutos = cfg.get("espera_sin_creditos_min", 30)
+    hasta = (ahora() + timedelta(minutes=minutos)).strftime("%H:%M")
+    carpetas.anotar(quien, f"sin créditos o límite de uso: vuelve a intentar a las {hasta}", "AVISO")
+    carpetas.latir(quien, f"sin créditos, reintenta a las {hasta}", avance=False)
+    dormir(minutos * 60)
+
+
 def bucle_descargador(carpetas: Carpetas, cfg: dict, equipo: str, n: int, vueltas: int | None = None,
                       ejecutar=claude_cli.ejecutar, dormir=time.sleep) -> None:
     quien = _nombre("descargador", equipo, n)
@@ -182,6 +196,9 @@ def bucle_descargador(carpetas: Carpetas, cfg: dict, equipo: str, n: int, vuelta
             continue
         carpetas.latir(quien, f"bajando {fila['codigo']}")
         estado = descargar_una(carpetas, cfg, equipo, n, fila, ejecutar, dormir)
+        if estado == "sin_creditos":
+            esperar_creditos(carpetas, cfg, quien, dormir)
+            continue
         carpetas.latir(quien, f"{fila['codigo']}: {estado}")
         escribir_estado(carpetas)
         a, b = cfg.get("pausa_licitaciones_s", [20, 60])
@@ -266,6 +283,8 @@ def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empres
             escribir_json(carpetas.publicados, pub)
         carpetas.anotar(quien, f"{codigo}: análisis listo ({len(analisis)} caracteres)")
         return True
+    except claude_cli.ErrorLimite:
+        raise
     except (OSError, claude_cli.ErrorClaude, KeyError, TimeoutError) as e:
         carpetas.anotar(quien, f"{codigo}: no se pudo analizar — {e}"[:400], "ERROR")
         return False
@@ -298,7 +317,11 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int, raiz_repo: Path, retra
             continue
         ultimo, codigo = elegida
         carpetas.latir(quien, f"analizando {codigo}")
-        ok = analizar_una(carpetas, cfg, ultimo, codigo, empresa, ejemplo, n, ejecutar)
+        try:
+            ok = analizar_una(carpetas, cfg, ultimo, codigo, empresa, ejemplo, n, ejecutar)
+        except claude_cli.ErrorLimite:
+            esperar_creditos(carpetas, cfg, quien, dormir)
+            continue
         carpetas.latir(quien, f"{codigo}: {'listo' if ok else 'error'}")
         escribir_estado(carpetas)
         if not ok:

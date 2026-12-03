@@ -187,6 +187,12 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   Al reiniciar a mitad de una descarga, sus anexos llegaron tarde y se mezclaron con la licitación siguiente
   (627786-26 recibió 4 de 627786-27; se devolvió a la cola). Ahora cada descarga aparta antes los sobrantes de su
   carpeta a `_huerfanos`. Consumo medido (equivalente API): ~US$ 0,02 por descarga, ~US$ 0,14 por análisis.
+- **03-12, 23:30 — prioridad a las descargas (pedido de la usuaria):** analistas (Sonnet) y director (Opus)
+  pausados hasta que ella avise: `bases.analistas: 0`, `bases.director_activo: false` y sus tareas desactivadas
+  (`Disable-ScheduledTask`). Para reanudar: volver a poner `analistas: 2` y `director_activo: true`, y
+  `Enable-ScheduledTask -TaskPath '\RadarBases\' -TaskName analista-1` (también analista-2 y director).
+  Sin créditos o con el límite del plan (`claude_cli.ErrorLimite`), el trabajador libera su licitación y
+  reintenta cada `espera_sin_creditos_min` (30); el vigilante no lo reinicia mientras espera.
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).
 

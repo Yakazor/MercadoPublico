@@ -16,6 +16,15 @@ class ErrorClaude(RuntimeError):
     pass
 
 
+class ErrorLimite(ErrorClaude):
+    """Sin créditos o con el límite de uso del plan alcanzado: no sirve reintentar enseguida."""
+
+
+# Mensajes del CLI cuando se acaba el uso del plan o los créditos (varían entre versiones).
+LIMITE = re.compile(r"usage limit|limit reached|hit your (usage )?limit|credit balance is too low|"
+                    r"out of (extra usage|credits)|resets (at )?\d|API Error: 429|rate_limit_error", re.I)
+
+
 CONSERVAR = {"CLAUDE_CONFIG_DIR", "CLAUDE_CODE_OAUTH_TOKEN"}
 
 
@@ -76,6 +85,10 @@ def ejecutar(cli: str, prompt: str, modelo: str, *, chrome: bool = False, herram
     salida = (r.stdout or b"").decode("utf-8", errors="replace")
     if len(salida) < 200 and "Not logged in" in salida:
         raise ErrorClaude("el CLI de Claude no tiene sesión: corre «claude auth login»")
+    if r.returncode != 0 or (len(salida) < 300 and LIMITE.search(salida)):
+        todo = salida + (r.stderr or b"").decode("utf-8", errors="replace")
+        if LIMITE.search(todo):
+            raise ErrorLimite(f"sin créditos o límite de uso: {todo.strip()[-200:]}")
     if r.returncode != 0:
         error = (r.stderr or b"").decode("utf-8", errors="replace").strip()[-500:]
         raise ErrorClaude(f"claude terminó con código {r.returncode}: {error or salida[-500:]}")

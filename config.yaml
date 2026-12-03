@@ -1797,7 +1797,9 @@ bases:
     licitaciones: 2                          # 03-12: segundo perfil «Bot licitaciones 2»
     compras_agiles: 1
   maximo_por_equipo: 3
-  analistas: 2                               # 03-12: 2 (pedido de la usuaria, para no atrasarse con pausas cortas)
+  analistas: 0                               # 03-12: pausados a pedido de la usuaria (prioridad a descargas); antes 2
+  director_activo: false                     # 03-12: pausado junto con los analistas (no hay análisis que revisar)
+  espera_sin_creditos_min: 30                # sin créditos o límite del plan: reintentar cada 30 min
   # 03-12: pausas acortadas a pedido de la usuaria (antes [1, 10] y [20, 60]). Si aparece captcha, volver atrás.
   pausa_archivos_s: [1, 4]                   # entre cada «Ver» / adjunto (la aplica el agente en Chrome)
   pausa_licitaciones_s: [5, 15]              # entre una licitación y la siguiente

@@ -31,6 +31,8 @@ def plazo_min(estado: str, cfg: dict) -> tuple[str, float]:
     m = re.match(r"esperando ([\d.]+) min", estado)
     if m:
         return "latido", float(m.group(1)) + tope
+    if estado.startswith("sin créditos"):
+        return "latido", cfg.get("espera_sin_creditos_min", 30) + tope
     if estado.startswith(("sin ", "detenido")):
         return "latido", cfg.get("espera_sin_trabajo_min", 5) + tope
     return "avance", tope
