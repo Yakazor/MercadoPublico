@@ -139,6 +139,24 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-02 — Bases en el PC: primera prueba con una licitación (rama `feature/bases-pc`)
+
+- PC de la usuaria (DESKTOP-48737IG): Git 2.55 y Python 3.12 instalados; Claude en Chrome conectado. El clon
+  antiguo `Proyectos\MercadoPublico` tiene otra historia (el remoto se reescribió): se clonó de nuevo en
+  `C:\Users\Yerko Yaksic\Proyectos\Radar`. Faltan el CLI `claude` en el PATH (el de la app de escritorio cambia de
+  ruta con cada versión), `gh` y Tesseract (opcional).
+- **Hallazgo clave:** en «Ver anexos», el captcha de imagen solo protege «Descargar seleccionados». El botón
+  **«Ver» de cada fila descarga el archivo directo, sin captcha**. Ese es el único camino que se usa; el captcha
+  nunca se resuelve ni se elude (tampoco con OCR). El ícono «Ver adjuntos» abre una ventana emergente fuera del
+  grupo de pestañas de Claude: se navega a su URL (`ViewAttachment.aspx?enc=…`) en la misma pestaña.
+- Prueba con **1072229-51-L126** (material didáctico, Integra Ñuble, $3,05 M, cierre 07-12): 11 de 11 archivos
+  bajados con pausas de 1 a 10 s, movidos a `C:\RadarBases\en_curso\2026-12-02\1072229-51-L126\`; bases leídas con
+  `pdftotext` (incluido en Git para Windows), Word leyendo su XML y el certificado escaneado como imagen.
+  Análisis en `informes/bases/1072229-51-L126.md`: 🔴 rojo (experiencia = 30 % y la SpA no tiene; entrega en
+  Chillán en 3 días hábiles).
+- Siguiente: mostrar el resultado a la usuaria; después, script que ordena carpetas, instrucciones de cada corrida
+  y tarea programada (8:30 y 16:30).
+
 ### 2026-12-03 — Auditoría cerrada: 5 de 5 con visto bueno
 
 - Ronda 3 y siguientes: presupuestos ✅ (100/100: ⭐ y orden al proveedor por packs), datos ✅ (99/100; la que falla es 2026-586-COT26, que la API entregó sin ítems) y plataforma ✅ (100/100, navegador sin errores). Evaluación ✅ y selección ✅ desde la ronda 2.
