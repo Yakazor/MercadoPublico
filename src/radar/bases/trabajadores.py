@@ -7,7 +7,7 @@ from __future__ import annotations
 import os
 import random
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from . import claude_cli
@@ -24,13 +24,44 @@ def _nombre(rol: str, equipo: str | None, n: int) -> str:
 
 
 # ---------------------------------------------------------------- descargador
+def _saltadas_ruta(carpetas: Carpetas) -> Path:
+    return carpetas.raiz / "saltadas.json"
+
+
+def saltar(carpetas: Carpetas, codigo: str, horas: float) -> None:
+    with bloqueo(_saltadas_ruta(carpetas)):
+        datos = leer_json(_saltadas_ruta(carpetas), {})
+        datos[codigo] = (ahora() + timedelta(hours=horas)).isoformat()
+        escribir_json(_saltadas_ruta(carpetas), datos)
+
+
+def saltada(carpetas: Carpetas, codigo: str) -> bool:
+    hasta = leer_json(_saltadas_ruta(carpetas), {}).get(codigo)
+    try:
+        return bool(hasta) and ahora() < datetime.fromisoformat(hasta)
+    except ValueError:
+        return False
+
+
+def registrar_bloqueo(carpetas: Carpetas, cfg: dict, codigo: str) -> bool:
+    """Anota el bloqueo; True si en los últimos `bloqueo_ventana_min` hubo otro en una licitación distinta."""
+    ruta = carpetas.raiz / "bloqueos.json"
+    ventana = timedelta(minutes=cfg.get("bloqueo_ventana_min", 15))
+    with bloqueo(ruta):
+        lista = [b for b in leer_json(ruta, []) if ahora() - datetime.fromisoformat(b["hora"]) <= ventana]
+        repetido = any(b["codigo"] != codigo for b in lista)
+        lista.append({"codigo": codigo, "hora": ahora().isoformat()})
+        escribir_json(ruta, lista)
+    return repetido
+
+
 def siguiente_libre(carpetas: Carpetas, equipo: str, quien: str) -> dict | None:
     """La primera del listado (la más nueva) que nadie tomó ni bajó; la toma de forma atómica."""
     listado = leer_json(carpetas.listado(equipo), {}).get("pendientes", [])
     bajadas = carpetas.carpetas_de(equipo)
     for fila in listado:
         codigo = fila["codigo"]
-        if codigo in bajadas:
+        if codigo in bajadas or saltada(carpetas, codigo):
             continue
         if carpetas.tomar(carpetas.tomadas(equipo), codigo, quien):
             return fila
@@ -112,13 +143,26 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
     except OSError:
         pass
 
+    if estado in ("bloqueo", "error") and claude_cli.LIMITE.search(str(resultado.get("nota", ""))):
+        # El 429 / «hit your limit» es de Claude (límite del plan), no de Mercado Público: no se detiene a todos.
+        carpetas.liberar(carpetas.tomadas(equipo), codigo)
+        carpetas.anotar(quien, f"{codigo}: límite de uso de Claude ({resultado.get('nota', '')[:150]})", "AVISO")
+        return "sin_creditos"
     if estado == "captcha":
         carpetas.detener_todo(f"captcha en {codigo} ({quien})")
         carpetas.anotar(quien, f"{codigo}: CAPTCHA. Todos detenidos hasta que la usuaria lo revise.", "ERROR")
     elif estado == "bloqueo":
-        # 403, sitio saturado, «demasiadas solicitudes»: se detiene todo, pero `reanudar` lo reintenta solo.
-        carpetas.detener_todo(f"bloqueo en {codigo} ({quien}): {resultado.get('nota', '')}"[:300])
-        carpetas.anotar(quien, f"{codigo}: BLOQUEO de Mercado Público. Todos detenidos; se reintenta solo.", "ERROR")
+        nota = resultado.get("nota", "")
+        if registrar_bloqueo(carpetas, cfg, codigo):
+            # Bloqueos en licitaciones distintas en poco tiempo: es el sitio. Se detiene todo; `reanudar` lo reintenta.
+            carpetas.detener_todo(f"bloqueo en {codigo} ({quien}): {nota}"[:300])
+            carpetas.anotar(quien, f"{codigo}: BLOQUEO de Mercado Público (repetido). Todos detenidos; se reintenta solo.",
+                            "ERROR")
+        else:
+            # Uno aislado suele ser de esa licitación (ficha que no carga, adjuntos con 403): se salta un rato.
+            horas = cfg.get("saltar_bloqueada_horas", 2)
+            saltar(carpetas, codigo, horas)
+            carpetas.anotar(quien, f"{codigo}: no se pudo abrir ({nota[:150]}); se salta por {horas} h", "AVISO")
     if estado not in ESTADOS_OK:
         if destino.exists() and not borrar_con_reintentos(destino):
             carpetas.anotar(quien, f"{codigo}: no se pudo borrar {destino.name} (¿OneDrive?); se reintenta luego", "AVISO")

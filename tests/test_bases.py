@@ -517,7 +517,7 @@ def test_analista_espera_que_terminen_las_descargas(carpetas, cfg, tmp_path):
     (tmp_path / ".claude" / "EMPRESA.md").write_text("E", encoding="utf-8")
     (tmp_path / "bot").mkdir()
     (tmp_path / "bot" / "ejemplo_1072229-51-L126.md").write_text("X", encoding="utf-8")
-    cfg = {**cfg, "analistas_esperan_descargas": True, "analistas_esperan_hasta": 1}
+    cfg = {**cfg, "analistas_esperan_descargas": True, "analistas_esperan_hasta": 1, "analistas_libres_desde": None}
     elector.elegir([fila(f"{i}-1-LE26") for i in range(1, 5)], carpetas, {}, AHORA)   # 4 en cola
     _lista(carpetas, "licitaciones", "1-1-LE26")                                     # 1 ya bajada
     llamadas = []
@@ -540,7 +540,7 @@ def test_director_sin_nada_por_revisar_no_llama_a_claude(carpetas, cfg):
 
 
 def test_director_espera_que_terminen_las_descargas(carpetas, cfg):
-    cfg = {**cfg, "analistas_esperan_descargas": True, "analistas_esperan_hasta": 0}
+    cfg = {**cfg, "analistas_esperan_descargas": True, "analistas_esperan_hasta": 0, "analistas_libres_desde": None}
     elector.elegir([fila("9-9-LE26")], carpetas, {}, AHORA)                 # 1 en cola
     escribir_json(carpetas.publicados, {"licitaciones/1-1-LE26": {"estado": "por_revisar"}})
     res = director.dirigir(carpetas, cfg, lambda *a, **k: pytest.fail("no debía llamar a Opus"))
@@ -560,12 +560,16 @@ def test_reanudador_solo_bloqueos_y_desde_la_hora(carpetas):
     assert carpetas.detenido()
 
 
-def test_bloqueo_detiene_con_motivo_reanudable(carpetas, cfg):
-    _preparar_listado(carpetas, "1-1-LE26")
+def test_bloqueo_aislado_salta_y_repetido_detiene(carpetas, cfg):
+    _preparar_listado(carpetas, "1-1-LE26", "2-2-LE26")
+    bloq = lambda *a, **k: 'RESULTADO: {"estado": "bloqueo", "archivos": 0, "nota": "403"}'
     f = trabajadores.siguiente_libre(carpetas, "licitaciones", "d1")
-    estado = trabajadores.descargar_una(carpetas, cfg, "licitaciones", 1, f,
-                                        lambda *a, **k: 'RESULTADO: {"estado": "bloqueo", "archivos": 0, "nota": "403"}')
-    assert estado == "bloqueo" and " bloqueo en 1-1-LE26" in carpetas.detenido()
+    assert trabajadores.descargar_una(carpetas, cfg, "licitaciones", 1, f, bloq) == "bloqueo"
+    assert not carpetas.detenido()                                           # uno aislado: no detiene
+    g = trabajadores.siguiente_libre(carpetas, "licitaciones", "d1")
+    assert g["codigo"] != f["codigo"]                                        # la bloqueada se salta
+    trabajadores.descargar_una(carpetas, cfg, "licitaciones", 1, g, bloq)    # otra distinta en 15 min
+    assert " bloqueo en " in carpetas.detenido()
     assert reanudador.reanudar(carpetas, {}) == "reanudado"
 
 
@@ -575,3 +579,12 @@ def test_analistas_libres_desde_la_hora(carpetas):
            "analistas_libres_desde": "2026-12-03 03:11"}
     assert trabajadores.espera_por_descargas(carpetas, cfg, datetime(2026, 12, 3, 3, 10)) == 19
     assert trabajadores.espera_por_descargas(carpetas, cfg, datetime(2026, 12, 3, 3, 11)) is None
+
+
+def test_limite_de_claude_informado_como_bloqueo_no_detiene(carpetas, cfg):
+    _preparar_listado(carpetas, "1-1-LE26")
+    f = trabajadores.siguiente_libre(carpetas, "licitaciones", "d1")
+    salida = 'RESULTADO: {"estado": "bloqueo", "archivos": 0, "nota": "Error 429 rate_limit_error (cuota de 5 h agotada)"}'
+    assert trabajadores.descargar_una(carpetas, cfg, "licitaciones", 1, f, lambda *a, **k: salida) == "sin_creditos"
+    assert not carpetas.detenido()
+    assert trabajadores.siguiente_libre(carpetas, "licitaciones", "d2")["codigo"] == "1-1-LE26"

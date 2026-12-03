@@ -209,6 +209,13 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   distinto de `captcha`); si sigue bloqueado, se vuelve a detener y se reintenta a los 30 min. Un captcha real
   nunca se reanuda solo. Desde `analistas_libres_desde` (03:11), **3 analistas** y el director trabajan en paralelo
   con las descargas (antes esperaban la cola). Descargas con pausas originales y 1 + 1.
+- **Noche 02→03-12 (resumen):** a las 03:19 el reanudador retomó; los 3 analistas hicieron 71 análisis entre 03:14 y
+  03:53 (94 en total, todos «por revisar») y a las ~03:53 se agotó el **límite de 5 h del plan de Claude** (se
+  liberó a las 08:10): de ahí hasta las 08:17 todo esperó reintentando cada 30 min. El director no alcanzó a correr
+  (05:00 y 07:00 sin créditos), así que nada se aprobó ni publicó. Hubo dos «bloqueos» falsos que detuvieron todo:
+  un 429 de Claude informado como bloqueo y una ficha de Compra Ágil (3659-258-COT26) que no carga. Corregido:
+  el límite de Claude ya no detiene a todos, y un bloqueo aislado se salta 2 h (`saltadas.json`); solo se detiene
+  todo con bloqueos en licitaciones distintas dentro de 15 min (`bloqueos.json`).
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).
 

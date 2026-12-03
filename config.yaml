@@ -1806,6 +1806,10 @@ bases:
   # Tras un bloqueo de Mercado Público (403, sitio saturado; no captcha), el reanudador quita DETENER desde esta
   # hora y luego cada 30 min mientras siga bloqueado. Un captcha real siempre espera a la usuaria.
   reanudar_bloqueos_desde: "2026-12-03 03:11"
+  # Un bloqueo aislado (ficha que no carga, adjuntos con 403) se salta `saltar_bloqueada_horas`; solo se detiene
+  # todo si hay bloqueos en licitaciones distintas dentro de `bloqueo_ventana_min`.
+  saltar_bloqueada_horas: 2
+  bloqueo_ventana_min: 15
   director_activo: true                      # solo llama a Opus si hay análisis «por revisar»
   espera_sin_creditos_min: 30                # sin créditos o límite del plan: reintentar cada 30 min
   # 03-12: se acortaron a [1, 4] y [5, 15] y a los ~35 min (3 descargadores) Mercado Público respondió 403
