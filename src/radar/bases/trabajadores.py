@@ -292,6 +292,17 @@ def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empres
         carpetas.liberar(carpetas.analisis_tomadas, codigo)
 
 
+def pendientes_descarga(carpetas: Carpetas) -> int:
+    """Licitaciones y Compras Ágiles del listado que nadie ha empezado a bajar."""
+    total = 0
+    for equipo in EQUIPOS:
+        bajadas = carpetas.carpetas_de(equipo)
+        tomadas = {p.name for p in carpetas.tomadas(equipo).glob("*")} if carpetas.tomadas(equipo).exists() else set()
+        total += sum(1 for f in leer_json(carpetas.listado(equipo), {}).get("pendientes", [])
+                     if f["codigo"] not in bajadas and f["codigo"] not in tomadas)
+    return total
+
+
 def bucle_analista(carpetas: Carpetas, cfg: dict, n: int, raiz_repo: Path, retraso_min: float = 0,
                    vueltas: int | None = None, ejecutar=claude_cli.ejecutar, dormir=time.sleep) -> None:
     quien = _nombre("analista", None, n)
@@ -310,6 +321,15 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int, raiz_repo: Path, retra
         for toma in list(carpetas.analisis_tomadas.glob("*")):
             if carpetas.edad_toma_min(toma) >= cfg.get("toma_vencida_min", 60):
                 toma.unlink(missing_ok=True)
+        # Prioridad a las descargas (pedido de la usuaria, 03-12): mientras la cola de descargas sea grande, el
+        # analista no gasta Sonnet; arranca cuando Haiku la termina (o baja de `analistas_esperan_hasta`).
+        if cfg.get("analistas_esperan_descargas"):
+            pendientes = pendientes_descarga(carpetas)
+            if pendientes > cfg.get("analistas_esperan_hasta", 5):
+                carpetas.latir(quien, f"sin trabajo: espera que terminen las descargas ({pendientes} pendientes)",
+                               avance=False)
+                dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
+                continue
         elegida = siguiente_analisis(carpetas, quien, ultimo)
         if not elegida:
             carpetas.latir(quien, "sin carpetas por analizar", avance=False)

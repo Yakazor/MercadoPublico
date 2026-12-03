@@ -193,6 +193,10 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   `Enable-ScheduledTask -TaskPath '\RadarBases\' -TaskName analista-1` (también analista-2 y director).
   Sin créditos o con el límite del plan (`claude_cli.ErrorLimite`), el trabajador libera su licitación y
   reintenta cada `espera_sin_creditos_min` (30); el vigilante no lo reinicia mientras espera.
+- **03-12, 23:50 — Sonnet después de Haiku (pedido de la usuaria):** analistas reactivados (`analistas: 2`) con
+  `analistas_esperan_descargas: true`: no analizan mientras queden más de `analistas_esperan_hasta` (5) por bajar
+  y parten solos cuando Haiku termina la cola (354 pendientes al activarlos). El director sigue en pausa
+  (`director_activo: false`): sin él nada se aprueba ni se publica.
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).
 

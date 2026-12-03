@@ -510,3 +510,24 @@ def test_sin_creditos_libera_y_espera_30_min(carpetas, cfg):
     assert leer_json(carpetas.latidos / "descargador-licitaciones-1.json", {})["estado"].startswith("sin créditos")
     # el vigilante no lo reinicia mientras espera sus 30 min
     assert vigilante.plazo_min("sin créditos, reintenta a las 23:59", cfg) == ("latido", 30 + cfg["vigilante_sin_avance_min"])
+
+
+def test_analista_espera_que_terminen_las_descargas(carpetas, cfg, tmp_path):
+    (tmp_path / ".claude").mkdir()
+    (tmp_path / ".claude" / "EMPRESA.md").write_text("E", encoding="utf-8")
+    (tmp_path / "bot").mkdir()
+    (tmp_path / "bot" / "ejemplo_1072229-51-L126.md").write_text("X", encoding="utf-8")
+    cfg = {**cfg, "analistas_esperan_descargas": True, "analistas_esperan_hasta": 1}
+    elector.elegir([fila(f"{i}-1-LE26") for i in range(1, 5)], carpetas, {}, AHORA)   # 4 en cola
+    _lista(carpetas, "licitaciones", "1-1-LE26")                                     # 1 ya bajada
+    llamadas = []
+    ejecutar = lambda *a, **k: llamadas.append(1) or "# x"
+    trabajadores.bucle_analista(carpetas, cfg, 1, tmp_path, vueltas=1, ejecutar=ejecutar, dormir=lambda s: None)
+    assert llamadas == []                                                            # 3 pendientes > 1: espera
+    assert "espera que terminen las descargas (3 pendientes)" in \
+        leer_json(carpetas.latidos / "analista-1.json", {})["estado"]
+    assert vigilante.plazo_min(leer_json(carpetas.latidos / "analista-1.json", {})["estado"], cfg)[0] == "latido"
+    for c in ("2-1-LE26", "3-1-LE26"):                                               # Haiku avanza
+        _lista(carpetas, "licitaciones", c, n=2)
+    trabajadores.bucle_analista(carpetas, cfg, 1, tmp_path, vueltas=1, ejecutar=ejecutar, dormir=lambda s: None)
+    assert llamadas == [1]                                                           # queda 1 ≤ 1: analiza
