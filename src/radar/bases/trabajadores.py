@@ -138,7 +138,10 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
     (destino / "listo").write_text(ahora().isoformat(), encoding="utf-8")
     carpetas.liberar(carpetas.tomadas(equipo), codigo)
     aviso = f" (Claude informó {esperados})" if isinstance(esperados, int) and esperados != len(nuevos) else ""
-    carpetas.anotar(quien, f"{codigo}: {len(nuevos)} archivos{aviso}, {len(texto['escaneados'])} escaneados, {duracion} s")
+    if aviso and isinstance(esperados, int) and esperados > len(nuevos):
+        aviso += " — faltan anexos: ¿Chrome pidió permiso para «descargar varios archivos»?"
+    carpetas.anotar(quien, f"{codigo}: {len(nuevos)} archivos{aviso}, {len(texto['escaneados'])} escaneados, {duracion} s",
+                    "AVISO" if aviso else "INFO")
     return estado
 
 

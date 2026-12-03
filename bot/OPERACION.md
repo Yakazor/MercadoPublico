@@ -31,7 +31,11 @@ Punto de entrada: `python scripts/bot_bases.py <orden>` (ver el docstring del sc
    `bases.repo_publicacion` (por defecto `~\Proyectos\Radar-bot`) con la rama `feature/bot-bases`.
 5. **Perfiles de Chrome:** uno por descargador, cada uno con la extensión Claude en Chrome conectada y su
    carpeta de descargas apuntando a la que muestra `python scripts/bot_bases.py crear`. Pon el nombre de cada
-   navegador en `config.yaml` → `bases.navegadores`. No uses tu Chrome personal.
+   navegador en `config.yaml` → `bases.navegadores` (su deviceId: con varios computadores en la misma cuenta, la
+   extensión muestra también los de otros equipos). No uses tu Chrome personal.
+   En cada perfil, **permite las descargas automáticas** de Mercado Público: `chrome://settings/content/automaticDownloads`
+   → «Se permite descargar varios archivos automáticamente» → **Agregar** `[*.]mercadopublico.cl`. Sin eso Chrome
+   pregunta en cada licitación y solo baja el primer anexo.
 6. **El PC:** enchufado, «Suspender: nunca», sesión de Windows abierta.
 
 ## Primera prueba (antes de dejarlo solo)
