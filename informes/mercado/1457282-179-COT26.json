@@ -20,5 +20,10 @@
    "opciones": [],
    "nota": "Aislación HVAC (Armaflex/Meister): no está en retail con precio; cotizar con distribuidor de climatización."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-03",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

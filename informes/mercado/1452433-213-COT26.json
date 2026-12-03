@@ -80,5 +80,10 @@
    "opciones": [],
    "nota": "Mercería: solo precios de vendedores sin link de producto; por confirmar."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-03",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

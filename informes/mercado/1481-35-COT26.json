@@ -19,9 +19,9 @@
      "nota": "",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 9690.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $9.690."
+     "verificacion_pagina": "2026-12-03: la página muestra $9.690."
     }
    ],
    "nota": ""
@@ -49,9 +49,9 @@
      "nota": "Confirmar pinza incluida; vendedor Music Chile.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 18900.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $18.900."
+     "verificacion_pagina": "2026-12-03: la página muestra $18.900."
     }
    ],
    "nota": ""
@@ -73,9 +73,9 @@
      "nota": "Stock para 15 por confirmar.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 24190.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $24.190."
+     "verificacion_pagina": "2026-12-03: la página muestra $24.190."
     },
     {
      "tienda": "Lider",
@@ -90,9 +90,9 @@
      "nota": "",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 25490.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $25.490."
+     "verificacion_pagina": "2026-12-03: la página muestra $25.490."
     }
    ],
    "nota": ""
@@ -115,7 +115,7 @@
      "fecha_consulta": "2026-12-02",
      "verificado": false,
      "precio_pagina": 18990.0,
-     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $18.990, no $15.990: puede haber cambiado."
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $18.990, no $15.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -137,9 +137,9 @@
      "nota": "Vendedor DeporteMania.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 32990.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $32.990."
+     "verificacion_pagina": "2026-12-03: la página muestra $32.990."
     }
    ],
    "nota": ""
@@ -160,7 +160,7 @@
      "coincidencia": "aproximada",
      "nota": "Funda aparte: Easy funda Chamo Deportes $28.990 (sumar). Confirmar terciado 18 mm.",
      "fecha_consulta": "2026-12-02",
-     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 404."
     }
    ],
    "nota": ""
@@ -182,9 +182,9 @@
      "nota": "Marketplace (New Horizons): confirmar original.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 49990.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $49.990."
+     "verificacion_pagina": "2026-12-03: la página muestra $49.990."
     },
     {
      "tienda": "Paris",
@@ -199,9 +199,9 @@
      "nota": "Vendedor de marketplace (TecnoCheap).",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 59990.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $59.990."
+     "verificacion_pagina": "2026-12-03: la página muestra $59.990."
     }
    ],
    "nota": ""
@@ -235,9 +235,9 @@
      "nota": "Piden Aristos Ilustrado (no Junior); stock para 50 por confirmar.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 9850.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $9.850."
+     "verificacion_pagina": "2026-12-03: la página muestra $9.850."
     }
    ],
    "nota": ""
@@ -259,9 +259,9 @@
      "nota": "3x3 m (piden 3x4 con trípodes): confirmar soportes.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 23391.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $23.391."
+     "verificacion_pagina": "2026-12-03: la página muestra $23.391."
     }
    ],
    "nota": ""
@@ -282,7 +282,7 @@
      "coincidencia": "equivalente",
      "nota": "Marca Falomir por confirmar.",
      "fecha_consulta": "2026-12-02",
-     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 404."
     }
    ],
    "nota": ""
@@ -304,9 +304,9 @@
      "nota": "39x39 (piden 40x40).",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 12990.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $12.990."
+     "verificacion_pagina": "2026-12-03: la página muestra $12.990."
     },
     {
      "tienda": "Paris",
@@ -321,16 +321,16 @@
      "nota": "Vendedor Ragnar Chile.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 35990.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $35.990."
+     "verificacion_pagina": "2026-12-03: la página muestra $35.990."
     }
    ],
    "nota": ""
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-02",
+  "fecha": "2026-12-03",
   "opciones": 14,
   "verificadas": 11
  }

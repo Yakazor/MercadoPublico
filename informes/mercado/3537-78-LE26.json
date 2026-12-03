@@ -80,5 +80,10 @@
    "opciones": [],
    "nota": "Neumáticos de camión y maquinaria: cotizar con distribuidor (por confirmar)."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-03",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

@@ -19,9 +19,9 @@
      "nota": "Precio farmacia internet.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 4399.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $4.399."
+     "verificacion_pagina": "2026-12-03: la página muestra $4.399."
     }
    ],
    "nota": ""
@@ -43,9 +43,9 @@
      "nota": "Precio farmacia internet.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 4899.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $4.899."
+     "verificacion_pagina": "2026-12-03: la página muestra $4.899."
     }
    ],
    "nota": ""
@@ -68,7 +68,7 @@
      "fecha_consulta": "2026-12-02",
      "verificado": false,
      "precio_pagina": 3249.0,
-     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $3.249, no $2.990: puede haber cambiado."
+     "verificacion_pagina": "2026-12-03: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     },
     {
      "tienda": "Salcobrand",
@@ -83,9 +83,9 @@
      "nota": "Precio farmacia.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 4699.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $4.699."
+     "verificacion_pagina": "2026-12-03: la página muestra $4.699."
     }
    ],
    "nota": ""
@@ -107,9 +107,9 @@
      "nota": "Vendedor de marketplace.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 5590.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $5.590."
+     "verificacion_pagina": "2026-12-03: la página muestra $5.590."
     }
    ],
    "nota": ""
@@ -132,7 +132,7 @@
      "fecha_consulta": "2026-12-02",
      "verificado": false,
      "precio_pagina": 1690.0,
-     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $1.690, no $1.640: puede haber cambiado."
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $1.690, no $1.640: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -154,9 +154,9 @@
      "nota": "Precio farmacia.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 10099.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $10.099."
+     "verificacion_pagina": "2026-12-03: la página muestra $10.099."
     }
    ],
    "nota": ""
@@ -179,7 +179,7 @@
      "fecha_consulta": "2026-12-02",
      "verificado": false,
      "precio_pagina": 8990.0,
-     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $8.990, no $3.990: puede haber cambiado."
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $8.990, no $3.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -200,10 +200,10 @@
      "coincidencia": "aproximada",
      "nota": "FPS 50, 50 g (piden 50 ml); línea infantil: confirmar que el comprador lo acepte y autorización sanitaria.",
      "fecha_consulta": "2026-12-02",
-     "verificado": true,
+     "verificado": false,
      "verificado_en": "2026-12-02",
      "precio_pagina": 1565.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $1.565."
+     "verificacion_pagina": "2026-12-03: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     },
     {
      "tienda": "Salcobrand",
@@ -218,9 +218,9 @@
      "nota": "Precio internet (farmacia $14.990).",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 8999.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $8.999."
+     "verificacion_pagina": "2026-12-03: la página muestra $8.999."
     }
    ],
    "nota": ""
@@ -242,9 +242,9 @@
      "nota": "Precio internet (farmacia $1.999).",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 1290.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $1.290."
+     "verificacion_pagina": "2026-12-03: la página muestra $1.290."
     }
    ],
    "nota": ""
@@ -265,7 +265,9 @@
      "coincidencia": "aproximada",
      "nota": "Piden The Secret Temptation 30 ml o similar; 50 ml de la misma línea a precio internet.",
      "fecha_consulta": "2026-12-02",
-     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $20.499, no $14.349: puede haber cambiado.",
+     "verificado": false,
+     "precio_pagina": 20499.0
     }
    ],
    "nota": ""
@@ -287,9 +289,9 @@
      "nota": "Set de 2 (incluye Blanc 30 ml); no se encontró Blanc 30 ml suelto.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 11999.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $11.999."
+     "verificacion_pagina": "2026-12-03: la página muestra $11.999."
     }
    ],
    "nota": ""
@@ -311,9 +313,9 @@
      "nota": "Para niña usar la Pink 210 ml (precio de la Pink por confirmar).",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 3099.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $3.099."
+     "verificacion_pagina": "2026-12-03: la página muestra $3.099."
     }
    ],
    "nota": ""
@@ -335,9 +337,9 @@
      "nota": "Hipoalergénica; precio farmacia.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 3099.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $3.099."
+     "verificacion_pagina": "2026-12-03: la página muestra $3.099."
     }
    ],
    "nota": ""
@@ -359,9 +361,9 @@
      "nota": "Frasco 750 ml; piden Sin Sal: confirmar variante Sin Sal en frasco.",
      "fecha_consulta": "2026-12-02",
      "verificado": true,
-     "verificado_en": "2026-12-02",
+     "verificado_en": "2026-12-03",
      "precio_pagina": 1650.0,
-     "verificacion_pagina": "2026-12-02: la página muestra $1.650."
+     "verificacion_pagina": "2026-12-03: la página muestra $1.650."
     }
    ],
    "nota": ""
@@ -384,7 +386,7 @@
      "fecha_consulta": "2026-12-02",
      "verificado": false,
      "precio_pagina": 1650.0,
-     "verificacion_pagina": "2026-12-02: la página abrió y el precio más parecido es $1.650, no $1.820: puede haber cambiado."
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $1.650, no $1.820: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -405,7 +407,7 @@
      "coincidencia": "exacta",
      "nota": "4,25 g y SPF 15.",
      "fecha_consulta": "2026-12-02",
-     "verificacion_pagina": "2026-12-02: la tienda respondió HTTP 404."
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 404."
     }
    ],
    "nota": ""
@@ -418,8 +420,8 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-02",
+  "fecha": "2026-12-03",
   "opciones": 18,
-  "verificadas": 12
+  "verificadas": 11
  }
 }

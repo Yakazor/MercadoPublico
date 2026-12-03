@@ -17,7 +17,10 @@
      "precio_unitario_neto": 29403.36,
      "coincidencia": "aproximada",
      "nota": "152 cm de largo; ancho y alto (70x74) por confirmar. Otro listado la muestra a $27.990: se usa el mayor.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": false,
+     "precio_pagina": 30000.0,
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $30.000, no $34.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -37,7 +40,10 @@
      "precio_unitario_neto": 58815.13,
      "coincidencia": "equivalente",
      "nota": "Precio de oferta; respaldo alto por confirmar en la ficha. Stock para 4 por confirmar.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": false,
+     "precio_pagina": 59990.0,
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $59.990, no $69.990: puede haber cambiado."
     },
     {
      "tienda": "Lider",
@@ -50,7 +56,11 @@
      "precio_unitario_neto": 92428.57,
      "coincidencia": "exacta",
      "nota": "Vendida por Beyai; despacho a Santiago.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 109990.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $109.990."
     }
    ],
    "nota": ""
@@ -70,7 +80,9 @@
      "precio_unitario_neto": 53773.11,
      "coincidencia": "equivalente",
      "nota": "Precio de oferta (antes $104.990).",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-03: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     },
     {
      "tienda": "Easy",
@@ -83,10 +95,19 @@
      "precio_unitario_neto": 75621.85,
      "coincidencia": "equivalente",
      "nota": "",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 89990.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $89.990."
     }
    ],
    "nota": ""
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-03",
+  "opciones": 5,
+  "verificadas": 2
+ }
 }

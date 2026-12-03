@@ -775,20 +775,20 @@
  },
  {
   "fecha": "2026-12-03",
-  "autor": "Sistema (script)",
-  "licitaciones_procesadas": "604 vigentes; 11 evaluadas; informes de 10",
-  "resultado": "0 GO, 1 con condiciones, 4 falta precio, 6 NO GO",
-  "riesgos": "1 de 17 ítems sin precio de mercado; 1 de 3 precios son de productos aproximados (otra medida, marca o modelo).; 11 de 13 ítems sin precio de mercado; 12 de 14 ítems sin precio de mercado; 12 de 15 ítems sin precio de mercado; 16 de 17 ítems sin precio de mercado; 16 de 18 ítems sin precio de mercado; 17 de 20 ítems sin precio de mercado; 18 de 19 ítems sin precio de mercado; 3 de 14 ítems sin precio de mercado; 4 de 11 precios son de productos aproximados (otra medida, marca o modelo).; 6 de 16",
-  "decisiones": "2432-1010-COT26: GO CON CONDICIONES; 3145-9-LE26: FALTA PRECIO; 4323-243-COT26: FALTA PRECIO; 2467-135-LE26: FALTA PRECIO; 1376-23-LE26: FALTA PRECIO; 3907-15-LE26: NO GO; 2063-4-L126: NO GO; 1481-35-COT26: NO GO; 2785-964-COT26: NO GO; 1428662-187-COT26: NO GO",
-  "recomendaciones": "- **2432-1010-COT26**: 🟡 GO CON CONDICIONES. Mejorar el margen neto (hoy bajo 10 %) negociando con proveedores. - **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido. - **4323-243-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 18 líneas que faltan: con 1 de 19 el margen sale de una parte del pedido. - **2467-135-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 16 líneas que faltan: con 1 de 17 el margen sale de una parte del pedido. - **1376-23-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 17 líneas que faltan: con 3 de 20 el margen sale de una parte del pedido."
- },
- {
-  "fecha": "2026-12-03",
   "autor": "Claude",
   "licitaciones_procesadas": "Lote del 03-12 (mañana): 2432-1010-COT26 (mobiliario, RM, $600.000, 3/3 con precio), 1457282-179-COT26 (aislación de cañería de chiller, RM, 0/3), 3537-78-LE26 (neumáticos, Los Lagos, $50 M, 0/13) y 1452433-213-COT26 (mercería para gallardetes, Araucanía, 0/13).",
   "resultado": "1 GO CON CONDICIONES: 2432-1010-COT26 (2 mesas plegables 152 cm, 4 sillas ejecutivas con cabecero y 1 biblioteca de 2 puertas). El costo es de $410.985 neto con todos los costos y la oferta sugerida es de $521.552 con IVA, bajo el monto de $600.000. El margen neto es del 6 % con la oferta sugerida y sube a ~18 % ofertando cerca del monto. El resto queda en falta precio o NO GO.",
   "riesgos": "Mesa con ancho y alto por confirmar (70x74), y silla de Sodimac en oferta con stock para 4 por confirmar. Compras Ágiles frenada por HTTP 429: listado al día hasta el 02-12 14:35; se relanzó y seguía en curso al cerrar. Aislación HVAC, neumáticos y mercería sin precios de producto en retail.",
   "decisiones": "Sin ofertas enviadas: la factura electrónica de la empresa sigue pendiente; la decisión de postular es de la usuaria.",
   "recomendaciones": "Postular a 2432-1010-COT26 (cierra el 06-12 09:49), ofertando cerca de $590.000 con IVA para un margen cercano al 18 %, después de revisar la ficha completa y los anexos y de confirmar las medidas de la mesa. Hay 188 Compras Ágiles abiertas (184 de 2º llamado, 4 de 1er llamado, 20 en Los Lagos)."
+ },
+ {
+  "fecha": "2026-12-03",
+  "autor": "Sistema (script)",
+  "licitaciones_procesadas": "604 vigentes; 11 evaluadas; informes de 10",
+  "resultado": "0 GO, 1 con condiciones, 4 falta precio, 6 NO GO",
+  "riesgos": "1 de 17 ítems sin precio de mercado; 1 de 3 precios son de productos aproximados (otra medida, marca o modelo).; 11 de 13 ítems sin precio de mercado; 12 de 14 ítems sin precio de mercado; 12 de 15 ítems sin precio de mercado; 16 de 17 ítems sin precio de mercado; 16 de 18 ítems sin precio de mercado; 17 de 20 ítems sin precio de mercado; 18 de 19 ítems sin precio de mercado; 3 de 14 ítems sin precio de mercado; 4 de 11 precios son de productos aproximados (otra medida, marca o modelo).; 6 de 16",
+  "decisiones": "2432-1010-COT26: GO CON CONDICIONES; 3145-9-LE26: FALTA PRECIO; 4323-243-COT26: FALTA PRECIO; 2467-135-LE26: FALTA PRECIO; 1376-23-LE26: FALTA PRECIO; 3907-15-LE26: NO GO; 2063-4-L126: NO GO; 1481-35-COT26: NO GO; 2785-964-COT26: NO GO; 1428662-187-COT26: NO GO",
+  "recomendaciones": "- **2432-1010-COT26**: 🟡 GO CON CONDICIONES. Mejorar el margen neto (hoy bajo 10 %) negociando con proveedores. - **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido. - **4323-243-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 18 líneas que faltan: con 1 de 19 el margen sale de una parte del pedido. - **2467-135-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 16 líneas que faltan: con 1 de 17 el margen sale de una parte del pedido. - **1376-23-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 17 líneas que faltan: con 3 de 20 el margen sale de una parte del pedido."
  }
 ]
