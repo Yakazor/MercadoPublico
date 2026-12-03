@@ -24,9 +24,13 @@ noche**; la usuaria quiere dejarlo corriendo) y en cada corrida:
 1. **Elegir** (Python, sin Claude): de la rama `datos` (`licitaciones.json`, `items.json`) y de
    `informes/evaluacion/README.md`, las mejores licitaciones abiertas de los rubros de la empresa, con 3 o más
    días para el cierre y sin carpeta todavía. Licitaciones (no Compra Ágil: su ficha da 403 a programas).
-   **Cantidad por corrida configurable** (`bases.max_por_corrida` en `config.yaml`). La descarga no usa la cuenta
-   de la usuaria (no se inicia sesión), así que se quieren **más de 5**: partir en 15 y subir de a poco (20, 30…)
-   mientras ninguna corrida encuentre captcha; si aparece, volver al valor anterior y anotarlo en el registro.
+   **Cantidad por corrida configurable por horario** (`bases.max_por_corrida` en `config.yaml`). La descarga no
+   usa la cuenta de la usuaria (no se inicia sesión) y **los tokens no son limitación** en la cuenta que correrá
+   esto (sobre todo con Haiku): lo que limita es el tiempo de Chrome (todo va de a uno, con pausas) y no
+   gatillar captchas. Valores iniciales: **mañana y tarde 15** (~1,5 h, para no ocupar Chrome mientras la usuaria
+   lo usa) y **noche 40, subiendo de a poco hasta 60–80** (corrida de ~8 h) mientras ninguna encuentre captcha;
+   si aparece, volver al valor anterior y anotarlo en el registro. Si se acaban las licitaciones nuevas, cotizar
+   las que quedaron con precios incompletos.
 2. **Descargar** (Claude **Haiku** + Claude en Chrome): ficha → URL del `onclick` de «Ver adjuntos» en la misma
    pestaña → botón «Ver» de cada fila, con pausa al azar de 1 a 10 s → mover lo nuevo de Descargas a
    `C:\RadarBases\en_curso\<AAAA-MM-DD>\<código>\`.
@@ -52,11 +56,12 @@ noche**; la usuaria quiere dejarlo corriendo) y en cada corrida:
    `vencidas\` (cerraron sin postular). Borrar las vencidas de más de 30 días; ganadas y perdidas se guardan.
 9. **Registro** de cada corrida en `C:\RadarBases\registro.log` (qué bajó, qué falló, tokens o costo si se sabe).
 
-## Ahorro (prioridad de la usuaria: lo más barato posible)
-- Todo lo mecánico en Python (0 tokens). Claude solo para navegar (Haiku), leer bases (Sonnet) y decidir calce
-  de productos (Haiku).
-- No volver a cotizar un producto ya cotizado ese día: caché por búsqueda.
-- Medir: anota en el registro el costo de cada corrida y el promedio por licitación.
+## Modelos y eficiencia
+- Los tokens no son el límite, pero igual: todo lo mecánico en Python (más rápido y sin errores). Claude para
+  navegar y cotizar (Haiku), leer bases (Sonnet) y decidir si un producto calza (Haiku).
+- Como sobra cuota, cotizar en **todas las tiendas que funcionen**, no solo en las primeras.
+- No volver a cotizar un producto ya cotizado ese día: caché por búsqueda (ahorra tiempo de Chrome).
+- Medir en el registro: duración de cada corrida, licitaciones por hora y costo, para ajustar las cantidades.
 
 ## Límites al correr
 - **Una sola corrida a la vez** (usar un archivo de bloqueo): el Chrome y la carpeta Descargas son uno solo, y
