@@ -18,7 +18,11 @@
      "precio_unitario_neto": 18570.59,
      "coincidencia": "aproximada",
      "nota": "Sobremesa, genérico, vendedor de marketplace: solo si los TDR aceptan sobremesa.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 22099.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $22.099."
     },
     {
      "tienda": "Easy",
@@ -31,7 +35,10 @@
      "precio_unitario_neto": 82344.54,
      "coincidencia": "equivalente",
      "nota": "Vendedor MATPRO STORE; normal $109.990.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": false,
+     "precio_pagina": 109990.0,
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $109.990, no $97.990: puede haber cambiado."
     },
     {
      "tienda": "Paris",
@@ -44,9 +51,18 @@
      "precio_unitario_neto": 92428.57,
      "coincidencia": "equivalente",
      "nota": "Antes $199.990.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 109990.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $109.990."
     }
    ]
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-03",
+  "opciones": 3,
+  "verificadas": 2
+ }
 }

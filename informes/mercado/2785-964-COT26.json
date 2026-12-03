@@ -68,7 +68,7 @@
      "fecha_consulta": "2026-12-02",
      "verificado": false,
      "precio_pagina": 3249.0,
-     "verificacion_pagina": "2026-12-03: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $3.249, no $2.990: puede haber cambiado."
     },
     {
      "tienda": "Salcobrand",
@@ -109,7 +109,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 5590.0,
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la página muestra $5.590."
     }
    ],
    "nota": ""
@@ -179,7 +179,7 @@
      "fecha_consulta": "2026-12-02",
      "verificado": false,
      "precio_pagina": 8990.0,
-     "verificacion_pagina": "2026-12-03: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $8.990, no $3.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -200,10 +200,10 @@
      "coincidencia": "aproximada",
      "nota": "FPS 50, 50 g (piden 50 ml); línea infantil: confirmar que el comprador lo acepte y autorización sanitaria.",
      "fecha_consulta": "2026-12-02",
-     "verificado": false,
-     "verificado_en": "2026-12-02",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
      "precio_pagina": 1565.0,
-     "verificacion_pagina": "2026-12-03: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-03: la página muestra $1.565."
     },
     {
      "tienda": "Salcobrand",
@@ -265,7 +265,7 @@
      "coincidencia": "aproximada",
      "nota": "Piden The Secret Temptation 30 ml o similar; 50 ml de la misma línea a precio internet.",
      "fecha_consulta": "2026-12-02",
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 404.",
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $20.499, no $14.349: puede haber cambiado.",
      "verificado": false,
      "precio_pagina": 20499.0
     }
@@ -422,6 +422,6 @@
  "verificacion_paginas": {
   "fecha": "2026-12-03",
   "opciones": 18,
-  "verificadas": 11
+  "verificadas": 12
  }
 }

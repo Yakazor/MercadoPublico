@@ -36,7 +36,9 @@
      "coincidencia": "equivalente",
      "nota": "IP54; stock para 70 por confirmar.",
      "fecha_consulta": "2026-12-03",
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $2.790, no $2.690: puede haber cambiado.",
+     "verificado": false,
+     "precio_pagina": 2790.0
     }
    ],
    "nota": ""
@@ -75,7 +77,9 @@
      "coincidencia": "aproximada",
      "nota": "Piden IP44: confirmar grado de protección.",
      "fecha_consulta": "2026-12-03",
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $3.990, no $3.350: puede haber cambiado.",
+     "verificado": false,
+     "precio_pagina": 3990.0
     }
    ],
    "nota": ""
@@ -102,7 +106,10 @@
      "coincidencia": "exacta",
      "nota": "1 polo, 6 kA; stock para 200 por confirmar.",
      "fecha_consulta": "2026-12-03",
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la página muestra $3.290.",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 3290.0
     }
    ],
    "nota": ""
@@ -111,6 +118,6 @@
  "verificacion_paginas": {
   "fecha": "2026-12-03",
   "opciones": 3,
-  "verificadas": 0
+  "verificadas": 1
  }
 }

@@ -51,7 +51,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 18900.0,
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la página muestra $18.900."
     }
    ],
    "nota": ""
@@ -75,7 +75,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 24190.0,
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la página muestra $24.190."
     },
     {
      "tienda": "Lider",
@@ -89,10 +89,10 @@
      "coincidencia": "exacta",
      "nota": "",
      "fecha_consulta": "2026-12-02",
-     "verificado": false,
+     "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 25490.0,
-     "verificacion_pagina": "2026-12-03: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-03: la página muestra $25.490."
     }
    ],
    "nota": ""
@@ -115,7 +115,7 @@
      "fecha_consulta": "2026-12-02",
      "verificado": false,
      "precio_pagina": 18990.0,
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $18.990, no $15.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -139,7 +139,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 32990.0,
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la página muestra $32.990."
     }
    ],
    "nota": ""
@@ -160,7 +160,7 @@
      "coincidencia": "aproximada",
      "nota": "Funda aparte: Easy funda Chamo Deportes $28.990 (sumar). Confirmar terciado 18 mm.",
      "fecha_consulta": "2026-12-02",
-     "verificacion_pagina": "2026-12-03: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano.",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 404.",
      "verificado": false
     }
    ],
@@ -185,7 +185,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 49990.0,
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la página muestra $49.990."
     },
     {
      "tienda": "Paris",
@@ -202,7 +202,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 59990.0,
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la página muestra $59.990."
     }
    ],
    "nota": ""
@@ -259,10 +259,10 @@
      "coincidencia": "aproximada",
      "nota": "3x3 m (piden 3x4 con trípodes): confirmar soportes.",
      "fecha_consulta": "2026-12-02",
-     "verificado": false,
+     "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 23391.0,
-     "verificacion_pagina": "2026-12-03: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-03: la página muestra $23.391."
     }
    ],
    "nota": ""
@@ -283,7 +283,7 @@
      "coincidencia": "equivalente",
      "nota": "Marca Falomir por confirmar.",
      "fecha_consulta": "2026-12-02",
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 404."
     }
    ],
    "nota": ""
@@ -307,7 +307,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 12990.0,
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la página muestra $12.990."
     },
     {
      "tienda": "Paris",
@@ -324,7 +324,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 35990.0,
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-03: la página muestra $35.990."
     }
    ],
    "nota": ""
@@ -333,6 +333,6 @@
  "verificacion_paginas": {
   "fecha": "2026-12-03",
   "opciones": 14,
-  "verificadas": 9
+  "verificadas": 11
  }
 }

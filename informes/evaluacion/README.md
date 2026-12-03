@@ -1,6 +1,6 @@
 # Evaluación comercial de licitaciones
 
-Actualizado: 2026-12-03. 628 oportunidades vigentes en el Excel, 10 con precios de mercado evaluadas: 0 GO, 1 GO con condiciones, 6 con falta de precio (menos del 80 % de las líneas) y 3 NO GO.
+Actualizado: 2026-12-03. 608 oportunidades vigentes en el Excel, 11 con precios de mercado evaluadas: 0 GO, 1 GO con condiciones, 6 con falta de precio (menos del 80 % de las líneas) y 4 NO GO.
 
 - [Excel con todas las licitaciones, la evaluación y el Claude Log](Licitaciones_evaluadas.xlsx)
 
