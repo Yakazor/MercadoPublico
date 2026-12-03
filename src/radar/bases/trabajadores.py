@@ -43,14 +43,22 @@ def saltada(carpetas: Carpetas, codigo: str) -> bool:
         return False
 
 
-def registrar_bloqueo(carpetas: Carpetas, cfg: dict, codigo: str) -> bool:
-    """Anota el bloqueo; True si en los últimos `bloqueo_ventana_min` hubo otro en una licitación distinta."""
+def registrar_bloqueo(carpetas: Carpetas, cfg: dict, codigo: str, equipo: str | None = None) -> bool:
+    """Anota el bloqueo; True si en los últimos `bloqueo_ventana_min` hubo otro en una licitación distinta.
+
+    Los equipos en `bloqueo_detiene_solo_equipo` van aparte: sus bloqueos solo cuentan entre ellos mismos."""
+    aparte = cfg.get("bloqueo_detiene_solo_equipo", [])
+
+    def cuenta(b: dict) -> bool:
+        suyo = b.get("equipo")
+        return suyo == equipo if equipo in aparte else suyo not in aparte
+
     ruta = carpetas.raiz / "bloqueos.json"
     ventana = timedelta(minutes=cfg.get("bloqueo_ventana_min", 15))
     with bloqueo(ruta):
         lista = [b for b in leer_json(ruta, []) if ahora() - datetime.fromisoformat(b["hora"]) <= ventana]
-        repetido = any(b["codigo"] != codigo for b in lista)
-        lista.append({"codigo": codigo, "hora": ahora().isoformat()})
+        repetido = any(b["codigo"] != codigo and cuenta(b) for b in lista)
+        lista.append({"codigo": codigo, "hora": ahora().isoformat(), "equipo": equipo})
         escribir_json(ruta, lista)
     return repetido
 
@@ -158,11 +166,19 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
         carpetas.anotar(quien, f"{codigo}: CAPTCHA. Todos detenidos hasta que la usuaria lo revise.", "ERROR")
     elif estado == "bloqueo":
         nota = resultado.get("nota", "")
-        if registrar_bloqueo(carpetas, cfg, codigo):
-            # Bloqueos en licitaciones distintas en poco tiempo: es el sitio. Se detiene todo; `reanudar` lo reintenta.
-            carpetas.detener_todo(f"bloqueo en {codigo} ({quien}): {nota}"[:300])
-            carpetas.anotar(quien, f"{codigo}: BLOQUEO de Mercado Público (repetido). Todos detenidos; se reintenta solo.",
-                            "ERROR")
+        solo_equipo = equipo in cfg.get("bloqueo_detiene_solo_equipo", [])
+        if registrar_bloqueo(carpetas, cfg, codigo, equipo):
+            # Bloqueos en licitaciones distintas en poco tiempo: es el sitio. Se detiene todo (o solo este equipo, si
+            # está en `bloqueo_detiene_solo_equipo`); `reanudar` lo reintenta.
+            motivo = f"bloqueo en {codigo} ({quien}): {nota}"[:300]
+            if solo_equipo:
+                carpetas.detener_equipo(equipo, motivo)
+                carpetas.anotar(quien, f"{codigo}: BLOQUEO de Mercado Público (repetido). Solo {equipo} detenido; "
+                                "se reintenta solo.", "ERROR")
+            else:
+                carpetas.detener_todo(motivo)
+                carpetas.anotar(quien, f"{codigo}: BLOQUEO de Mercado Público (repetido). Todos detenidos; "
+                                "se reintenta solo.", "ERROR")
         else:
             # Uno aislado suele ser de esa licitación (ficha que no carga, adjuntos con 403): se salta un rato.
             horas = cfg.get("saltar_bloqueada_horas", 2)
@@ -235,8 +251,9 @@ def bucle_descargador(carpetas: Carpetas, cfg: dict, equipo: str, n: int, vuelta
     hechas = 0
     while vueltas is None or hechas < vueltas:
         hechas += 1
-        if carpetas.detenido():
-            carpetas.latir(quien, "detenido (DETENER)", avance=False)
+        if carpetas.detenido() or carpetas.detenido_equipo(equipo):
+            carpetas.latir(quien, "detenido (DETENER)" if carpetas.detenido() else f"detenido (DETENER_{equipo})",
+                           avance=False)
             dormir(60)
             continue
         liberadas = carpetas.liberar_vencidas(equipo, cfg.get("toma_vencida_min", 60))

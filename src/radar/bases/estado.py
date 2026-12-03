@@ -41,6 +41,9 @@ def escribir_estado(carpetas: Carpetas) -> str:
     lineas = [f"# Estado del bot de bases — {ahora().strftime('%d-%m-%Y %H:%M')}", ""]
     lineas.append(f"**🛑 DETENIDO:** {detenido}. Revisar y borrar el archivo DETENER para seguir." if detenido
                   else "**En marcha.**")
+    for equipo in NOMBRES:
+        if motivo_equipo := carpetas.detenido_equipo(equipo):
+            lineas.append(f"\n**🛑 {NOMBRES[equipo]} detenido:** {motivo_equipo}. Se reintenta solo cada 30 min.")
     lineas += ["", "| | En listado | Bajando | Bajadas | Analizadas |", "|---|---:|---:|---:|---:|"]
     for e, d in r["equipos"].items():
         lineas.append(f"| {NOMBRES[e]} | {d['en_listado']} | {d['bajando']} | {d['bajadas']} | {d['analizadas']} |")

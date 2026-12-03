@@ -170,6 +170,20 @@ class Carpetas:
     def detener_todo(self, motivo: str) -> None:
         self.detener.write_text(f"{ahora().isoformat()} {motivo}\n", encoding="utf-8")
 
+    # Detención de un solo equipo (DETENER_<equipo>): los demás siguen.
+    def detener_de(self, equipo: str) -> Path:
+        return self.raiz / f"DETENER_{equipo}"
+
+    def detenido_equipo(self, equipo: str) -> str | None:
+        ruta = self.detener_de(equipo)
+        if ruta.exists():
+            return ruta.read_text(encoding="utf-8", errors="replace").strip() or "sin motivo"
+        return None
+
+    def detener_equipo(self, equipo: str, motivo: str) -> None:
+        self.raiz.mkdir(parents=True, exist_ok=True)
+        self.detener_de(equipo).write_text(f"{ahora().isoformat()} {motivo}\n", encoding="utf-8")
+
     # --- registro y latidos ---
     def anotar(self, quien: str, mensaje: str, nivel: str = "INFO") -> None:
         self.raiz.mkdir(parents=True, exist_ok=True)

@@ -573,6 +573,19 @@ def test_bloqueo_aislado_salta_y_repetido_detiene(carpetas, cfg):
     assert reanudador.reanudar(carpetas, {}) == "reanudado"
 
 
+def test_bloqueo_de_compras_agiles_detiene_solo_ese_equipo(carpetas, cfg):
+    cfg = {**cfg, "bloqueo_detiene_solo_equipo": ["compras_agiles"]}
+    bloq = lambda *a, **k: 'RESULTADO: {"estado": "bloqueo", "archivos": 0, "nota": "ficha vacía"}'
+    for codigo in ("1-1-COT26", "2-2-COT26"):
+        trabajadores.descargar_una(carpetas, cfg, "compras_agiles", 1, {"codigo": codigo, "url": "u"}, bloq)
+    assert not carpetas.detenido()                                           # licitaciones siguen
+    assert " bloqueo en 2-2-COT26" in carpetas.detenido_equipo("compras_agiles")
+    # los de Compras Ágiles no suman para licitaciones: el primero de licitaciones sigue siendo aislado
+    assert not trabajadores.registrar_bloqueo(carpetas, cfg, "8-8-LE26", "licitaciones")
+    assert reanudador.reanudar(carpetas, {}) == "compras_agiles: reanudado"
+    assert not carpetas.detenido_equipo("compras_agiles")
+
+
 def test_analistas_libres_desde_la_hora(carpetas):
     elector.elegir([fila(f"{i}-1-LE26") for i in range(1, 20)], carpetas, {}, AHORA)   # 19 en cola
     cfg = {"analistas_esperan_descargas": True, "analistas_esperan_hasta": 5,
