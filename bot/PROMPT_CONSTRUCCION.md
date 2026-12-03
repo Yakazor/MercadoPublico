@@ -19,7 +19,7 @@ todo en español (código, comentarios, commits, PR y mensajes).
 
 ## Qué construir (etapa 1: descargar y analizar; la cotización queda para la etapa 2)
 
-Una línea de producción con **6 agentes en paralelo** (4 Haiku que descargan y 2 Sonnet que analizan) que
+Una línea de producción con **7 agentes**: 4 Haiku que descargan y 2 Sonnet que analizan, en paralelo, y 1 **director Opus** que los revisa que
 corre **sin parar** en este PC (arranca con Windows desde el Programador de tareas y se reinicia si se cae).
 Se comunican **solo por carpetas**. Estructura pedida por la usuaria:
 
@@ -77,7 +77,20 @@ Se comunican **solo por carpetas**. Estructura pedida por la usuaria:
 5. **Ordenador** (Python, una vez al día): cerradas → `postuladas\` (si está en `.claude/POSTULACIONES.md`),
    `ganadas\` o `perdidas\` (adjudicación en la API de Mercado Público, respetando sus límites de `CLAUDE.md`) o
    `vencidas\` (cerraron sin postular). Borra las vencidas de más de 30 días; ganadas y perdidas se guardan.
-6. **Registro** en `registro.log`: qué bajó cada descargador, fallas, duración, licitaciones por hora y costo.
+6. **Director Opus** (`director: claude-opus`, cada 1 a 2 horas, no sin parar): lee `ESTADO.md`, `registro.log` y
+   `listado.json` y revisa que todo quede como corresponde:
+   - Que los 4 descargadores y los 2 analistas avancen; reinicia al que esté pegado (vía el vigilante) y lo anota.
+   - Que ninguna licitación esté repetida, perdida (tomada y nunca terminada) ni en la carpeta equivocada.
+   - Calidad: lee al azar 3 análisis nuevos y los compara con sus archivos; si faltan secciones, el semáforo no se
+     sostiene o hay errores, devuelve esa licitación a los analistas con una nota.
+   - Seguridad: antes de cada push revisa que en `informes/bases/` no haya RUT, domicilios, nombres de personas,
+     correos ni datos bancarios; si los hay, no se sube.
+   - Ritmo: con el registro decide si subir o bajar descargadores (nunca por sobre 4 sin la usuaria) y si
+     apareció captcha (en ese caso todo queda en `DETENER` hasta que la usuaria lo revise).
+   - Escribe un resumen en `RadarBases\DIRECTOR.md` (qué revisó, qué corrigió, qué necesita de la usuaria) y,
+     una vez al día, las mejores oportunidades (semáforo verde o amarillo) arriba de todo.
+   El director **no** descarga, no navega y no cambia las reglas de abajo: supervisa y corrige.
+7. **Registro** en `registro.log`: qué bajó cada descargador, fallas, duración, licitaciones por hora y costo.
 
 **Etapa 2 (después, no ahora): cotizar.** Haiku + Chrome busca cada línea en todas las tiendas de retail y
 mayoristas que funcionen (ver `bot/INVESTIGACION_PC.md`, sección 4) con extractores JS de `nombre | precio |
