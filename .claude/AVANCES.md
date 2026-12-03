@@ -163,7 +163,10 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   - Análisis Sonnet: ~35 s cada uno, sin datos sensibles. La Compra Ágil leyó su PDF escaneado de 7 páginas
     como imagen. **Las bases de la licitación (PDF escaneado de 9 MB) no se pudieron leer:** Claude Code necesita
     `pdftoppm` (Poppler) para PDF grandes; el análisis lo dice y deja el semáforo como provisorio.
-  - Falta: Poppler o `pypdfium2` (pasar páginas a imagen) para PDF escaneados grandes; perfiles de Chrome propios.
+  - Con **Poppler** instalado (`winget install --id oschwartz10612.Poppler`), el análisis de 1057822-70-LE26 se
+    rehízo leyendo las 34 páginas escaneadas como imagen (79 s): monto $51,4 M, garantía 5 %, sin experiencia
+    exigida, entrega al 31-12 → 🟡. El bot relee el PATH de Windows en cada llamada (`path_de_windows`).
+  - Falta: perfiles de Chrome propios para el bot y `claude setup-token` (la sesión del CLI vence el 01-01-2027).
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).
 

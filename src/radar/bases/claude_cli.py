@@ -21,8 +21,33 @@ def entorno_limpio(base: dict | None = None) -> dict:
     Con ellas, el CLI hijo espera la autenticación de la app y responde «Not logged in».
     Se conserva CLAUDE_CONFIG_DIR."""
     base = dict(os.environ if base is None else base)
-    return {k: v for k, v in base.items()
-            if not (k == "CLAUDECODE" or (k.startswith("CLAUDE_") and k != "CLAUDE_CONFIG_DIR"))}
+    limpio = {k: v for k, v in base.items()
+              if not (k == "CLAUDECODE" or (k.startswith("CLAUDE_") and k != "CLAUDE_CONFIG_DIR"))}
+    clave = next((k for k in limpio if k.upper() == "PATH"), "PATH")
+    actuales = [p for p in limpio.get(clave, "").split(os.pathsep) if p]
+    faltan = [p for p in path_de_windows() if p.lower() not in {a.lower() for a in actuales}]
+    if faltan:
+        limpio[clave] = os.pathsep.join(actuales + faltan)
+    return limpio
+
+
+def path_de_windows() -> list[str]:
+    """PATH actual del sistema y del usuario según el registro. Así un trabajador que lleva días corriendo ve los
+    programas instalados después (p. ej. Poppler, que Claude Code usa para leer PDF escaneados grandes)."""
+    try:
+        import winreg
+    except ImportError:
+        return []
+    rutas = []
+    for raiz, sub in ((winreg.HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment"),
+                      (winreg.HKEY_CURRENT_USER, "Environment")):
+        try:
+            with winreg.OpenKey(raiz, sub) as k:
+                valor, _ = winreg.QueryValueEx(k, "Path")
+        except OSError:
+            continue
+        rutas += [os.path.expandvars(p) for p in str(valor).split(";") if p]
+    return rutas
 
 
 def plantilla(nombre: str, **valores) -> str:

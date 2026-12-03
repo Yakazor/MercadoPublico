@@ -436,3 +436,10 @@ def test_topes_de_claude_menores_que_el_vigilante(cfg):
     plazo = cfg["vigilante_sin_avance_min"] * 60
     assert cfg["timeout_descargador_s"] < plazo and cfg["timeout_analista_s"] < plazo
     assert cfg["descargadores"]["licitaciones"] <= cfg["maximo_por_equipo"] <= 3
+
+
+def test_entorno_limpio_quita_sesion_y_suma_path(monkeypatch):
+    monkeypatch.setattr(claude_cli, "path_de_windows", lambda: [r"C:\poppler\bin", r"C:\ya"])
+    env = claude_cli.entorno_limpio({"CLAUDECODE": "1", "CLAUDE_CODE_CHILD_SESSION": "1", "CLAUDE_CONFIG_DIR": "c",
+                                     "Path": r"C:\ya", "OTRA": "x"})
+    assert env == {"CLAUDE_CONFIG_DIR": "c", "Path": r"C:\ya" + __import__("os").pathsep + r"C:\poppler\bin", "OTRA": "x"}
