@@ -37,6 +37,17 @@ def dirigir(carpetas: Carpetas, cfg: dict, ejecutar=claude_cli.ejecutar) -> dict
     escribir_estado(carpetas)
     pub = leer_json(carpetas.publicados, {})
     por_revisar = sorted(k for k, v in pub.items() if v.get("estado") == "por_revisar")
+    if cfg.get("analistas_esperan_descargas"):
+        from .trabajadores import pendientes_descarga
+        pendientes = pendientes_descarga(carpetas)
+        if pendientes > cfg.get("analistas_esperan_hasta", 5):
+            # Parte junto con los analistas: mientras Haiku tenga cola, no se gasta Opus.
+            carpetas.anotar("director", f"espera que terminen las descargas ({pendientes} pendientes)")
+            return {"aprobados": 0, "devueltos": 0, "espera_descargas": pendientes}
+    if not por_revisar:
+        # Sin análisis nuevos no hay nada que aprobar: no se gasta Opus (así parte junto con los analistas).
+        carpetas.anotar("director", "nada por revisar: no se llama a Claude")
+        return {"aprobados": 0, "devueltos": 0, "por_revisar": 0}
     prompt = claude_cli.plantilla(
         "director",
         raiz=carpetas.raiz,

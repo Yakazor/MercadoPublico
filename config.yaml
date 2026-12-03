@@ -1802,7 +1802,7 @@ bases:
   # cola y parten solos cuando quedan `analistas_esperan_hasta` o menos por bajar. false = analizan en paralelo.
   analistas_esperan_descargas: true
   analistas_esperan_hasta: 5
-  director_activo: false                     # 03-12: pausado junto con los analistas (no hay análisis que revisar)
+  director_activo: true                      # solo llama a Opus si hay análisis «por revisar»
   espera_sin_creditos_min: 30                # sin créditos o límite del plan: reintentar cada 30 min
   # 03-12: pausas acortadas a pedido de la usuaria (antes [1, 10] y [20, 60]). Si aparece captcha, volver atrás.
   pausa_archivos_s: [1, 4]                   # entre cada «Ver» / adjunto (la aplica el agente en Chrome)

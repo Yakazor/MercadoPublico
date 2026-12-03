@@ -531,3 +531,17 @@ def test_analista_espera_que_terminen_las_descargas(carpetas, cfg, tmp_path):
         _lista(carpetas, "licitaciones", c, n=2)
     trabajadores.bucle_analista(carpetas, cfg, 1, tmp_path, vueltas=1, ejecutar=ejecutar, dormir=lambda s: None)
     assert llamadas == [1]                                                           # queda 1 ≤ 1: analiza
+
+
+def test_director_sin_nada_por_revisar_no_llama_a_claude(carpetas, cfg):
+    escribir_json(carpetas.publicados, {"licitaciones/1-1-LE26": {"estado": "publicado"}})
+    res = director.dirigir(carpetas, cfg, lambda *a, **k: pytest.fail("no debía llamar a Opus"))
+    assert res["por_revisar"] == 0
+
+
+def test_director_espera_que_terminen_las_descargas(carpetas, cfg):
+    cfg = {**cfg, "analistas_esperan_descargas": True, "analistas_esperan_hasta": 0}
+    elector.elegir([fila("9-9-LE26")], carpetas, {}, AHORA)                 # 1 en cola
+    escribir_json(carpetas.publicados, {"licitaciones/1-1-LE26": {"estado": "por_revisar"}})
+    res = director.dirigir(carpetas, cfg, lambda *a, **k: pytest.fail("no debía llamar a Opus"))
+    assert res["espera_descargas"] == 1
