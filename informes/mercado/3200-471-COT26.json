@@ -18,7 +18,9 @@
      "precio_unitario_neto": 151252.1,
      "coincidencia": "exacta",
      "nota": "Precio de listado de Lider (antes $249.990); despacho gratis o retiro según la ficha.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-03: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     },
     {
      "tienda": "Paris",
@@ -31,7 +33,8 @@
      "precio_unitario_neto": 159655.46,
      "coincidencia": "exacta",
      "nota": "",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
     }
    ]
   },
@@ -51,7 +54,11 @@
      "precio_unitario_neto": 46210.08,
      "coincidencia": "aproximada",
      "nota": "A3 (330 mm). Velocidad 560 mm/min por confirmar. Hay una Termolam 8306 A3 en Falabella a $34.990.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 54990.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $54.990."
     }
    ]
   },
@@ -71,7 +78,11 @@
      "precio_unitario_neto": 32739.5,
      "coincidencia": "equivalente",
      "nota": "2 x $9.990 (oficio) + 2 x $9.490 (carta).",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 39990.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $39.990."
     }
    ]
   },
@@ -91,7 +102,10 @@
      "precio_unitario_neto": 11756.3,
      "coincidencia": "exacta",
      "nota": "Vendido por Superstore (antes $19.986).",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": false,
+     "precio_pagina": 15000.0,
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $15.000, no $13.990: puede haber cambiado."
     }
    ]
   },
@@ -111,9 +125,18 @@
      "precio_unitario_neto": 29403.36,
      "coincidencia": "exacta",
      "nota": "Originales; vendedor Alcaplus.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 34990.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $34.990."
     }
    ]
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-03",
+  "opciones": 6,
+  "verificadas": 3
+ }
 }

@@ -18,7 +18,7 @@
      "coincidencia": "exacta",
      "nota": "Precio de buscador del 28-11; confirmar.",
      "fecha_consulta": "2026-12-03",
-     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 404."
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
     },
     {
      "tienda": "Easy",
@@ -32,7 +32,7 @@
      "coincidencia": "exacta",
      "nota": "",
      "fecha_consulta": "2026-12-03",
-     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $6.490, no $5.990: puede haber cambiado.",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403.",
      "verificado": false,
      "precio_pagina": 6490.0
     }
@@ -61,7 +61,7 @@
      "coincidencia": "equivalente",
      "nota": "T1 por confirmar; despacho a Aysén por confirmar.",
      "fecha_consulta": "2026-12-03",
-     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $23.690, no $24.990: puede haber cambiado.",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403.",
      "verificado": false,
      "precio_pagina": 23690.0
     }
@@ -90,7 +90,7 @@
      "coincidencia": "exacta",
      "nota": "",
      "fecha_consulta": "2026-12-03",
-     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $3.190, no $2.800: puede haber cambiado.",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403.",
      "verificado": false,
      "precio_pagina": 3190.0
     }
@@ -113,7 +113,7 @@
      "coincidencia": "exacta",
      "nota": "",
      "fecha_consulta": "2026-12-03",
-     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $2.890, no $2.540: puede haber cambiado.",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403.",
      "verificado": false,
      "precio_pagina": 2890.0
     }
