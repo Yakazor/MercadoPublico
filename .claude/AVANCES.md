@@ -182,6 +182,11 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   - Cada perfil del bot necesita permitir descargas automáticas de `[*.]mercadopublico.cl` (sin eso, 1 de 3 anexos).
   - La usuaria decidió quedarse con 2 perfiles por ahora; para escalar, un perfil por agente (ver `bot/OPERACION.md`).
   - Detener tareas no cierra sus procesos Python: cerrarlos aparte (o crear `DETENER`).
+- **03-12, 23:10–23:25:** pausas acortadas (5–15 s entre licitaciones, 1–4 s entre anexos), 2 analistas y 2.º
+  perfil «Bot licitaciones 2» (e3abed7a…, `licitacionesgente3\_descargas`): 2 + 1 descargadores, sin captcha.
+  Al reiniciar a mitad de una descarga, sus anexos llegaron tarde y se mezclaron con la licitación siguiente
+  (627786-26 recibió 4 de 627786-27; se devolvió a la cola). Ahora cada descarga aparta antes los sobrantes de su
+  carpeta a `_huerfanos`. Consumo medido (equivalente API): ~US$ 0,02 por descarga, ~US$ 0,14 por análisis.
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).
 

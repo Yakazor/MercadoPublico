@@ -61,6 +61,21 @@ def carpeta_descargas(carpetas: Carpetas, cfg: dict, equipo: str, n: int) -> Pat
     return carpetas.descargas(equipo, n)
 
 
+def apartar_sobrantes(carpetas: Carpetas, descargas: Path, agente: Path, quien: str, dormir=time.sleep) -> list[str]:
+    """La carpeta de descargas es solo de este agente: si al empezar tiene archivos, son de una descarga que se
+    cortó (proceso cerrado, Chrome lento). Se espera a que terminen y se apartan a _huerfanos, para que no se
+    mezclen con los anexos de la licitación siguiente (pasó con 627786-26/27-LE26)."""
+    esperar_descargas(descargas, 60, dormir)
+    sobrantes = [p for p in descargas.iterdir() if p.is_file()] if descargas.exists() else []
+    if not sobrantes:
+        return []
+    destino = agente / "_huerfanos" / ahora().strftime("%Y%m%d-%H%M%S")
+    for p in sobrantes:
+        mover_con_reintentos(p, destino / p.name)
+    carpetas.anotar(quien, f"{len(sobrantes)} archivos sobrantes de una descarga cortada apartados en {destino}", "AVISO")
+    return [p.name for p in sobrantes]
+
+
 def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict, ejecutar=claude_cli.ejecutar,
                   dormir=time.sleep) -> str:
     """Baja una licitación o Compra Ágil ya tomada. Devuelve el estado final."""
@@ -69,6 +84,7 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
     destino = carpetas.agente(equipo, n) / codigo
     descargas = carpeta_descargas(carpetas, cfg, equipo, n)
     descargas.mkdir(parents=True, exist_ok=True)
+    apartar_sobrantes(carpetas, descargas, carpetas.agente(equipo, n), quien, dormir)
     antes = _archivos(descargas)
     navegadores = cfg.get("navegadores", {}).get(equipo, [])
     navegador = navegadores[n - 1] if len(navegadores) >= n else ""
@@ -263,7 +279,8 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int, raiz_repo: Path, retra
     empresa = (raiz_repo / ".claude" / "EMPRESA.md").read_text(encoding="utf-8")
     ejemplo = (raiz_repo / "bot" / "ejemplo_1072229-51-L126.md").read_text(encoding="utf-8")
     carpetas.anotar(quien, f"inicio (parte en {retraso_min} min)")
-    if retraso_min:
+    # La espera inicial es para que los descargadores alcancen a llenar carpetas: si ya hay, se parte de inmediato.
+    if retraso_min and not any(candidatas(carpetas).values()):
         carpetas.latir(quien, f"esperando {retraso_min} min a que haya carpetas", avance=False)
         dormir(retraso_min * 60)
     ultimo = None

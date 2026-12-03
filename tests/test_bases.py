@@ -200,7 +200,9 @@ def test_descarga_mueve_extrae_y_marca_listo(carpetas, cfg, monkeypatch):
     destino = carpetas.agente("licitaciones", 1) / fila_["codigo"]
     assert estado == "ok"
     assert sorted(p.name for p in destino.iterdir()) == ["anexo.pdf", "bases.pdf", "listo", "resultado.json", "texto.txt"]
-    assert (carpetas.descargas("licitaciones", 1) / "viejo.pdf").exists()  # lo de antes no se mueve
+    # lo que quedó de una descarga cortada no se mezcla: queda apartado en _huerfanos
+    assert list((carpetas.agente("licitaciones", 1) / "_huerfanos").rglob("viejo.pdf"))
+    assert not (destino / "viejo.pdf").exists()
     assert not (carpetas.tomadas("licitaciones") / fila_["codigo"]).exists()
     # el siguiente toma la otra
     assert trabajadores.siguiente_libre(carpetas, "licitaciones", "d2")["codigo"] != fila_["codigo"]
@@ -469,3 +471,15 @@ def test_publicador_crea_la_rama_en_el_primer_push(carpetas, cfg, tmp_path):
 
     assert publicador.publicar(carpetas, cfg, git) == {"publicados": 1, "rechazados": 0}
     assert ["push", "-q", "-u", "origin", "bot/informes-bases"] in comandos
+
+
+def test_analista_no_espera_si_ya_hay_carpetas(carpetas, cfg, tmp_path):
+    (tmp_path / ".claude").mkdir()
+    (tmp_path / ".claude" / "EMPRESA.md").write_text("E", encoding="utf-8")
+    (tmp_path / "bot").mkdir()
+    (tmp_path / "bot" / "ejemplo_1072229-51-L126.md").write_text("X", encoding="utf-8")
+    esperas = []
+    _lista(carpetas, "licitaciones", "1-1-LE26")
+    trabajadores.bucle_analista(carpetas, cfg, 1, tmp_path, retraso_min=16, vueltas=1,
+                                ejecutar=lambda *a, **k: "# 1-1-LE26 — x", dormir=esperas.append)
+    assert 960 not in esperas and carpetas.analisis("licitaciones", "1-1-LE26").exists()

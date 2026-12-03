@@ -1794,12 +1794,13 @@ bases:
     compras_agiles: 1
   # Partir con 1 + 1 y subir de a uno mirando registro.log; nunca más de 3 + 3 sin la usuaria.
   descargadores:
-    licitaciones: 1
+    licitaciones: 2                          # 03-12: segundo perfil «Bot licitaciones 2»
     compras_agiles: 1
   maximo_por_equipo: 3
-  analistas: 1                               # el director puede proponer un tercero
-  pausa_archivos_s: [1, 10]                  # entre cada «Ver» / adjunto (la aplica el agente en Chrome)
-  pausa_licitaciones_s: [20, 60]             # entre una licitación y la siguiente
+  analistas: 2                               # 03-12: 2 (pedido de la usuaria, para no atrasarse con pausas cortas)
+  # 03-12: pausas acortadas a pedido de la usuaria (antes [1, 10] y [20, 60]). Si aparece captcha, volver atrás.
+  pausa_archivos_s: [1, 4]                   # entre cada «Ver» / adjunto (la aplica el agente en Chrome)
+  pausa_licitaciones_s: [5, 15]              # entre una licitación y la siguiente
   espera_sin_trabajo_min: 5
   toma_vencida_min: 60                       # tomada y sin «listo» en este tiempo: vuelve a quedar libre
   espera_descargas_s: 180                    # tope para que desaparezcan los .crdownload
@@ -1817,17 +1818,19 @@ bases:
   # Navegador de Claude en Chrome de cada descargador (nombre que muestra list_connected_browsers).
   # Vacío: el que esté conectado. Cada uno debe tener su perfil con la descarga apuntando a
   # <carpeta>\<equipo>\agenteN\_descargas (si no, se mezclan anexos con el mismo nombre).
-  # 03-12-2026: «Bot licitaciones 1» (perfil 3, ce96972b…) y «Bot compras 1» (perfil 2, 83aa0e37…). Nunca el Chrome
+  # 03-12-2026: «Bot licitaciones 1» (perfil 3, ce96972b…), «Bot licitaciones 2» (perfil 4, e3abed7a…) y
+  # «Bot compras 1» (perfil 2, 83aa0e37…). Nunca el Chrome
   # personal (bbf4e140…) ni el de otro computador con la misma cuenta (17c40c39…): la extensión los marca «local» igual.
   navegadores:
-    licitaciones: ["ce96972b-a09a-4df0-a3e3-109ed8d7a45b", "", ""]
+    licitaciones: ["ce96972b-a09a-4df0-a3e3-109ed8d7a45b", "e3abed7a-5901-42b0-a820-57771484a7f0", ""]
     compras_agiles: ["83aa0e37-9884-4c2a-9298-6ec2c6b60293", "", ""]
   # Carpeta de descargas de cada agente si no es la de su perfil (<equipo>/agenteN/_descargas). Vacío = esa.
   # Ej.: «~/Downloads» para usar un Chrome sin cambiarle la configuración (se mueve solo lo que bajó ese agente).
   # Los perfiles quedaron descargando en estas carpetas (cruzadas respecto del nombre, pero cada una es exclusiva
   # de un agente). Al sumar agentes, darle a cada uno su carpeta aquí para que no choque con estas.
   carpetas_descargas:
-    licitaciones: ["~/OneDrive/Desktop/RadarBases/licitaciones/agente2/_descargas", "", ""]
+    licitaciones: ["~/OneDrive/Desktop/RadarBases/licitaciones/agente2/_descargas",
+                   "~/OneDrive/Desktop/RadarBases/licitaciones/agente3/_descargas", ""]
     compras_agiles: ["~/OneDrive/Desktop/RadarBases/licitaciones/agente1/_descargas", "", ""]
   pdftotext: "C:/Program Files/Git/mingw64/bin/pdftotext.exe"
   ocrmypdf: "ocrmypdf"                       # opcional; si no está, el PDF escaneado queda anotado
