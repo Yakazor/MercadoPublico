@@ -274,7 +274,7 @@ def ficha(lic: dict, prep: dict) -> None:
                 st.caption(f"Sin precio de tiendas: línea{'s' if len(faltan) > 1 else ''} {', '.join(faltan)}. "
                            "Cotízalas con un proveedor o pídele a Claude que las busque.")
         elif items:
-            comun.pedir_precios(codigo, es_compra_agil(lic))
+            comun.pedir_precios(codigo, es_compra_agil(lic), lic)
 
         pdfs = manuales.pdfs_de(codigo)
         if pdfs:

@@ -54,14 +54,14 @@ def _una(prep: dict) -> None:
         st.link_button("Abrir en Mercado Público", lic.get("url") or "", icon="🔗")
         return
 
-    _cotizaciones(codigo, items, mercado, es_compra_agil(lic))
+    _cotizaciones(codigo, items, mercado, es_compra_agil(lic), lic)
     ops = opciones(items, mercado, comun.cotizaciones().get(codigo), comun.estimar_oc(), comun.margen(), comun.otros(),
                    not comun.supuestos()["recupera_iva_compras"])
     p, ev = evaluar_licitacion(lic, items, ops, comun.supuestos(), comun.margen(), comun.otros())
     _resultado(lic, items, p, ev, mercado)
 
 
-def _cotizaciones(codigo: str, items: list[dict], mercado: list[dict], compra_agil: bool) -> None:
+def _cotizaciones(codigo: str, items: list[dict], mercado: list[dict], compra_agil: bool, lic: dict | None = None) -> None:
     """Tabla de ítems con los precios de tiendas y una columna para tus cotizaciones."""
     st.subheader("Precios por línea")
     ingresadas = st.session_state.setdefault("cotizaciones_ingresadas", {}).get(codigo, {})
@@ -106,7 +106,7 @@ def _cotizaciones(codigo: str, items: list[dict], mercado: list[dict], compra_ag
                 min_value=0, format="localized", width=130, help="Precio por unidad que te dio el proveedor"),
         }, placeholder="—")
     if not mercado:
-        comun.pedir_precios(codigo, compra_agil)
+        comun.pedir_precios(codigo, compra_agil, lic)
     precios = {str(int(linea)): float(v) for linea, v in zip(editado["Línea"], editado["Tu cotización (unitario)"])
                if pd.notna(v) and v > 0}
     st.session_state["cotizaciones_ingresadas"][codigo] = {"precios": precios, "con_iva": con_iva}

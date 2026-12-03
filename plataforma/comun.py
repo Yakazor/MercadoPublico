@@ -214,12 +214,38 @@ def conservar_estado(*prefijos: str) -> None:
             st.session_state[clave] = st.session_state[clave]
 
 
-def pedir_precios(codigo: str, compra_agil: bool) -> None:
-    """Cómo pedirle a Claude precios de tiendas para una licitación que todavía no los tiene."""
+def pedir_precios(codigo: str, compra_agil: bool, lic: dict | None = None) -> None:
+    """Sin precios de tiendas: cuánto se puede ofertar y a cuánto hay que comprar para ganar (con el
+    monto publicado), y cómo conseguir precios y proveedores (pedido de la usuaria, 03-12-2026: la ficha
+    se quedaba en «copia este texto» sin decir nada útil)."""
     tipo = "Compra Ágil" if compra_agil else "licitación"
-    st.caption(f"Sin precios de tiendas: la rutina diaria de Claude los busca solo para 4 licitaciones por día "
-               f"(2 Compras Ágiles). Para pedirlos para esta {tipo}, copia este texto en la app de Claude, en la "
-               "sesión «Rutina: Actualizar Radar de Licitaciones». Cuando termine, toca «Recargar datos» en Inicio.")
+    monto = (lic or {}).get("monto_estimado") if (lic or {}).get("moneda") in (None, "CLP") else None
+    if monto:
+        sup = supuestos()
+        recupera = sup.get("recupera_iva_compras", True)
+        gastos = otros()
+        filas = []
+        for margen in (0.30, 0.20, 0.10):
+            # Ofertando el monto publicado (con IVA): costo máximo de compra para ganar ese margen.
+            neto = monto / 1.19 / (1 + margen) / (1 + gastos)
+            filas.append({"Margen que quieres ganar": f"{margen:.0%}",
+                          "Compra todo por máximo (neto)": round(neto if recupera else neto / 1.19),
+                          "Compra todo por máximo (con IVA, precio de tienda)": round((neto if recupera else neto / 1.19) * 1.19),
+                          "Ganancia aprox. (neto)": round(monto / 1.19 - monto / 1.19 / (1 + margen))})
+        st.markdown(md(f"**¿Me conviene?** Ofertando el monto publicado (**${numero_texto(monto)}** con IVA), esto es lo "
+                    "máximo que puedes pagar en total a tus proveedores para ganar cada margen "
+                    f"({'el IVA de las compras se recupera' if recupera else 'el IVA de las compras es costo'}; "
+                    f"incluye un {gastos:.0%} de despacho y gastos):"))
+        st.dataframe(pd.DataFrame(filas), hide_index=True, column_config={
+            "Compra todo por máximo (neto)": st.column_config.NumberColumn(format="localized"),
+            "Compra todo por máximo (con IVA, precio de tienda)": st.column_config.NumberColumn(format="localized"),
+            "Ganancia aprox. (neto)": st.column_config.NumberColumn(format="localized")})
+        st.caption("Suma los precios de tienda (con IVA) de todo lo que piden: si el total queda bajo la columna "
+                   "«con IVA» del margen que quieres, conviene postular.")
+    st.caption(f"Proveedores y precios: usa «Buscar proveedores» o «Buscar con Claude en Chrome» en la sección "
+               f"Proveedores, más abajo. La rutina diaria de Claude también los busca para 4 por corrida; para "
+               f"pedirlos para esta {tipo}, copia este texto en la sesión «Rutina: Actualizar Radar de "
+               "Licitaciones» y luego toca «Recargar datos» en Inicio.")
     st.code(f"PRECIOS para: {codigo}", language=None)
 
 

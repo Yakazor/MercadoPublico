@@ -139,6 +139,12 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-03 — Ficha sin precios: «¿Me conviene?»
+
+- Pedido de la usuaria: en una compra sin precios, la ficha solo decía «copia este texto» y mostraba el correo al proveedor. Ella quiere saber qué proveedores convienen y a cuánto ofertar según lo publicado.
+- `comun.pedir_precios` recibe la licitación. Con monto publicado, muestra una tabla con el costo máximo de compra (neto y con IVA) para ganar 30, 20 y 10 % ofertando el monto, con IVA recuperable y gastos de los supuestos. Además apunta a «Buscar proveedores» y a «Buscar con Claude en Chrome». Prueba `test_sin_precios_dice_a_cuanto_comprar_para_ganar`.
+- La búsqueda automática de proveedores existe, pero necesita el secreto `anthropic_api_key` en Streamlit (~US$0,30 por búsqueda con Haiku y tope de US$3 diarios; `proveedores.buscar_al_abrir: false`). Sin ese secreto la ficha no busca sola. Lo decide la usuaria.
+
 ### 2026-12-03 — Rutina ACTUALIZACIÓN (tarde)
 
 - Radar de 6,5 h y Compras Ágiles de 7 h con HTTP 429: se relanzaron las dos. El radar terminó bien; Compras Ágiles seguía en curso al cerrar.

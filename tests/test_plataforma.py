@@ -770,3 +770,23 @@ def test_mostrar_mas_tarjetas_de_a_doce(tmp_path, monkeypatch):
     next(b for b in at.button if b.label.startswith("Mostrar más (3")).click().run()
     assert not at.exception, [e.value for e in at.exception]
     assert sum(b.label == "Ver detalle" for b in at.button) == 15
+
+
+def _sin_precios(raiz: str) -> None:
+    import sys
+    sys.path.insert(0, raiz + "/plataforma")
+    import comun
+    comun.pedir_precios("9-9-COT26", True, {"monto_estimado": 386855, "moneda": "CLP"})
+
+
+def test_sin_precios_dice_a_cuanto_comprar_para_ganar():
+    # 03-12-2026: la ficha sin precios solo decía «copia este texto»; ahora muestra el costo máximo por margen.
+    pytest.importorskip("streamlit")
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_function(_sin_precios, args=(str(RAIZ),), default_timeout=60).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("¿Me conviene?" in m.value for m in at.markdown)
+    tabla = at.dataframe[0].value
+    assert list(tabla["Margen que quieres ganar"]) == ["30%", "20%", "10%"]
+    assert tabla["Compra todo por máximo (neto)"].is_monotonic_increasing
+    assert tabla["Compra todo por máximo (neto)"].iloc[1] < 386855 / 1.19
