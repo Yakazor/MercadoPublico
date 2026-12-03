@@ -203,6 +203,12 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   DETENER. A las 00:07 la ficha también respondía 403 a `curl` (incluso de licitaciones ya bajadas): probable
   bloqueo temporal de la IP. Se volvió a pausas originales y a 1 + 1 (licitaciones-2 desactivado). DETENER lo
   quita la usuaria tras comprobar en su Chrome que mercadopublico.cl carga.
+- **03-12, 00:15 — reanudación programada a las 03:11 (pedido de la usuaria):** la portada de Mercado Público
+  respondía 503 «unconditional drop overload». Desde `reanudar_bloqueos_desde` (03:11) la tarea `reanudador`
+  (cada 30 min) quita DETENER si el motivo es un **bloqueo** (403/503; ahora el descargador responde `bloqueo`,
+  distinto de `captcha`); si sigue bloqueado, se vuelve a detener y se reintenta a los 30 min. Un captcha real
+  nunca se reanuda solo. Desde `analistas_libres_desde` (03:11), **3 analistas** y el director trabajan en paralelo
+  con las descargas (antes esperaban la cola). Descargas con pausas originales y 1 + 1.
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).
 

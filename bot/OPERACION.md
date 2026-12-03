@@ -57,7 +57,9 @@ correr el instalador).
 
 - **Lo primero al volver:** `RadarBases\ESTADO.md` y `RadarBases\DIRECTOR.md`.
 - **Detener todo ya:** crea el archivo `RadarBases\DETENER` (con el motivo adentro). Los descargadores paran
-  solos al ver un captcha y lo crean ellos. Para seguir: revisa y borra el archivo.
+  solos al ver un captcha o un bloqueo y lo crean ellos. Para seguir: revisa y borra el archivo. Si el motivo es
+  un **bloqueo** (403, sitio saturado), la tarea `reanudador` lo quita sola cada 30 min (desde
+  `bases.reanudar_bloqueos_desde`); un **captcha** espera siempre a que lo revises.
 - **Quitar las tareas:** `powershell -ExecutionPolicy Bypass -File bot\windows\instalar_tareas.ps1 -Quitar`.
 - **Ganadas / perdidas:** el ordenador las distingue si pones `BASES_RUT_EMPRESA=...` en `.env` (nunca en el
   repositorio). Sin eso, quedan en `postuladas\` y se anota. Las Compras Ágiles se revisan a mano.

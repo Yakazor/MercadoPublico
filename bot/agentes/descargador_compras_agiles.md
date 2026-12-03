@@ -20,7 +20,8 @@ capturas de pantalla salvo que algo falle.
 3. En la fila «Adjuntos», haz clic en cada link de archivo (bajan con un clic, sin captcha). **Entre cada
    clic espera un tiempo al azar entre $pausa_min y $pausa_max segundos** (acción `wait` de `computer`).
    Muchas Compras Ágiles no traen adjuntos: entonces basta con la ficha.
-4. Si aparece un captcha o un bloqueo (403, «demasiadas solicitudes»), detente de inmediato.
+4. Detente de inmediato si aparece un captcha (`estado: "captcha"`) o si el sitio responde «acceso denegado»,
+   403, 503, «overload», «demasiadas solicitudes» o no carga (`estado: "bloqueo"`, con lo que viste en `nota`).
 5. Espera unos 5 segundos después del último clic y cierra la pestaña.
 
 Los archivos llegan solos a la carpeta de descargas de tu perfil ($descargas); no los muevas: de eso se
@@ -37,5 +38,5 @@ Y al final **una sola línea** así (JSON válido):
 
 RESULTADO: {"estado": "ok", "archivos": 1, "nota": ""}
 
-`estado`: `ok` (bajaste todos los adjuntos), `sin_adjuntos` (solo la ficha), `captcha` o `error` (explica en
+`estado`: `ok` (bajaste todos los adjuntos), `sin_adjuntos` (solo la ficha), `captcha`, `bloqueo` o `error` (explica en
 `nota`, en pocas palabras). `archivos`: cuántos adjuntos pulsaste.

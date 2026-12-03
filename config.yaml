@@ -1797,11 +1797,15 @@ bases:
     licitaciones: 1                          # 03-12 00:10: vuelta a 1 tras un bloqueo 403 (perfil 2 listo para reactivar)
     compras_agiles: 1
   maximo_por_equipo: 3
-  analistas: 2
-  # 03-12: prioridad a las descargas (pedido de la usuaria): los analistas (Sonnet) esperan a que Haiku termine la
-  # cola y parten solos cuando quedan `analistas_esperan_hasta` o menos por bajar. false = analizan en paralelo.
+  analistas: 3                               # 03-12: 3 a pedido de la usuaria, libres desde las 3:11
+  # Prioridad a las descargas: los analistas (Sonnet) y el director esperan a que Haiku termine la cola y parten
+  # cuando quedan `analistas_esperan_hasta` o menos por bajar, o desde `analistas_libres_desde` (lo que pase antes).
   analistas_esperan_descargas: true
   analistas_esperan_hasta: 5
+  analistas_libres_desde: "2026-12-03 03:11"
+  # Tras un bloqueo de Mercado Público (403, sitio saturado; no captcha), el reanudador quita DETENER desde esta
+  # hora y luego cada 30 min mientras siga bloqueado. Un captcha real siempre espera a la usuaria.
+  reanudar_bloqueos_desde: "2026-12-03 03:11"
   director_activo: true                      # solo llama a Opus si hay análisis «por revisar»
   espera_sin_creditos_min: 30                # sin créditos o límite del plan: reintentar cada 30 min
   # 03-12: se acortaron a [1, 4] y [5, 15] y a los ~35 min (3 descargadores) Mercado Público respondió 403

@@ -115,11 +115,15 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
     if estado == "captcha":
         carpetas.detener_todo(f"captcha en {codigo} ({quien})")
         carpetas.anotar(quien, f"{codigo}: CAPTCHA. Todos detenidos hasta que la usuaria lo revise.", "ERROR")
+    elif estado == "bloqueo":
+        # 403, sitio saturado, «demasiadas solicitudes»: se detiene todo, pero `reanudar` lo reintenta solo.
+        carpetas.detener_todo(f"bloqueo en {codigo} ({quien}): {resultado.get('nota', '')}"[:300])
+        carpetas.anotar(quien, f"{codigo}: BLOQUEO de Mercado Público. Todos detenidos; se reintenta solo.", "ERROR")
     if estado not in ESTADOS_OK:
         if destino.exists() and not borrar_con_reintentos(destino):
             carpetas.anotar(quien, f"{codigo}: no se pudo borrar {destino.name} (¿OneDrive?); se reintenta luego", "AVISO")
         carpetas.liberar(carpetas.tomadas(equipo), codigo)
-        if estado != "captcha":
+        if estado not in ("captcha", "bloqueo"):
             carpetas.anotar(quien, f"{codigo}: {estado} — {resultado.get('nota', '')}"[:400], "ERROR")
         return estado
 
@@ -303,6 +307,23 @@ def pendientes_descarga(carpetas: Carpetas) -> int:
     return total
 
 
+def espera_por_descargas(carpetas: Carpetas, cfg: dict, momento=None) -> int | None:
+    """Cuántas descargas faltan si los analistas (y el director) deben seguir esperando; None si pueden trabajar.
+    Desde `analistas_libres_desde` ya no esperan la cola (trabajan en paralelo con las descargas)."""
+    if not cfg.get("analistas_esperan_descargas"):
+        return None
+    libres = cfg.get("analistas_libres_desde")
+    if libres:
+        from datetime import datetime
+        try:
+            if (momento or ahora()) >= datetime.fromisoformat(str(libres)):
+                return None
+        except ValueError:
+            pass
+    pendientes = pendientes_descarga(carpetas)
+    return pendientes if pendientes > cfg.get("analistas_esperan_hasta", 5) else None
+
+
 def bucle_analista(carpetas: Carpetas, cfg: dict, n: int, raiz_repo: Path, retraso_min: float = 0,
                    vueltas: int | None = None, ejecutar=claude_cli.ejecutar, dormir=time.sleep) -> None:
     quien = _nombre("analista", None, n)
@@ -323,13 +344,12 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int, raiz_repo: Path, retra
                 toma.unlink(missing_ok=True)
         # Prioridad a las descargas (pedido de la usuaria, 03-12): mientras la cola de descargas sea grande, el
         # analista no gasta Sonnet; arranca cuando Haiku la termina (o baja de `analistas_esperan_hasta`).
-        if cfg.get("analistas_esperan_descargas"):
-            pendientes = pendientes_descarga(carpetas)
-            if pendientes > cfg.get("analistas_esperan_hasta", 5):
-                carpetas.latir(quien, f"sin trabajo: espera que terminen las descargas ({pendientes} pendientes)",
-                               avance=False)
-                dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
-                continue
+        pendientes = espera_por_descargas(carpetas, cfg)
+        if pendientes is not None:
+            carpetas.latir(quien, f"sin trabajo: espera que terminen las descargas ({pendientes} pendientes)",
+                           avance=False)
+            dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
+            continue
         elegida = siguiente_analisis(carpetas, quien, ultimo)
         if not elegida:
             carpetas.latir(quien, "sin carpetas por analizar", avance=False)

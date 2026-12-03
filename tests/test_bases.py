@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from radar.bases import claude_cli, director, elector, extractor, ordenador, publicador, trabajadores, vigilante
+from radar.bases import claude_cli, director, elector, extractor, ordenador, publicador, reanudador, trabajadores, vigilante
 from radar.bases.carpetas import Carpetas, bloqueo, equipo_de, escribir_json, leer_json
 from radar.config import cargar_config
 
@@ -545,3 +545,33 @@ def test_director_espera_que_terminen_las_descargas(carpetas, cfg):
     escribir_json(carpetas.publicados, {"licitaciones/1-1-LE26": {"estado": "por_revisar"}})
     res = director.dirigir(carpetas, cfg, lambda *a, **k: pytest.fail("no debía llamar a Opus"))
     assert res["espera_descargas"] == 1
+
+
+def test_reanudador_solo_bloqueos_y_desde_la_hora(carpetas):
+    cfg = {"reanudar_bloqueos_desde": "2026-12-03 03:11"}
+    assert reanudador.reanudar(carpetas, cfg, datetime(2026, 12, 3, 1, 0)) == "sin detención"
+    carpetas.detener_todo("bloqueo en 1-1-LE26 (d1): 403 acceso denegado")
+    assert reanudador.reanudar(carpetas, cfg, datetime(2026, 12, 3, 3, 0)).startswith("espera hasta")
+    assert carpetas.detenido()
+    assert reanudador.reanudar(carpetas, cfg, datetime(2026, 12, 3, 3, 11)) == "reanudado"
+    assert not carpetas.detenido()
+    carpetas.detener_todo("captcha en 2-2-LE26 (d1)")                       # un captcha real no se reanuda solo
+    assert reanudador.reanudar(carpetas, cfg, datetime(2026, 12, 3, 4, 0)).startswith("captcha")
+    assert carpetas.detenido()
+
+
+def test_bloqueo_detiene_con_motivo_reanudable(carpetas, cfg):
+    _preparar_listado(carpetas, "1-1-LE26")
+    f = trabajadores.siguiente_libre(carpetas, "licitaciones", "d1")
+    estado = trabajadores.descargar_una(carpetas, cfg, "licitaciones", 1, f,
+                                        lambda *a, **k: 'RESULTADO: {"estado": "bloqueo", "archivos": 0, "nota": "403"}')
+    assert estado == "bloqueo" and " bloqueo en 1-1-LE26" in carpetas.detenido()
+    assert reanudador.reanudar(carpetas, {}) == "reanudado"
+
+
+def test_analistas_libres_desde_la_hora(carpetas):
+    elector.elegir([fila(f"{i}-1-LE26") for i in range(1, 20)], carpetas, {}, AHORA)   # 19 en cola
+    cfg = {"analistas_esperan_descargas": True, "analistas_esperan_hasta": 5,
+           "analistas_libres_desde": "2026-12-03 03:11"}
+    assert trabajadores.espera_por_descargas(carpetas, cfg, datetime(2026, 12, 3, 3, 10)) == 19
+    assert trabajadores.espera_por_descargas(carpetas, cfg, datetime(2026, 12, 3, 3, 11)) is None

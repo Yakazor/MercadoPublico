@@ -25,9 +25,11 @@ salvo que algo falle; usa `find`, `read_page` (filtro interactivo) y `javascript
 4. Cuenta las filas de la tabla. En cada fila pulsa el botón **«Ver»** (input con nombre o título «Ver Anexo»):
    descarga ese archivo directo, sin captcha. **Entre cada clic espera un tiempo al azar entre $pausa_min y
    $pausa_max segundos** (acción `wait` de `computer`). Si una tabla tiene varias páginas, recórrelas.
-5. **Detente de inmediato** (`estado: "captcha"`) solo si al pulsar «Ver» se te pide un captcha, aparece un
-   captcha que tapa la página o una verificación «no soy un robot», o hay un bloqueo («demasiadas solicitudes»,
-   acceso denegado).
+5. **Detente de inmediato:**
+   - `estado: "captcha"` si al pulsar «Ver» se te pide un captcha, aparece un captcha que tapa la página o una
+     verificación «no soy un robot».
+   - `estado: "bloqueo"` si el sitio responde «acceso denegado», 403, 503, «overload», «demasiadas
+     solicitudes» o no carga. Pon en `nota` lo que viste.
 6. Espera unos 5 segundos después del último clic y cierra la pestaña.
 
 Los archivos llegan solos a la carpeta de descargas de tu perfil ($descargas); no los muevas ni los
@@ -38,5 +40,5 @@ Termina con **una sola línea** así (JSON válido):
 
 RESULTADO: {"estado": "ok", "archivos": 11, "nota": ""}
 
-`estado`: `ok` (pulsaste «Ver» en todas las filas), `sin_adjuntos`, `captcha` o `error` (explica en `nota`
+`estado`: `ok` (pulsaste «Ver» en todas las filas), `sin_adjuntos`, `captcha`, `bloqueo` o `error` (explica en `nota`
 qué falló, en pocas palabras). `archivos`: cuántos «Ver» pulsaste.

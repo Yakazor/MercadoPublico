@@ -12,6 +12,7 @@ Uso (desde la raíz del repositorio, con el Python del proyecto):
     python scripts/bot_bases.py publicar                    # sube lo aprobado (cada 30 min)
     python scripts/bot_bases.py ordenar                     # cerradas a su carpeta (diario)
     python scripts/bot_bases.py vigilar                     # reinicia trabajadores pegados (cada 5 min)
+    python scripts/bot_bases.py reanudar                    # quita DETENER si fue un bloqueo (cada 30 min)
     python scripts/bot_bases.py estado                      # reescribe y muestra ESTADO.md
 """
 import argparse
@@ -20,7 +21,7 @@ import sys
 from pathlib import Path
 
 import _ruta  # noqa: F401
-from radar.bases import director, elector, extractor, ordenador, publicador, trabajadores, vigilante
+from radar.bases import director, elector, extractor, ordenador, publicador, reanudador, trabajadores, vigilante
 from radar.bases.carpetas import EQUIPOS, Carpetas, leer_json
 from radar.bases.estado import escribir_estado
 from radar.config import RAIZ, cargar_config
@@ -43,7 +44,7 @@ def main(argv=None) -> int:
     a.add_argument("--una", action="store_true")
     e = sub.add_parser("extraer")
     e.add_argument("carpeta", type=Path)
-    for orden in ("dirigir", "publicar", "ordenar", "vigilar", "estado"):
+    for orden in ("dirigir", "publicar", "ordenar", "vigilar", "reanudar", "estado"):
         sub.add_parser(orden)
     args = p.parse_args(argv)
 
@@ -129,6 +130,8 @@ def main(argv=None) -> int:
         print(ordenador.ordenar(carpetas, cfg, postulaciones, adjudicados))
     elif args.orden == "vigilar":
         print(vigilante.vigilar(carpetas, cfg))
+    elif args.orden == "reanudar":
+        print(reanudador.reanudar(carpetas, cfg))
     if args.orden != "crear":
         texto = escribir_estado(carpetas)
         if args.orden == "estado":
