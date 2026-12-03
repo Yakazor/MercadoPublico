@@ -39,9 +39,10 @@ Se comunican **solo por carpetas**. Estructura pedida por la usuaria:
 
 1. **Elector** (Python, sin Claude, cada 30 min): de la rama `datos` (`licitaciones.json`, `items.json`) y de
    `informes/evaluacion/README.md`, agrega al final de `listado.json` las licitaciones abiertas de los rubros de
-   la empresa, con 3 o más días para el cierre y que no estén ya en el listado; primero las mejores. Solo
-   licitaciones (no Compra Ágil: su ficha da 403 a programas). Si no hay nuevas, espera la siguiente
-   actualización del radar.
+   la empresa, **vigentes**, que no estén ya en el listado; primero las mejores. **Licitaciones y Compras
+   Ágiles** (las dos vienen en `licitaciones.json`; las Compras Ágiles tienen `COT` en el código y su `url` va a
+   `buscador.mercadopublico.cl/ficha?code=…`). Días mínimos para el cierre configurables por tipo: licitaciones
+   3 días; Compras Ágiles 1 día (cierran rápido). Si no hay nuevas, espera la siguiente actualización del radar.
 2. **3 descargadores Haiku, por turnos** (`descargadores: 3` en `config.yaml`): se van turnando el listado —
    licitación 1 al agente 1, la 2 al agente 2, la 3 al agente 3— y **el que termina primero toma la siguiente
    libre**. Para que **nunca dos tomen la misma**, la toma es atómica: el agente crea su carpeta
@@ -54,6 +55,11 @@ Se comunican **solo por carpetas**. Estructura pedida por la usuaria:
    Por licitación: ficha → URL del `onclick` de «Ver adjuntos» en la misma pestaña → botón «Ver» de cada fila con
    pausa al azar de 1 a 10 s → espera que no queden `.crdownload` → mueve sus archivos a su carpeta → marca
    `listo` → pausa de 20 a 60 s → siguiente. Si encuentra captcha: crea `DETENER`, registra y avisa.
+   **Compra Ágil** (probado el 02-12 con 3659-255-COT26): la ficha `buscador.mercadopublico.cl/ficha?code=<código>`
+   carga en Chrome (el 403 es solo para programas) pero se dibuja con JavaScript: esperar ~10 s. Los adjuntos
+   aparecen como links en la fila «Adjuntos» y se descargan con un clic, sin captcha. Guardar también el texto
+   de la ficha (descripción, presupuesto, plazo y dirección de entrega, productos) en `ficha.txt`: muchas
+   Compras Ágiles no traen más que eso.
 3. **Extractor** (Python, sin Claude, lo llama cada descargador al terminar una licitación): `pdftotext -layout` (cp1252), DOCX por
    XML, OCR con Tesseract/ocrmypdf si el PDF no trae texto; quita párrafos repetidos y texto legal fijo.
 4. **Analista Sonnet** (sin Chrome): **parte 15 a 20 minutos después que los Haiku**, para que ya haya

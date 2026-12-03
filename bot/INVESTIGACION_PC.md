@@ -33,6 +33,15 @@ Probado con 1072229-51-L126 (11 de 11 archivos):
    la carpeta Descargas antes y después (por fecha de modificación); esperar a que no queden `.crdownload`.
 6. Si algún día «Ver» pide captcha: detenerse, registrar y avisar (regla de la usuaria).
 
+## 2b. Compras Ágiles: también se pueden bajar
+
+Probado con 3659-255-COT26 (insumos veterinarios, Chillán Viejo, $400.000): desde Chrome la ficha
+`buscador.mercadopublico.cl/ficha?code=<código>` **sí carga** (el 403 de la investigación 1 era para programas);
+tarda ~10 s en dibujarse. La fila «Adjuntos» trae links (`TERMINOS DE REFERENCIA.pdf`) que se descargan con un
+clic, **sin captcha**. El archivo llegó como `TERMINOS DE REFERENCIA (1).pdf` porque ya había otro con el mismo
+nombre en Descargas: confirma que cada descargador necesita su propia carpeta. La ficha misma trae presupuesto,
+plazo y dirección de entrega y productos: guardarla como texto.
+
 ## 3. Leer los archivos (sin gastar tokens hasta el final)
 
 | Tipo | Cómo | Nota |
