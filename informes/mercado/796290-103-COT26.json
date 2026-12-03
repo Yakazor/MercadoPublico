@@ -1,0 +1,52 @@
+{
+ "codigo": "796290-103-COT26",
+ "nombre": "GBS-137-RU-DISPENSADOR DE AGUA ELECTRICO PARA C.R. LA POZA.",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Dispensadores de agua embotellada",
+   "nota": "Especificación en términos de referencia (adjunto): confirmar tipo (pedestal/sobremesa, frío-caliente, compresor).",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Dispensador de agua eléctrico 20 L caliente/frío bidón sobremesa",
+     "url": "https://www.easy.cl/dispensador-de-agua-electrico-20l-calientefria-bidon-sobremesa-mk2taolho5/p",
+     "precio": 22099,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 18570.59,
+     "coincidencia": "aproximada",
+     "nota": "Sobremesa, genérico, vendedor de marketplace: solo si los TDR aceptan sobremesa.",
+     "fecha_consulta": "2026-12-03"
+    },
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Dispensador agua fría y caliente pedestal premium (aQualitat)",
+     "url": "https://www.easy.cl/dispensador-agua-fria-y-caliente-pedestal-premium-mklf30rs3l/p",
+     "precio": 97990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 82344.54,
+     "coincidencia": "equivalente",
+     "nota": "Vendedor MATPRO STORE; normal $109.990.",
+     "fecha_consulta": "2026-12-03"
+    },
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Dispensador de agua eléctrico fría y caliente pedestal 3 llaves (Jagima)",
+     "url": "https://www.paris.cl/dispensador-de-agua-electrico-fria-y-caliente-pedestal-3-llaves-MKDBRXL2XC.html",
+     "precio": 109990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 92428.57,
+     "coincidencia": "equivalente",
+     "nota": "Antes $199.990.",
+     "fecha_consulta": "2026-12-03"
+    }
+   ]
+  }
+ ]
+}
