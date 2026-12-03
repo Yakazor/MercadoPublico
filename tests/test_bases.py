@@ -588,3 +588,22 @@ def test_limite_de_claude_informado_como_bloqueo_no_detiene(carpetas, cfg):
     assert trabajadores.descargar_una(carpetas, cfg, "licitaciones", 1, f, lambda *a, **k: salida) == "sin_creditos"
     assert not carpetas.detenido()
     assert trabajadores.siguiente_libre(carpetas, "licitaciones", "d2")["codigo"] == "1-1-LE26"
+
+
+def test_director_revisa_a_lo_mas_10_por_vuelta(carpetas, cfg):
+    cfg = {**cfg, "director_max_por_vuelta": 10, "analistas_esperan_descargas": False}
+    escribir_json(carpetas.publicados, {f"licitaciones/{i}-1-LE26": {"estado": "por_revisar",
+                                                                     "fecha": f"2026-12-03T0{i % 10}:{i:02d}"}
+                                        for i in range(1, 16)})
+    vistos = {}
+
+    def ejecutar(cli, prompt, modelo, **kw):
+        vistos["claves"] = re.findall(r"licitaciones/\d+-1-LE26", prompt)
+        todos = [f"licitaciones/{i}-1-LE26" for i in range(1, 16)]
+        return "DECISIONES: " + json.dumps({"aprobados": todos, "devueltos": [], "informe": "ok"})
+
+    res = director.dirigir(carpetas, cfg, ejecutar)
+    assert len(set(vistos["claves"])) == 10
+    assert res["aprobados"] == 10                                      # aunque intente aprobar los 15
+    pub = leer_json(carpetas.publicados, {})
+    assert sum(v["estado"] == "aprobado" for v in pub.values()) == 10

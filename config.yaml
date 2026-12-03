@@ -1811,6 +1811,7 @@ bases:
   saltar_bloqueada_horas: 2
   bloqueo_ventana_min: 15
   director_activo: true                      # solo llama a Opus si hay análisis «por revisar»
+  director_max_por_vuelta: 10                # 03-12: acota el gasto de Opus (los más nuevos primero)
   espera_sin_creditos_min: 30                # sin créditos o límite del plan: reintentar cada 30 min
   # 03-12: se acortaron a [1, 4] y [5, 15] y a los ~35 min (3 descargadores) Mercado Público respondió 403
   # (acceso denegado). Vueltas a los valores originales.

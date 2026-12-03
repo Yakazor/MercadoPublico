@@ -28,8 +28,8 @@ $por_revisar
 2. **Orden:** nada repetido (el mismo código en dos agentes), perdido (tomado y nunca terminado) ni en el
    equipo equivocado (Compras Ágiles, con COT en el código, van en `compras_agiles`); y que se baje de lo más
    nuevo a lo más antiguo.
-3. **Calidad:** lee los análisis por revisar (si son más de 5, una muestra de al menos 5, empezando por los más
-   nuevos) y compáralos con su `texto.txt`. Apruébalos si están completos y el semáforo se sostiene con lo
+3. **Calidad:** lee **cada uno** de los análisis por revisar de esta vuelta (son a lo más 10; los demás quedan para
+   la siguiente) y compáralos con su `texto.txt`. Apruébalos si están completos y el semáforo se sostiene con lo
    que dicen las bases y la empresa. Devuélvelos con una nota concreta si faltan secciones, hay errores o datos
    inventados, o el semáforo no se sostiene.
 4. **Seguridad:** nada aprobado puede tener RUT, domicilios particulares, nombres de personas, correos,

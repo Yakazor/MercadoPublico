@@ -217,7 +217,8 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   el límite de Claude ya no detiene a todos, y un bloqueo aislado se salta 2 h (`saltadas.json`); solo se detiene
   todo con bloqueos en licitaciones distintas dentro de 15 min (`bloqueos.json`).
 - **03-12, 08:30:** vuelta a **1 analista** (pedido de la usuaria; con 3 se agotó el límite de 5 h en ~40 min).
-  Tareas analista-2 y analista-3 desactivadas. Ojo: el director (Opus, cada 2 h) tiene 94 análisis por revisar.
+  Tareas analista-2 y analista-3 desactivadas. Director limitado a `director_max_por_vuelta: 10` (los más nuevos
+  primero; solo puede aprobar o devolver esos): los 94 por revisar se van revisando de a 10 cada 2 h.
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).
 

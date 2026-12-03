@@ -12,17 +12,19 @@ from .carpetas import Carpetas, ahora, bloqueo, escribir_json, leer_json
 from .estado import escribir_estado, resumen, ultimas_lineas
 
 
-def aplicar_decisiones(carpetas: Carpetas, decisiones: dict) -> dict:
+def aplicar_decisiones(carpetas: Carpetas, decisiones: dict, permitidos: set[str] | None = None) -> dict:
+    """Solo se aplican sobre análisis «por revisar» y, si se indica, solo sobre los que se le mostraron."""
     aprobados = devueltos = 0
+    vale = lambda clave: permitidos is None or clave in permitidos
     with bloqueo(carpetas.publicados):
         pub = leer_json(carpetas.publicados, {})
         for clave in decisiones.get("aprobados") or []:
-            if pub.get(clave, {}).get("estado") == "por_revisar":
+            if vale(clave) and pub.get(clave, {}).get("estado") == "por_revisar":
                 pub[clave].update(estado="aprobado", nota="", fecha=ahora().isoformat())
                 aprobados += 1
         for d in decisiones.get("devueltos") or []:
             clave = d.get("id") if isinstance(d, dict) else None
-            if clave and pub.get(clave, {}).get("estado") == "por_revisar":
+            if clave and vale(clave) and pub.get(clave, {}).get("estado") == "por_revisar":
                 pub[clave].update(estado="devuelto", nota=str(d.get("nota", ""))[:1000], fecha=ahora().isoformat())
                 devueltos += 1
         escribir_json(carpetas.publicados, pub)
@@ -36,7 +38,10 @@ def aplicar_decisiones(carpetas: Carpetas, decisiones: dict) -> dict:
 def dirigir(carpetas: Carpetas, cfg: dict, ejecutar=claude_cli.ejecutar) -> dict:
     escribir_estado(carpetas)
     pub = leer_json(carpetas.publicados, {})
-    por_revisar = sorted(k for k, v in pub.items() if v.get("estado") == "por_revisar")
+    # Los más nuevos primero, y a lo más `director_max_por_vuelta` por vuelta (acota el gasto de Opus).
+    pendientes_rev = sorted((k for k, v in pub.items() if v.get("estado") == "por_revisar"),
+                            key=lambda k: pub[k].get("fecha", ""), reverse=True)
+    por_revisar = pendientes_rev[:cfg.get("director_max_por_vuelta", 10)]
     from .trabajadores import espera_por_descargas
     pendientes = espera_por_descargas(carpetas, cfg)
     if pendientes is not None:
@@ -66,6 +71,7 @@ def dirigir(carpetas: Carpetas, cfg: dict, ejecutar=claude_cli.ejecutar) -> dict
     if decisiones is None:
         carpetas.anotar("director", "su respuesta no trajo DECISIONES: no se aplicó nada", "ERROR")
         return {"error": "sin DECISIONES"}
-    res = aplicar_decisiones(carpetas, decisiones)
-    carpetas.anotar("director", f"{res['aprobados']} aprobados, {res['devueltos']} devueltos de {len(por_revisar)} por revisar")
+    res = aplicar_decisiones(carpetas, decisiones, set(por_revisar))
+    carpetas.anotar("director", f"{res['aprobados']} aprobados, {res['devueltos']} devueltos de {len(por_revisar)} revisados "
+                                f"({len(pendientes_rev) - len(por_revisar)} quedan para las vueltas siguientes)")
     return res
