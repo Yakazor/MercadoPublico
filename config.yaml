@@ -1794,7 +1794,7 @@ bases:
     compras_agiles: 1
   # Partir con 1 + 1 y subir de a uno mirando registro.log; nunca más de 3 + 3 sin la usuaria.
   descargadores:
-    licitaciones: 2                          # 03-12: segundo perfil «Bot licitaciones 2»
+    licitaciones: 1                          # 03-12 00:10: vuelta a 1 tras un bloqueo 403 (perfil 2 listo para reactivar)
     compras_agiles: 1
   maximo_por_equipo: 3
   analistas: 2
@@ -1804,9 +1804,10 @@ bases:
   analistas_esperan_hasta: 5
   director_activo: true                      # solo llama a Opus si hay análisis «por revisar»
   espera_sin_creditos_min: 30                # sin créditos o límite del plan: reintentar cada 30 min
-  # 03-12: pausas acortadas a pedido de la usuaria (antes [1, 10] y [20, 60]). Si aparece captcha, volver atrás.
-  pausa_archivos_s: [1, 4]                   # entre cada «Ver» / adjunto (la aplica el agente en Chrome)
-  pausa_licitaciones_s: [5, 15]              # entre una licitación y la siguiente
+  # 03-12: se acortaron a [1, 4] y [5, 15] y a los ~35 min (3 descargadores) Mercado Público respondió 403
+  # (acceso denegado). Vueltas a los valores originales.
+  pausa_archivos_s: [1, 10]                  # entre cada «Ver» / adjunto (la aplica el agente en Chrome)
+  pausa_licitaciones_s: [20, 60]             # entre una licitación y la siguiente
   espera_sin_trabajo_min: 5
   toma_vencida_min: 60                       # tomada y sin «listo» en este tiempo: vuelve a quedar libre
   espera_descargas_s: 180                    # tope para que desaparezcan los .crdownload

@@ -198,6 +198,11 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   y parten solos cuando Haiku termina la cola (354 pendientes al activarlos). El director también quedó
   activo «junto con Sonnet»: misma espera, y sin llamar a Opus si no hay análisis «por revisar» (había 19 de las
   pruebas del 02-12, que revisará cuando termine la cola).
+- **03-12, 23:45 — bloqueo 403:** con pausas cortas y 3 descargadores (~150 por hora), a los ~35 min Mercado
+  Público respondió «acceso denegado» (403) al abrir los adjuntos de 3937-19-L126. El agente se detuvo y creó
+  DETENER. A las 00:07 la ficha también respondía 403 a `curl` (incluso de licitaciones ya bajadas): probable
+  bloqueo temporal de la IP. Se volvió a pausas originales y a 1 + 1 (licitaciones-2 desactivado). DETENER lo
+  quita la usuaria tras comprobar en su Chrome que mercadopublico.cl carga.
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).
 
