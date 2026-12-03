@@ -116,5 +116,10 @@
    "opciones": [],
    "nota": "Descripción genérica: el detalle de cada línea está en las bases."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-03",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

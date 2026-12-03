@@ -62,5 +62,10 @@
    "opciones": [],
    "nota": "Servicio de calibración de instrumentos: no es compra de productos (no cotizable en retail)."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-03",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

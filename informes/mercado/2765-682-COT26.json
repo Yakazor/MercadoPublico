@@ -35,7 +35,8 @@
      "precio_unitario_neto": 2260.5,
      "coincidencia": "equivalente",
      "nota": "IP54; stock para 70 por confirmar.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -73,7 +74,8 @@
      "precio_unitario_neto": 2815.13,
      "coincidencia": "aproximada",
      "nota": "Piden IP44: confirmar grado de protección.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -99,10 +101,16 @@
      "precio_unitario_neto": 2764.71,
      "coincidencia": "exacta",
      "nota": "1 polo, 6 kA; stock para 200 por confirmar.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-03",
+  "opciones": 3,
+  "verificadas": 0
+ }
 }

@@ -57,10 +57,10 @@
      "coincidencia": "exacta",
      "nota": "Vendida por Beyai; despacho a Santiago.",
      "fecha_consulta": "2026-12-03",
-     "verificado": true,
+     "verificado": false,
      "verificado_en": "2026-12-03",
      "precio_pagina": 109990.0,
-     "verificacion_pagina": "2026-12-03: la página muestra $109.990."
+     "verificacion_pagina": "2026-12-03: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ],
    "nota": ""
@@ -99,7 +99,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 89990.0,
-     "verificacion_pagina": "2026-12-03: la página muestra $89.990."
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -108,6 +108,6 @@
  "verificacion_paginas": {
   "fecha": "2026-12-03",
   "opciones": 5,
-  "verificadas": 2
+  "verificadas": 1
  }
 }

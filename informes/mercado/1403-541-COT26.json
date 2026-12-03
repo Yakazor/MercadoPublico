@@ -17,7 +17,8 @@
      "precio_unitario_neto": 2512.61,
      "coincidencia": "exacta",
      "nota": "Precio de buscador del 28-11; confirmar.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
     },
     {
      "tienda": "Easy",
@@ -30,7 +31,8 @@
      "precio_unitario_neto": 5033.61,
      "coincidencia": "exacta",
      "nota": "",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -56,7 +58,8 @@
      "precio_unitario_neto": 21000.0,
      "coincidencia": "equivalente",
      "nota": "T1 por confirmar; despacho a Aysén por confirmar.",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -82,7 +85,8 @@
      "precio_unitario_neto": 2352.94,
      "coincidencia": "exacta",
      "nota": "",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -102,7 +106,8 @@
      "precio_unitario_neto": 2134.45,
      "coincidencia": "exacta",
      "nota": "",
-     "fecha_consulta": "2026-12-03"
+     "fecha_consulta": "2026-12-03",
+     "verificacion_pagina": "2026-12-03: la tienda respondió HTTP 403."
     }
    ],
    "nota": ""
@@ -185,5 +190,10 @@
    "opciones": [],
    "nota": "Sin precio con link verificable en esta corrida."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-03",
+  "opciones": 5,
+  "verificadas": 0
+ }
 }
