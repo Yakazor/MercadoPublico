@@ -1,5 +1,10 @@
 # Investigación: un bot que revise cada licitación
 
+> **Actualización 02-12-2026 (noche):** desde el PC de la usuaria sí se bajan los anexos sin tocar el captcha
+> (botón «Ver» de cada fila) y se pueden cotizar precios en tiendas con Claude en Chrome. Ver
+> `INVESTIGACION_PC.md`, el ejemplo `ejemplo_1072229-51-L126.md` y el prompt para construirlo,
+> `PROMPT_CONSTRUCCION.md`.
+
 **Estado: solo investigación (pedido del 02-12-2026: «no crees ningún bot, estamos en modo de
 investigación»).** Aquí queda lo que se descubrió, para decidir después si se construye algo.
 
