@@ -19,7 +19,7 @@ todo en español (código, comentarios, commits, PR y mensajes).
 
 ## Qué construir (etapa 1: descargar y analizar; la cotización queda para la etapa 2)
 
-Una línea de producción con **4 agentes en paralelo** (3 Haiku que descargan y 1 Sonnet que analiza) que
+Una línea de producción con **5 agentes en paralelo** (3 Haiku que descargan y 2 Sonnet que analizan) que
 corre **sin parar** en este PC (arranca con Windows desde el Programador de tareas y se reinicia si se cae).
 Se comunican **solo por carpetas**. Estructura pedida por la usuaria:
 
@@ -62,15 +62,17 @@ Se comunican **solo por carpetas**. Estructura pedida por la usuaria:
    Compras Ágiles no traen más que eso.
 3. **Extractor** (Python, sin Claude, lo llama cada descargador al terminar una licitación): `pdftotext -layout` (cp1252), DOCX por
    XML, OCR con Tesseract/ocrmypdf si el PDF no trae texto; quita párrafos repetidos y texto legal fijo.
-4. **Analista Sonnet** (sin Chrome): **parte 15 a 20 minutos después que los Haiku**, para que ya haya
+4. **2 analistas Sonnet** (sin Chrome, `analistas: 2` en `config.yaml`, con toma atómica igual que los
+   descargadores para no analizar dos veces la misma): **parten 15 a 20 minutos después que los Haiku**, para que ya haya
    carpetas llenas y **no pare nunca**. Recorre `licitaciones\agente1..3\` y toma, de a una, cada carpeta
    marcada `listo` con `texto.txt` y sin `analisis\<código>.md`. Escribe requisitos de admisibilidad, garantías,
    experiencia, certificados, muestras, plazos y lugar de entrega, criterios con porcentajes, multas, documentos
    y semáforo verde / amarillo / rojo con el motivo, mirando `.claude/EMPRESA.md`, con el formato de
    `bot/ejemplo_1072229-51-L126.md`. Lo guarda en `analisis\<código>.md` y sube **solo ese texto** a
    `informes/bases/<código>.md` (commits agrupados, por ejemplo cada 10, con `[skip actions]`). Si se queda sin
-   carpetas, espera 5 minutos y vuelve a mirar. Si Sonnet se atrasa mucho, se puede agregar un segundo analista
-   (también con toma atómica).
+   carpetas, espera 5 minutos y vuelve a mirar. Por qué 3 + 2 (estimación del 02-12): un descargador baja ~20 licitaciones por
+   hora y un analista lee ~20; con 3 descargadores y 1 analista las carpetas se acumulan, y 5 descargadores
+   solo suben el riesgo de captcha sin que se analice más rápido. Ajustar con los tiempos reales del registro.
 5. **Ordenador** (Python, una vez al día): cerradas → `postuladas\` (si está en `.claude/POSTULACIONES.md`),
    `ganadas\` o `perdidas\` (adjudicación en la API de Mercado Público, respetando sus límites de `CLAUDE.md`) o
    `vencidas\` (cerraron sin postular). Borra las vencidas de más de 30 días; ganadas y perdidas se guardan.
