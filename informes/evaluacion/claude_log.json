@@ -785,10 +785,19 @@
  {
   "fecha": "2026-12-03",
   "autor": "Sistema (script)",
-  "licitaciones_procesadas": "604 vigentes; 11 evaluadas; informes de 10",
-  "resultado": "0 GO, 1 con condiciones, 4 falta precio, 6 NO GO",
-  "riesgos": "1 de 17 ítems sin precio de mercado; 1 de 3 precios son de productos aproximados (otra medida, marca o modelo).; 11 de 13 ítems sin precio de mercado; 12 de 14 ítems sin precio de mercado; 12 de 15 ítems sin precio de mercado; 16 de 17 ítems sin precio de mercado; 16 de 18 ítems sin precio de mercado; 17 de 20 ítems sin precio de mercado; 18 de 19 ítems sin precio de mercado; 3 de 14 ítems sin precio de mercado; 4 de 11 precios son de productos aproximados (otra medida, marca o modelo).; 6 de 16",
-  "decisiones": "2432-1010-COT26: GO CON CONDICIONES; 3145-9-LE26: FALTA PRECIO; 4323-243-COT26: FALTA PRECIO; 2467-135-LE26: FALTA PRECIO; 1376-23-LE26: FALTA PRECIO; 3907-15-LE26: NO GO; 2063-4-L126: NO GO; 1481-35-COT26: NO GO; 2785-964-COT26: NO GO; 1428662-187-COT26: NO GO",
-  "recomendaciones": "- **2432-1010-COT26**: 🟡 GO CON CONDICIONES. Mejorar el margen neto (hoy bajo 10 %) negociando con proveedores. - **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido. - **4323-243-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 18 líneas que faltan: con 1 de 19 el margen sale de una parte del pedido. - **2467-135-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 16 líneas que faltan: con 1 de 17 el margen sale de una parte del pedido. - **1376-23-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 17 líneas que faltan: con 3 de 20 el margen sale de una parte del pedido."
+  "licitaciones_procesadas": "628 vigentes; 10 evaluadas; informes de 10",
+  "resultado": "0 GO, 1 con condiciones, 6 falta precio, 3 NO GO",
+  "riesgos": "1 de 17 ítems sin precio de mercado; 1 de 3 precios son de productos aproximados (otra medida, marca o modelo).; 11 de 13 ítems sin precio de mercado; 12 de 14 ítems sin precio de mercado; 15 de 19 ítems sin precio de mercado; 16 de 17 ítems sin precio de mercado; 17 de 20 ítems sin precio de mercado; 18 de 19 ítems sin precio de mercado; 3 de 14 ítems sin precio de mercado; 4 de 11 precios son de productos aproximados (otra medida, marca o modelo).; 6 de 16 precios son de productos aproximados ",
+  "decisiones": "2432-1010-COT26: GO CON CONDICIONES; 2765-682-COT26: FALTA PRECIO; 3145-9-LE26: FALTA PRECIO; 4323-243-COT26: FALTA PRECIO; 1403-541-COT26: FALTA PRECIO; 2467-135-LE26: FALTA PRECIO; 1376-23-LE26: FALTA PRECIO; 2063-4-L126: NO GO; 1481-35-COT26: NO GO; 2785-964-COT26: NO GO",
+  "recomendaciones": "- **2432-1010-COT26**: 🟡 GO CON CONDICIONES. Mejorar el margen neto (hoy bajo 10 %) negociando con proveedores. - **2765-682-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 7 líneas que faltan: con 3 de 10 el margen sale de una parte del pedido. - **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido. - **4323-243-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 18 líneas que faltan: con 1 de 19 el margen sale de una parte del pedido. - **1403-541-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 15 líneas que faltan: con 4 de 19 el margen sale de una parte del pedido."
+ },
+ {
+  "fecha": "2026-12-03",
+  "autor": "Claude",
+  "licitaciones_procesadas": "Lote del 03-12 (tarde): 2765-682-COT26 (materiales eléctricos, RM, $7,1 M, 3/10 con precio), 2272-79-COT26 (servicio de calibración, RM, 0/10), 1403-541-COT26 (materiales de construcción, Aysén, $3,4 M, 4/19) y 1469-431-L126 (insumos de laboratorio, Maule, 0/19).",
+  "resultado": "0 GO nuevos. Las cuatro quedan en falta precio, con poca cobertura. 2432-1010-COT26 (mobiliario, RM) sigue en GO CON CONDICIONES: cierra el 06-12.",
+  "riesgos": "2272-79-COT26 es un servicio de calibración, pero entró al lote porque el filtro de servicios no lo detectó por el nombre (observación para revisar `compra_venta`). Compras Ágiles otra vez frenada por HTTP 429: al día hasta las 09:05, relanzada y en curso al cerrar. 2765-682 y 1403-541 cierran el 04-12.",
+  "decisiones": "Sin ofertas enviadas: la factura electrónica sigue pendiente y la decisión de postular es de la usuaria.",
+  "recomendaciones": "La mejor oportunidad sigue siendo 2432-1010-COT26 (mobiliario, $600.000, margen hasta ~18 %, cierra el 06-12). Hay 223 Compras Ágiles abiertas: 197 de 2º llamado, 26 de 1er llamado y 15 en Los Lagos."
  }
 ]

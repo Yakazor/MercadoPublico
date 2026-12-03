@@ -139,6 +139,13 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-03 — Rutina ACTUALIZACIÓN (tarde)
+
+- Radar de 6,5 h y Compras Ágiles de 7 h con HTTP 429: se relanzaron las dos. El radar terminó bien; Compras Ágiles seguía en curso al cerrar.
+- Lote: 2765-682-COT26 (eléctricos, 3/10 con precio), 2272-79-COT26 (servicio de calibración, 0/10), 1403-541-COT26 (construcción en Aysén, 4/19) y 1469-431-L126 (laboratorio, 0/19). Todas quedan en falta precio.
+- **Observación de código, por revisar:** 2272-79-COT26 («Servicio de Calibración…») entró al lote. `compra_venta` no lo marcó como servicio, porque sus líneas son instrumentos con número de serie.
+- Sigue en GO CON CONDICIONES 2432-1010-COT26 (mobiliario, cierra el 06-12). 223 Compras Ágiles abiertas: 26 de 1er llamado y 15 en Los Lagos. Pruebas OK.
+
 ### 2026-12-03 — Rutina ACTUALIZACIÓN (mañana)
 
 - Datos atrasados: radar de 13 h y Compras Ágiles de 20 h con HTTP 429. Se aplicó la regla nueva: se relanzó Compras Ágiles (run 47091734973, seguía en curso a los 15 min) y se disparó el radar (terminó bien a las 11:00 UTC).

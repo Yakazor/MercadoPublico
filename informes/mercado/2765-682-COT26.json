@@ -1,0 +1,108 @@
+{
+ "codigo": "2765-682-COT26",
+ "nombre": "MATERIALES ELÉCTRICOS ",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Contactos eléctricos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 2,
+   "producto": "Contactos eléctricos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 3,
+   "producto": "Contactos eléctricos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 4,
+   "producto": "Contactos eléctricos",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Caja estanca 100 x 65 x 100 mm blanco MEC",
+     "url": "https://www.easy.cl/caja-100-x-65-x-100-mm-estanca-blanco-mec-172848/p",
+     "precio": 2690,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2260.5,
+     "coincidencia": "equivalente",
+     "nota": "IP54; stock para 70 por confirmar.",
+     "fecha_consulta": "2026-12-03"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 5,
+   "producto": "Contactos eléctricos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 6,
+   "producto": "Contactos eléctricos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 7,
+   "producto": "Contactos eléctricos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 8,
+   "producto": "Contactos eléctricos",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Enchufe macho volante 16A 2P+T RS78007 negro Rosi",
+     "url": "https://www.easy.cl/enchufe-macho-volante-16a-2pt-rs78007-negro-rosi-1294699/p",
+     "precio": 3350,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2815.13,
+     "coincidencia": "aproximada",
+     "nota": "Piden IP44: confirmar grado de protección.",
+     "fecha_consulta": "2026-12-03"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 9,
+   "producto": "Contactos eléctricos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 10,
+   "producto": "Contactos eléctricos",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Interruptor termomagnético 10A Easy 9 Schneider",
+     "url": "https://www.easy.cl/interruptor-termomagnetico-10a-easy-9-schneider-420975/p",
+     "precio": 3290,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2764.71,
+     "coincidencia": "exacta",
+     "nota": "1 polo, 6 kA; stock para 200 por confirmar.",
+     "fecha_consulta": "2026-12-03"
+    }
+   ],
+   "nota": ""
+  }
+ ]
+}

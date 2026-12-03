@@ -1,0 +1,189 @@
+{
+ "codigo": "1403-541-COT26",
+ "nombre": "COMPRA DE MATERIALES DE CONSTRUCCION PARA HABILITAR DEPENDENCIA DEL CCP DE COYHAIQUE, GENDARMERIA DE CHILE, REGION DE AYSEN.-",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Soldadura",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Electrodo 3/32 1 kg E6011 Krafter",
+     "url": "https://www.easy.cl/electrodo-332-1-kg-e6011-krafter-1285011/p",
+     "precio": 2990,
+     "iva_incluido": true,
+     "contenido": "1 kg",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2512.61,
+     "coincidencia": "exacta",
+     "nota": "Precio de buscador del 28-11; confirmar.",
+     "fecha_consulta": "2026-12-03"
+    },
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Electrodo 3/32 6011 display 1 kg Indura",
+     "url": "https://www.easy.cl/electrodo-332-6011-display-1-kg-indura-151589/p",
+     "precio": 5990,
+     "iva_incluido": true,
+     "contenido": "1 kg",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 5033.61,
+     "coincidencia": "exacta",
+     "nota": "",
+     "fecha_consulta": "2026-12-03"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 2,
+   "producto": "Extractores",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 3,
+   "producto": "Armazones de madera",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Terciado ranurado clásico 12x1220x2440 mm Arauco",
+     "url": "https://www.easy.cl/terciado-ranurado-clasico-12x1220x2440-mm-488148/p",
+     "precio": 24990,
+     "iva_incluido": true,
+     "contenido": "1 plancha",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 21000.0,
+     "coincidencia": "equivalente",
+     "nota": "T1 por confirmar; despacho a Aysén por confirmar.",
+     "fecha_consulta": "2026-12-03"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 4,
+   "producto": "Armazones de madera",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 5,
+   "producto": "Cemento",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Hormigón 25 kg H20",
+     "url": "https://www.easy.cl/hormigon-25-kg-h20-1258407/p",
+     "precio": 2800,
+     "iva_incluido": true,
+     "contenido": "25 kg",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2352.94,
+     "coincidencia": "exacta",
+     "nota": "",
+     "fecha_consulta": "2026-12-03"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 6,
+   "producto": "Cemento",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Estuco con hidrófugo 25 kg",
+     "url": "https://www.easy.cl/estuco-con-hidrofugo-25-kg-1258405/p",
+     "precio": 2540,
+     "iva_incluido": true,
+     "contenido": "25 kg",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2134.45,
+     "coincidencia": "exacta",
+     "nota": "",
+     "fecha_consulta": "2026-12-03"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "linea": 7,
+   "producto": "Extrusiones de perfiles de acero",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 8,
+   "producto": "Tornillos para metales",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 9,
+   "producto": "Pernos de anclaje",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 10,
+   "producto": "Perfiles de montaje",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 11,
+   "producto": "Perfiles de montaje",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 12,
+   "producto": "Discos abrasivos",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 13,
+   "producto": "Planchas de esmeril",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 14,
+   "producto": "Pintura secante",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 15,
+   "producto": "Pintura secante",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 16,
+   "producto": "Lana aisladora",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 17,
+   "producto": "Extractores de grasas",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 18,
+   "producto": "Soportes de rodilla con goznes, bisagras o refuerzos para rodilla",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  },
+  {
+   "linea": 19,
+   "producto": "Soportes de rodilla con goznes, bisagras o refuerzos para rodilla",
+   "opciones": [],
+   "nota": "Sin precio con link verificable en esta corrida."
+  }
+ ]
+}
