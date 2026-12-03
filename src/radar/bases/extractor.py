@@ -1,0 +1,139 @@
+"""Extractor: pasa los anexos bajados a un solo texto.txt limpio (sin Claude, cero tokens).
+
+- PDF con texto: `pdftotext -layout -enc UTF-8`.
+- PDF escaneado: `ocrmypdf -l spa` si está instalado; si no, queda anotado para leerlo aparte.
+- DOCX: XML de word/document.xml (Python estándar). XLSX: openpyxl.
+- Quita párrafos repetidos (las bases repiten la misma ficha por cada línea) y el bloque de
+  VISTOS / CONSIDERANDO hasta RESUELVO (texto legal fijo)."""
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+import tempfile
+import zipfile
+from pathlib import Path
+from xml.etree import ElementTree
+
+TEXTO = "texto.txt"
+FICHA = "ficha.txt"
+NO_ANEXOS = {TEXTO, FICHA, "listo", "resultado.json"}
+MINIMO_CARACTERES_PDF = 200   # menos que esto en todo el PDF: probablemente escaneado
+
+
+def _pdf(ruta: Path, pdftotext: str) -> str:
+    salida = subprocess.run(
+        [pdftotext, "-layout", "-enc", "UTF-8", str(ruta), "-"],
+        capture_output=True, timeout=300,
+    )
+    if salida.returncode != 0:
+        raise RuntimeError(f"pdftotext falló ({salida.returncode})")
+    return salida.stdout.decode("utf-8", errors="replace")
+
+
+def _ocr(ruta: Path, ocrmypdf: str, pdftotext: str) -> str | None:
+    if not shutil.which(ocrmypdf):
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        destino = Path(tmp) / "ocr.pdf"
+        r = subprocess.run([ocrmypdf, "-l", "spa", "--skip-text", "-q", str(ruta), str(destino)],
+                           capture_output=True, timeout=900)
+        if r.returncode != 0 or not destino.exists():
+            return None
+        return _pdf(destino, pdftotext)
+
+
+def _docx(ruta: Path) -> str:
+    ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    with zipfile.ZipFile(ruta) as z:
+        raiz = ElementTree.fromstring(z.read("word/document.xml"))
+    parrafos = []
+    for p in raiz.iter(f"{ns}p"):
+        texto = "".join(t.text or "" for t in p.iter(f"{ns}t"))
+        parrafos.append(texto)
+    return "\n".join(parrafos)
+
+
+def _xlsx(ruta: Path) -> str:
+    from openpyxl import load_workbook
+
+    libro = load_workbook(ruta, read_only=True, data_only=True)
+    lineas = []
+    for hoja in libro.worksheets:
+        lineas.append(f"[Hoja {hoja.title}]")
+        for fila in hoja.iter_rows(values_only=True):
+            celdas = [str(c) for c in fila if c not in (None, "")]
+            if celdas:
+                lineas.append(" | ".join(celdas))
+    return "\n".join(lineas)
+
+
+def _normalizar(parrafo: str) -> str:
+    return re.sub(r"\s+", " ", parrafo).strip().lower()
+
+
+REPETIDO = "[…texto repetido, ya incluido más arriba…]"
+
+
+def limpiar(texto: str) -> str:
+    """Quita el bloque VISTOS/CONSIDERANDO … RESUELVO y las líneas largas repetidas.
+
+    Las bases repiten el mismo bloque (normativa, ficha técnica) dentro de cada línea de producto,
+    mezclado con la especificación propia de esa línea: por eso se compara línea a línea y no por
+    párrafo. Cada tramo quitado deja una sola marca."""
+    texto = texto.replace("\r\n", "\n").replace("\r", "\n")
+    texto = re.sub(
+        r"(?ims)^\s*VISTOS\s*:?.*?^\s*(RESUELVO|SE RESUELVE|DECRETO)\s*:?",
+        "[Vistos y considerandos omitidos]\n\\1:",
+        texto,
+        count=1,
+    )
+    vistas, salida = set(), []
+    for linea in texto.split("\n"):
+        clave = _normalizar(linea)
+        if len(clave) > 40 and not linea.startswith("=====") and clave in vistas:
+            if not salida or salida[-1] != REPETIDO:
+                salida.append(REPETIDO)
+            continue
+        vistas.add(clave)
+        salida.append(linea.rstrip())
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(salida)).strip() + "\n"
+
+
+def extraer_carpeta(carpeta: Path, pdftotext: str = "pdftotext", ocrmypdf: str = "ocrmypdf") -> dict:
+    """Escribe <carpeta>/texto.txt. Devuelve {leidos, escaneados, no_leidos}."""
+    partes, res = [], {"leidos": [], "escaneados": [], "no_leidos": []}
+    ficha = carpeta / FICHA
+    if ficha.exists():
+        partes.append(f"===== FICHA =====\n{ficha.read_text(encoding='utf-8', errors='replace')}")
+    for archivo in sorted(p for p in carpeta.iterdir() if p.is_file() and p.name not in NO_ANEXOS):
+        ext = archivo.suffix.lower()
+        try:
+            if ext == ".pdf":
+                texto = _pdf(archivo, pdftotext)
+                if len(texto.strip()) < MINIMO_CARACTERES_PDF:
+                    ocr = _ocr(archivo, ocrmypdf, pdftotext)
+                    if ocr and len(ocr.strip()) >= MINIMO_CARACTERES_PDF:
+                        texto = ocr
+                    else:
+                        res["escaneados"].append(archivo.name)
+                        partes.append(f"===== {archivo.name} =====\n[PDF escaneado sin texto: revisar el archivo]")
+                        continue
+            elif ext == ".docx":
+                texto = _docx(archivo)
+            elif ext in (".xlsx", ".xlsm"):
+                texto = _xlsx(archivo)
+            elif ext in (".txt", ".csv"):
+                texto = archivo.read_text(encoding="utf-8", errors="replace")
+            else:
+                res["no_leidos"].append(archivo.name)
+                partes.append(f"===== {archivo.name} =====\n[Formato {ext or 'sin extensión'} no leído: revisar el archivo]")
+                continue
+        except Exception as e:  # un archivo dañado no debe frenar a los demás
+            res["no_leidos"].append(archivo.name)
+            partes.append(f"===== {archivo.name} =====\n[No se pudo leer: {type(e).__name__}]")
+            continue
+        res["leidos"].append(archivo.name)
+        partes.append(f"===== {archivo.name} =====\n{texto}")
+    (carpeta / TEXTO).write_text(limpiar("\n\n".join(partes)), encoding="utf-8")
+    return res

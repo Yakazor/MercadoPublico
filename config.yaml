@@ -1783,3 +1783,47 @@ rutas:
   exportaciones: "data/exportaciones"
   compras_agiles: "data/compras_agiles.json"
   compra_agil_estado: "data/compra_agil_estado.json"
+
+# Bot de bases (corre en el PC de la usuaria; ver bot/PROMPT_CONSTRUCCION.md y bot/OPERACION.md).
+# Descarga anexos con Claude en Chrome (sin tocar captchas), extrae el texto, lo analiza y publica solo el análisis.
+bases:
+  carpeta: "~/OneDrive/Desktop/RadarBases"   # se expande ~ (%USERPROFILE%)
+  rama_datos: "datos"                        # de aquí salen licitaciones.json
+  dias_minimos_cierre:                       # no se bajan las que cierran antes
+    licitaciones: 3
+    compras_agiles: 1
+  # Partir con 1 + 1 y subir de a uno mirando registro.log; nunca más de 3 + 3 sin la usuaria.
+  descargadores:
+    licitaciones: 1
+    compras_agiles: 1
+  maximo_por_equipo: 3
+  analistas: 1                               # el director puede proponer un tercero
+  pausa_archivos_s: [1, 10]                  # entre cada «Ver» / adjunto (la aplica el agente en Chrome)
+  pausa_licitaciones_s: [20, 60]             # entre una licitación y la siguiente
+  espera_sin_trabajo_min: 5
+  toma_vencida_min: 60                       # tomada y sin «listo» en este tiempo: vuelve a quedar libre
+  espera_descargas_s: 180                    # tope para que desaparezcan los .crdownload
+  vigilante_sin_avance_min: 15
+  # Tope de cada llamada a Claude: menor que el plazo del vigilante, para que uno sano no se reinicie.
+  timeout_descargador_s: 720
+  timeout_analista_s: 840
+  borrar_vencidas_dias: 30
+  modelos:
+    descargador: "claude-haiku-5-5"
+    analista: "claude-sonnet-5-5"
+    director: "claude-opus-5-5"
+  # Instalar el CLI con su propio instalador: el de la app de escritorio cambia de ruta en cada versión.
+  claude_cli: "claude"
+  # Navegador de Claude en Chrome de cada descargador (nombre que muestra list_connected_browsers).
+  # Vacío: el que esté conectado. Cada uno debe tener su perfil con la descarga apuntando a
+  # <carpeta>\<equipo>\agenteN\_descargas (si no, se mezclan anexos con el mismo nombre).
+  navegadores:
+    licitaciones: ["", "", ""]
+    compras_agiles: ["", "", ""]
+  pdftotext: "C:/Program Files/Git/mingw64/bin/pdftotext.exe"
+  ocrmypdf: "ocrmypdf"                       # opcional; si no está, el PDF escaneado queda anotado
+  max_caracteres_analisis: 120000            # texto que se le pasa al analista (se corta con aviso)
+  # Publicación: el único que sube a GitHub. Repositorio y rama aparte para no chocar con el trabajo a mano.
+  repo_publicacion: "~/Proyectos/Radar-bot"
+  rama_publicacion: "feature/bot-bases"
+  carpeta_informes: "informes/bases"

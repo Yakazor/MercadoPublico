@@ -1,0 +1,415 @@
+"""Pruebas del bot de bases (sin API, sin Chrome, sin Claude, sin GitHub: todo con dobles)."""
+import json
+import re
+import subprocess
+import zipfile
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+from radar.bases import claude_cli, director, elector, extractor, ordenador, publicador, trabajadores, vigilante
+from radar.bases.carpetas import Carpetas, bloqueo, equipo_de, escribir_json, leer_json
+from radar.config import cargar_config
+
+AHORA = datetime(2026, 12, 3, 10, 0, 0)
+
+
+@pytest.fixture
+def cfg():
+    c = dict(cargar_config()["bases"])
+    c.update(pausa_licitaciones_s=[0, 0], espera_descargas_s=1, pdftotext="pdftotext-falso", ocrmypdf="no-existe")
+    return c
+
+
+@pytest.fixture
+def carpetas(tmp_path):
+    c = Carpetas(tmp_path / "RadarBases")
+    c.crear(3)
+    return c
+
+
+def fila(codigo, pub="2026-12-01 10:00:00", cierre="2026-12-20 15:00:00", **extra):
+    return {"codigo": codigo, "nombre": f"Compra {codigo}", "estado": "Publicada", "fecha_publicacion": pub,
+            "fecha_cierre": cierre, "url": f"https://ejemplo/{codigo}", **extra}
+
+
+# ------------------------------------------------------------ carpetas
+def test_equipo_por_codigo():
+    assert equipo_de("3659-255-COT26") == "compras_agiles"
+    assert equipo_de("1072229-51-L126") == "licitaciones"
+
+
+def test_toma_atomica_solo_uno_gana(carpetas):
+    t = carpetas.tomadas("licitaciones")
+    assert carpetas.tomar(t, "1-1-LE26", "a1")
+    assert not carpetas.tomar(t, "1-1-LE26", "a2")
+    carpetas.liberar(t, "1-1-LE26")
+    assert carpetas.tomar(t, "1-1-LE26", "a2")
+
+
+def test_toma_vencida_se_libera_y_borra_lo_bajado_a_medias(carpetas):
+    t = carpetas.tomadas("licitaciones")
+    carpetas.tomar(t, "1-1-LE26", "a1")
+    viejo = (datetime.now() - timedelta(hours=2)).isoformat()
+    (t / "1-1-LE26").write_text(json.dumps({"quien": "a1", "desde": viejo}), encoding="utf-8")
+    medias = carpetas.agente("licitaciones", 1) / "1-1-LE26"
+    medias.mkdir()
+    (medias / "a.pdf").write_bytes(b"x")
+    # una lista no se toca aunque su toma sea vieja
+    carpetas.tomar(t, "2-2-LE26", "a2")
+    (t / "2-2-LE26").write_text(json.dumps({"quien": "a2", "desde": viejo}), encoding="utf-8")
+    lista = carpetas.agente("licitaciones", 2) / "2-2-LE26"
+    lista.mkdir()
+    (lista / "listo").write_text("x")
+    assert carpetas.liberar_vencidas("licitaciones", 60) == ["1-1-LE26"]
+    assert not medias.exists() and lista.exists()
+
+
+def test_bloqueo_exclusivo(carpetas):
+    ruta = carpetas.publicados
+    with bloqueo(ruta):
+        with pytest.raises(TimeoutError):
+            with bloqueo(ruta, espera_s=0.3):
+                pass
+    with bloqueo(ruta, espera_s=0.3):
+        pass
+
+
+# ------------------------------------------------------------ elector
+def test_elector_separa_ordena_y_filtra(carpetas):
+    filas = [
+        fila("1-1-LE26", pub="2026-11-28 09:00:00"),
+        fila("2-2-LE26", pub="2026-12-02 09:00:00"),
+        fila("3-3-LE26", cierre="2026-12-05 10:00:00"),          # cierra en 2 días: menos de 3
+        fila("4-4-COT26", cierre="2026-12-04 12:00:00"),         # Compra Ágil, cierra en 26 h: sirve
+        fila("5-5-COT26", cierre="2026-12-03 20:00:00"),         # cierra hoy: no
+        fila("6-6-LE26", estado="Cancelada"),
+        fila("7-7-LE26"),                                         # ya bajada
+    ]
+    (carpetas.agente("licitaciones", 1) / "7-7-LE26").mkdir()
+    res = elector.elegir(filas, carpetas, {"licitaciones": 3, "compras_agiles": 1}, AHORA)
+    assert res == {"licitaciones": 2, "compras_agiles": 1}
+    lic = [f["codigo"] for f in leer_json(carpetas.listado("licitaciones"), {})["pendientes"]]
+    assert lic == ["2-2-LE26", "1-1-LE26"]  # la más nueva primero
+    ca = leer_json(carpetas.listado("compras_agiles"), {})["pendientes"]
+    assert ca[0]["url"] == "https://buscador.mercadopublico.cl/ficha?code=4-4-COT26"
+    assert "7-7-LE26" in leer_json(carpetas.catalogo, {})
+
+
+# ------------------------------------------------------------ extractor
+def _docx(ruta: Path, parrafos):
+    cuerpo = "".join(f"<w:p><w:r><w:t>{p}</w:t></w:r></w:p>" for p in parrafos)
+    xml = ('<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/'
+           f'wordprocessingml/2006/main"><w:body>{cuerpo}</w:body></w:document>')
+    with zipfile.ZipFile(ruta, "w") as z:
+        z.writestr("word/document.xml", xml)
+
+
+def test_limpiar_quita_repetidos_y_vistos():
+    # Como en las bases reales: el bloque de normativa se repite dentro de cada línea, pegado a su
+    # especificación propia, con fines de línea de Windows.
+    bloque = ("Los productos ofertados deberán cumplir íntegramente con la normativa vigente aplicable en\r\n"
+              "materia de seguridad y calidad para materiales destinados al uso infantil, incluyendo lo\r\n")
+    texto = ("VISTOS:\nla ley 19.886\n\nCONSIDERANDO:\nque...\n\nRESUELVO:\nAprobar.\n\n"
+             f"1) Batidora de madera\r\n{bloque}2) Conectables: set de 40 figuras de 6 x 6 cms\r\n{bloque}Fin")
+    limpio = extractor.limpiar(texto)
+    assert limpio.count("normativa vigente") == 1
+    assert limpio.count(extractor.REPETIDO) == 1          # una marca por tramo, no por línea
+    assert "set de 40 figuras" in limpio and "Fin" in limpio and "\r" not in limpio
+    assert "19.886" not in limpio and "RESUELVO" in limpio
+
+
+def test_extraer_carpeta(tmp_path, monkeypatch):
+    c = tmp_path / "x"
+    c.mkdir()
+    _docx(c / "ANEXO_1.docx", ["Anexo 1: declaración jurada", "Plazo de entrega: 5 días hábiles"])
+    (c / "bases.pdf").write_bytes(b"%PDF")
+    (c / "escaneado.pdf").write_bytes(b"%PDF")
+    (c / "foto.jpg").write_bytes(b"x")
+    (c / "ficha.txt").write_text("Presupuesto $400.000", encoding="utf-8")
+    monkeypatch.setattr(extractor, "_pdf", lambda ruta, _: "texto de bases " * 30 if ruta.name == "bases.pdf" else "")
+    res = extractor.extraer_carpeta(c, "pdftotext", "no-existe")
+    assert res == {"leidos": ["ANEXO_1.docx", "bases.pdf"], "escaneados": ["escaneado.pdf"], "no_leidos": ["foto.jpg"]}
+    texto = (c / "texto.txt").read_text(encoding="utf-8")
+    assert "Presupuesto $400.000" in texto and "5 días hábiles" in texto and "PDF escaneado" in texto
+
+
+# ------------------------------------------------------------ claude_cli
+def test_bloques_de_salida():
+    salida = 'blabla\nRESULTADO: {"estado": "x"}\n<<<FICHA\nhola\nFICHA>>>\nRESULTADO: {"estado": "ok", "archivos": 2}\n'
+    assert claude_cli.bloque_json(salida, "RESULTADO") == {"estado": "ok", "archivos": 2}
+    assert claude_cli.bloque_texto(salida, "FICHA") == "hola"
+    assert claude_cli.bloque_json("nada", "RESULTADO") is None
+
+
+@pytest.mark.parametrize("nombre", ["descargador_licitaciones", "descargador_compras_agiles", "analista", "director"])
+def test_plantillas_sin_variables_sueltas(nombre):
+    texto = claude_cli.plantilla(nombre, codigo="1-1-LE26", url="u", descargas="d", navegador="n", pausa_min=1,
+                                 pausa_max=10, tipo="t", datos="d", empresa="e", ejemplo="x", nota_director="",
+                                 raiz="r", resumen="r", estado="e", registro="r", por_revisar="p", detenido="no")
+    assert not re.findall(r"\$[a-z_]+", texto)
+
+
+def test_ejecutar_arma_el_comando():
+    visto = {}
+
+    def correr(cmd, **kw):
+        visto.update(cmd=cmd, entrada=kw["input"])
+        return subprocess.CompletedProcess(cmd, 0, b"listo", b"")
+
+    assert claude_cli.ejecutar("claude", "hola", "m", chrome=True, herramientas=["mcp__claude-in-chrome"],
+                               correr=correr) == "listo"
+    assert visto["cmd"][:4] == ["claude", "-p", "--model", "m"] and "--chrome" in visto["cmd"]
+    assert visto["entrada"] == "hola".encode()
+
+
+def test_ejecutar_sin_cli():
+    def correr(cmd, **kw):
+        raise FileNotFoundError
+
+    with pytest.raises(claude_cli.ErrorClaude, match="No se encontró"):
+        claude_cli.ejecutar("claude", "x", "m", correr=correr)
+
+
+# ------------------------------------------------------------ descargador
+def _preparar_listado(carpetas, *codigos):
+    elector.elegir([fila(c) for c in codigos], carpetas, {}, AHORA)
+
+
+def _claude_que_baja(carpetas, equipo, n, archivos, estado="ok", ficha=None):
+    def ejecutar(cli, prompt, modelo, **kw):
+        assert kw["chrome"] is True
+        for nombre in archivos:
+            (carpetas.descargas(equipo, n) / nombre).write_bytes(b"x")
+        salida = f"<<<FICHA\n{ficha}\nFICHA>>>\n" if ficha else ""
+        return salida + f'RESULTADO: {{"estado": "{estado}", "archivos": {len(archivos)}}}'
+    return ejecutar
+
+
+def test_descarga_mueve_extrae_y_marca_listo(carpetas, cfg, monkeypatch):
+    monkeypatch.setattr(extractor, "_pdf", lambda ruta, _: "bases " * 100)
+    _preparar_listado(carpetas, "1-1-LE26", "2-2-LE26")
+    (carpetas.descargas("licitaciones", 1) / "viejo.pdf").write_bytes(b"de antes")
+    fila_ = trabajadores.siguiente_libre(carpetas, "licitaciones", "d1")
+    assert fila_["codigo"] in ("1-1-LE26", "2-2-LE26")
+    estado = trabajadores.descargar_una(carpetas, cfg, "licitaciones", 1, fila_,
+                                        _claude_que_baja(carpetas, "licitaciones", 1, ["bases.pdf", "anexo.pdf"]))
+    destino = carpetas.agente("licitaciones", 1) / fila_["codigo"]
+    assert estado == "ok"
+    assert sorted(p.name for p in destino.iterdir()) == ["anexo.pdf", "bases.pdf", "listo", "resultado.json", "texto.txt"]
+    assert (carpetas.descargas("licitaciones", 1) / "viejo.pdf").exists()  # lo de antes no se mueve
+    assert not (carpetas.tomadas("licitaciones") / fila_["codigo"]).exists()
+    # el siguiente toma la otra
+    assert trabajadores.siguiente_libre(carpetas, "licitaciones", "d2")["codigo"] != fila_["codigo"]
+
+
+def test_compra_agil_guarda_ficha(carpetas, cfg):
+    _preparar_listado(carpetas, "4-4-COT26")
+    f = trabajadores.siguiente_libre(carpetas, "compras_agiles", "d1")
+    trabajadores.descargar_una(carpetas, cfg, "compras_agiles", 1, f,
+                               _claude_que_baja(carpetas, "compras_agiles", 1, [], "sin_adjuntos", "Presupuesto $400.000"))
+    destino = carpetas.agente("compras_agiles", 1) / "4-4-COT26"
+    assert (destino / "ficha.txt").read_text(encoding="utf-8").strip() == "Presupuesto $400.000"
+    assert (destino / "listo").exists()
+
+
+def test_captcha_detiene_a_todos_y_libera(carpetas, cfg):
+    _preparar_listado(carpetas, "1-1-LE26")
+    f = trabajadores.siguiente_libre(carpetas, "licitaciones", "d1")
+    estado = trabajadores.descargar_una(carpetas, cfg, "licitaciones", 1, f,
+                                        _claude_que_baja(carpetas, "licitaciones", 1, [], "captcha"))
+    assert estado == "captcha"
+    assert "captcha en 1-1-LE26" in carpetas.detenido()
+    assert not (carpetas.agente("licitaciones", 1) / "1-1-LE26").exists()
+    assert not (carpetas.tomadas("licitaciones") / "1-1-LE26").exists()
+    # con DETENER el bucle no toma nada
+    trabajadores.bucle_descargador(carpetas, cfg, "licitaciones", 1, vueltas=1,
+                                   ejecutar=lambda *a, **k: pytest.fail("no debía llamar a Claude"),
+                                   dormir=lambda s: None)
+
+
+def test_error_de_claude_libera_la_toma(carpetas, cfg):
+    _preparar_listado(carpetas, "1-1-LE26")
+    f = trabajadores.siguiente_libre(carpetas, "licitaciones", "d1")
+
+    def falla(*a, **k):
+        raise claude_cli.ErrorClaude("se cayó Chrome")
+
+    assert trabajadores.descargar_una(carpetas, cfg, "licitaciones", 1, f, falla) == "error"
+    assert trabajadores.siguiente_libre(carpetas, "licitaciones", "d1")["codigo"] == "1-1-LE26"
+    assert "se cayó Chrome" in carpetas.registro.read_text(encoding="utf-8")
+
+
+# ------------------------------------------------------------ analista
+def _lista(carpetas, equipo, codigo, n=1, texto="Bases: plazo 5 días"):
+    c = carpetas.agente(equipo, n) / codigo
+    c.mkdir(parents=True)
+    (c / "texto.txt").write_text(texto, encoding="utf-8")
+    (c / "listo").write_text("x")
+    return c
+
+
+def test_analista_alterna_y_escribe(carpetas, cfg, tmp_path):
+    elector.elegir([fila("1-1-LE26", pub="2026-12-01 10:00:00"), fila("2-2-LE26", pub="2026-12-02 10:00:00"),
+                    fila("4-4-COT26")], carpetas, {}, AHORA)
+    for c in ("1-1-LE26", "2-2-LE26"):
+        _lista(carpetas, "licitaciones", c)
+    _lista(carpetas, "compras_agiles", "4-4-COT26")
+    assert trabajadores.siguiente_analisis(carpetas, "a1", None) == ("licitaciones", "2-2-LE26")
+    assert trabajadores.siguiente_analisis(carpetas, "a1", "licitaciones") == ("compras_agiles", "4-4-COT26")
+
+    prompts = []
+
+    def ejecutar(cli, prompt, modelo, **kw):
+        prompts.append(prompt)
+        return "<<<ANALISIS\n# 1-1-LE26 — algo\n\n## Semáforo: 🟡 AMARILLO\nANALISIS>>>"
+
+    carpetas.liberar(carpetas.analisis_tomadas, "2-2-LE26")
+    carpetas.liberar(carpetas.analisis_tomadas, "4-4-COT26")
+    assert trabajadores.analizar_una(carpetas, cfg, "licitaciones", "1-1-LE26", "EMPRESA", "EJEMPLO", 1, ejecutar)
+    assert carpetas.analisis("licitaciones", "1-1-LE26").read_text(encoding="utf-8").startswith("# 1-1-LE26")
+    assert leer_json(carpetas.publicados, {})["licitaciones/1-1-LE26"]["estado"] == "por_revisar"
+    assert "Bases: plazo 5 días" in prompts[0] and "EMPRESA" in prompts[0]
+    assert "1-1-LE26" not in trabajadores.candidatas(carpetas)["licitaciones"]
+
+
+def test_analista_rechaza_respuesta_sin_formato(carpetas, cfg):
+    _lista(carpetas, "licitaciones", "1-1-LE26")
+    ok = trabajadores.analizar_una(carpetas, cfg, "licitaciones", "1-1-LE26", "E", "X", 1,
+                                   lambda *a, **k: "No pude leer las bases.")
+    assert not ok and not carpetas.analisis("licitaciones", "1-1-LE26").exists()
+    assert not (carpetas.analisis_tomadas / "1-1-LE26").exists()
+
+
+def test_devuelto_vuelve_a_analizarse_con_la_nota(carpetas, cfg):
+    _lista(carpetas, "licitaciones", "1-1-LE26")
+    carpetas.analisis("licitaciones", "1-1-LE26").write_text("# viejo", encoding="utf-8")
+    escribir_json(carpetas.publicados, {"licitaciones/1-1-LE26": {"estado": "devuelto", "nota": "faltan multas"}})
+    assert trabajadores.candidatas(carpetas)["licitaciones"] == ["1-1-LE26"]
+    prompts = []
+    trabajadores.analizar_una(carpetas, cfg, "licitaciones", "1-1-LE26", "E", "X", 1,
+                              lambda c, p, m, **k: prompts.append(p) or "# nuevo")
+    assert "faltan multas" in prompts[0]
+    assert leer_json(carpetas.publicados, {})["licitaciones/1-1-LE26"]["estado"] == "por_revisar"
+
+
+# ------------------------------------------------------------ director
+def test_director_aplica_solo_sobre_por_revisar(carpetas, cfg):
+    escribir_json(carpetas.publicados, {
+        "licitaciones/1-1-LE26": {"estado": "por_revisar"},
+        "licitaciones/2-2-LE26": {"estado": "por_revisar"},
+        "licitaciones/3-3-LE26": {"estado": "publicado"},
+    })
+    salida = ('Revisé todo.\nDECISIONES: {"aprobados": ["licitaciones/1-1-LE26", "licitaciones/3-3-LE26"], '
+              '"devueltos": [{"id": "licitaciones/2-2-LE26", "nota": "semáforo sin sustento"}], '
+              '"informe": "## Qué necesito de la usuaria\\nNada."}')
+    res = director.dirigir(carpetas, cfg, lambda *a, **k: salida)
+    assert res == {"aprobados": 1, "devueltos": 1}
+    pub = leer_json(carpetas.publicados, {})
+    assert pub["licitaciones/1-1-LE26"]["estado"] == "aprobado"
+    assert pub["licitaciones/2-2-LE26"] == {**pub["licitaciones/2-2-LE26"], "estado": "devuelto",
+                                             "nota": "semáforo sin sustento"}
+    assert pub["licitaciones/3-3-LE26"]["estado"] == "publicado"
+    assert "Nada." in (carpetas.raiz / "DIRECTOR.md").read_text(encoding="utf-8")
+
+
+def test_director_sin_decisiones_no_cambia_nada(carpetas, cfg):
+    escribir_json(carpetas.publicados, {"licitaciones/1-1-LE26": {"estado": "por_revisar"}})
+    assert "error" in director.dirigir(carpetas, cfg, lambda *a, **k: "no sé")
+    assert leer_json(carpetas.publicados, {})["licitaciones/1-1-LE26"]["estado"] == "por_revisar"
+
+
+# ------------------------------------------------------------ publicador
+@pytest.mark.parametrize("texto", [
+    "Proveedor RUT 76.123.456-7", "contacto: compras@municipio.cl", "Fono +56 9 8765 4321",
+    "Cuenta corriente N° 123456789", "Domicilio: Los Aromos 123",
+])
+def test_datos_sensibles_detectados(texto):
+    assert publicador.hallazgos_sensibles(texto)
+
+
+def test_texto_limpio_pasa():
+    texto = "# 1-1-LE26\nMonto $3.047.559 con IVA. Entrega en 3 días hábiles. Plazo 07-12-2026 15:00. 12 unidades."
+    assert publicador.hallazgos_sensibles(texto) == []
+
+
+def test_publicador_sube_solo_lo_aprobado_y_limpio(carpetas, cfg, tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    cfg = {**cfg, "repo_publicacion": str(repo), "rama_publicacion": "feature/bot-bases"}
+    for codigo, texto in (("1-1-LE26", "# limpio"), ("2-2-LE26", "# con correo a@b.cl"), ("3-3-LE26", "# sin aprobar")):
+        carpetas.analisis("licitaciones", codigo).write_text(texto, encoding="utf-8")
+    escribir_json(carpetas.publicados, {"licitaciones/1-1-LE26": {"estado": "aprobado"},
+                                        "licitaciones/2-2-LE26": {"estado": "aprobado"},
+                                        "licitaciones/3-3-LE26": {"estado": "por_revisar"}})
+    comandos = []
+
+    def git(cmd, **kw):
+        comandos.append(cmd[3:])
+        salida = {"branch": "feature/bot-bases\n", "rev-list": "1\n"}.get(cmd[3], "")
+        return subprocess.CompletedProcess(cmd, 0, salida, "")
+
+    res = publicador.publicar(carpetas, cfg, git)
+    assert res == {"publicados": 1, "rechazados": 1}
+    assert (repo / "informes/bases/licitaciones/1-1-LE26.md").exists()
+    assert not (repo / "informes/bases/licitaciones/2-2-LE26.md").exists()
+    pub = leer_json(carpetas.publicados, {})
+    assert pub["licitaciones/1-1-LE26"]["estado"] == "publicado"
+    assert pub["licitaciones/2-2-LE26"]["estado"] == "rechazado_seguridad"
+    assert ["push", "-q", "origin", "feature/bot-bases"] in comandos
+    assert all("--force" not in c and "-f" not in c for c in comandos)
+    assert any(c[0] == "commit" and "[skip actions]" in c[-1] for c in comandos)
+
+
+def test_publicador_no_publica_en_otra_rama(carpetas, cfg, tmp_path):
+    cfg = {**cfg, "repo_publicacion": str(tmp_path), "rama_publicacion": "feature/bot-bases"}
+    git = lambda cmd, **kw: subprocess.CompletedProcess(cmd, 0, "feature/api-mercadopublico\n", "")
+    assert publicador.publicar(carpetas, cfg, git)["error"] == "rama"
+
+
+# ------------------------------------------------------------ ordenador
+def test_ordenador(carpetas, cfg, monkeypatch):
+    monkeypatch.setenv("BASES_RUT_EMPRESA", "77.777.777-7")
+    elector.elegir([fila("1-1-LE26", cierre="2026-12-20 10:00:00")], carpetas, {}, AHORA)
+    cat = leer_json(carpetas.catalogo, {})
+    for c in ("2-2-LE26", "3-3-LE26"):
+        cat[c] = {"codigo": c, "fecha_cierre": "2026-12-01 10:00:00"}
+        _lista(carpetas, "licitaciones", c)
+    escribir_json(carpetas.catalogo, cat)
+    _lista(carpetas, "licitaciones", "1-1-LE26")
+    carpetas.analisis("licitaciones", "3-3-LE26").write_text("# análisis", encoding="utf-8")
+    vieja = carpetas.raiz / "vencidas" / "9-9-LE26"
+    vieja.mkdir()
+    (vieja / "movida").write_text((AHORA - timedelta(days=40)).isoformat())
+
+    res = ordenador.ordenar(carpetas, cfg, "Oferta enviada 2-2-LE26", lambda c: ["77777777-7"], AHORA)
+    assert res == {"postuladas": 1, "ganadas": 1, "perdidas": 0, "vencidas": 1, "borradas": 1}
+    assert (carpetas.raiz / "ganadas" / "2-2-LE26").exists()
+    assert (carpetas.raiz / "vencidas" / "3-3-LE26" / "analisis.md").exists()
+    assert (carpetas.agente("licitaciones", 1) / "1-1-LE26").exists()  # sigue abierta
+    assert not vieja.exists()
+
+
+# ------------------------------------------------------------ vigilante
+def test_vigilante_reinicia_solo_al_pegado(carpetas, cfg):
+    def latido(nombre, estado, latido_min, avance_min):
+        escribir_json(carpetas.latidos / f"{nombre}.json", {
+            "pid": 1, "estado": estado,
+            "latido": (AHORA - timedelta(minutes=latido_min)).isoformat(),
+            "avance": (AHORA - timedelta(minutes=avance_min)).isoformat()})
+
+    latido("descargador-licitaciones-1", "bajando 1-1-LE26", 20, 20)       # pegado
+    latido("descargador-licitaciones-2", "bajando 2-2-LE26", 5, 5)         # sano
+    latido("descargador-compras_agiles-1", "sin trabajo", 3, 300)          # esperando, late
+    latido("analista-1", "esperando 16 min a que haya carpetas", 25, 25)   # aún en su espera inicial
+    latido("analista-2", "sin carpetas por analizar", 40, 300)             # dejó de latir
+    reiniciados = []
+    vigilante.vigilar(carpetas, cfg, lambda nombre, pid: reiniciados.append(nombre), AHORA)
+    assert reiniciados == ["analista-2", "descargador-licitaciones-1"]
+
+
+def test_topes_de_claude_menores_que_el_vigilante(cfg):
+    plazo = cfg["vigilante_sin_avance_min"] * 60
+    assert cfg["timeout_descargador_s"] < plazo and cfg["timeout_analista_s"] < plazo
+    assert cfg["descargadores"]["licitaciones"] <= cfg["maximo_por_equipo"] <= 3

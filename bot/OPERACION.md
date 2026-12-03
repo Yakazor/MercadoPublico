@@ -1,0 +1,67 @@
+# Bot de bases: cómo se instala y se opera
+
+Etapa 1 (descargar y analizar) construida según `bot/PROMPT_CONSTRUCCION.md`. La cotización (etapa 2) no está.
+
+## Piezas
+
+| Pieza | Quién | Cuándo | Código |
+|---|---|---|---|
+| Elector: arma `listado_licitaciones.json` y `listado_compras_agiles.json` (de la más nueva a la más antigua) | Python | cada 30 min | `src/radar/bases/elector.py` |
+| Descargadores (equipos de licitaciones y de Compras Ágiles, máx. 3 + 3) | Python + Claude Haiku en Chrome | sin parar | `trabajadores.py`, `bot/agentes/descargador_*.md` |
+| Extractor: `texto.txt` (pdftotext, Word, Excel, OCR opcional, sin repetidos) | Python | al terminar cada descarga | `extractor.py` |
+| Analistas | Python + Claude Sonnet (sin Chrome) | sin parar, parten 15–20 min después | `trabajadores.py`, `bot/agentes/analista.md` |
+| Director: aprueba o devuelve análisis, escribe `DIRECTOR.md` | Claude Opus, solo lectura | cada 2 h | `director.py`, `bot/agentes/director.md` |
+| Publicador: único que sube a GitHub, revisa datos sensibles | Python | cada 30 min | `publicador.py` |
+| Ordenador: cerradas → postuladas / ganadas / perdidas / vencidas | Python (+ API para adjudicación) | diario 6:30 | `ordenador.py` |
+| Vigilante: reinicia al que no avanza en 15 min | Python | cada 5 min | `vigilante.py` |
+
+Python lleva toda la cuenta (toma atómica, carpetas, marcas `listo`, registro, `ESTADO.md`). Claude solo navega
+(descargador) o lee y escribe (analista, director). Todo se comunica por `RadarBases\` (ver `carpetas.py`).
+Punto de entrada: `python scripts/bot_bases.py <orden>` (ver el docstring del script).
+
+## Instalar (lo haces tú, una vez)
+
+1. **CLI de Claude** con su propio instalador (el de la app de escritorio cambia de ruta en cada versión):
+   `irm https://claude.ai/install.ps1 | iex`. Cierra y abre PowerShell y revisa `claude --version`.
+   Inicia sesión (`claude`, luego `/login`) con la cuenta que va a pagar el bot.
+2. **Dependencias de Python** en el `.venv` del repositorio: `.venv\Scripts\python.exe -m pip install -r requirements.txt`.
+3. **Opcional, OCR:** `winget install --id UB-Mannheim.TesseractOCR` y `pip install ocrmypdf` (sin esto, los
+   PDF escaneados quedan anotados en el análisis como «no leídos»).
+4. **Repositorio de publicación** (para que el publicador no choque con tu trabajo): un clon o worktree en
+   `bases.repo_publicacion` (por defecto `~\Proyectos\Radar-bot`) con la rama `feature/bot-bases`.
+5. **Perfiles de Chrome:** uno por descargador, cada uno con la extensión Claude en Chrome conectada y su
+   carpeta de descargas apuntando a la que muestra `python scripts/bot_bases.py crear`. Pon el nombre de cada
+   navegador en `config.yaml` → `bases.navegadores`. No uses tu Chrome personal.
+6. **El PC:** enchufado, «Suspender: nunca», sesión de Windows abierta.
+
+## Primera prueba (antes de dejarlo solo)
+
+```powershell
+.venv\Scripts\python.exe scripts\bot_bases.py elegir
+.venv\Scripts\python.exe scripts\bot_bases.py descargar --equipo licitaciones --agente 1 --una
+.venv\Scripts\python.exe scripts\bot_bases.py analizar --agente 1 --una
+.venv\Scripts\python.exe scripts\bot_bases.py estado
+```
+
+Revisa la carpeta bajada, su `texto.txt` y el análisis en `RadarBases\analisis\`. Repite con una Compra Ágil
+(`--equipo compras_agiles`). Si todo está bien: `powershell -ExecutionPolicy Bypass -File bot\windows\instalar_tareas.ps1`
+crea las tareas (1 + 1 descargadores y 1 analista, según `config.yaml`). Déjalo unas horas, mira `registro.log`
+y recién entonces sube de a uno hasta 3 + 3 + 2 (cambia `bases.descargadores` / `bases.analistas` y vuelve a
+correr el instalador).
+
+## Operar
+
+- **Lo primero al volver:** `RadarBases\ESTADO.md` y `RadarBases\DIRECTOR.md`.
+- **Detener todo ya:** crea el archivo `RadarBases\DETENER` (con el motivo adentro). Los descargadores paran
+  solos al ver un captcha y lo crean ellos. Para seguir: revisa y borra el archivo.
+- **Quitar las tareas:** `powershell -ExecutionPolicy Bypass -File bot\windows\instalar_tareas.ps1 -Quitar`.
+- **Ganadas / perdidas:** el ordenador las distingue si pones `BASES_RUT_EMPRESA=...` en `.env` (nunca en el
+  repositorio). Sin eso, quedan en `postuladas\` y se anota. Las Compras Ágiles se revisan a mano.
+- **OneDrive:** la carpeta está en el escritorio sincronizado. Si da problemas (archivos bloqueados, espacio),
+  pausa la sincronización de `RadarBases` o mueve la carpeta y cambia `bases.carpeta`.
+
+## Sin verificar (revisar en la primera prueba)
+
+- Que `claude -p --chrome` lance Claude en Chrome desde el Programador de tareas (sesión interactiva).
+- Que con varios navegadores conectados, el descargador use el suyo (`select_browser`).
+- Que la API v1 traiga `Items.Listado[].Adjudicacion.RutProveedor` en las adjudicadas (ordenador).

@@ -139,6 +139,24 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-03 — Bot de bases, etapa 1 construida (rama `feature/bot-bases`, sin PR aún)
+
+- Pedido: «lee la carpeta bot y aplícala» (`bot/PROMPT_CONSTRUCCION.md`). Construido en el PC (DESKTOP-48737IG),
+  clon `Proyectos\MercadoPublico` (ya igual a GitHub; la rama local vieja quedó como `respaldo/plan-local`).
+- `src/radar/bases/` (carpetas y toma atómica, elector, extractor, descargador y analista, director, publicador,
+  ordenador, vigilante, ESTADO.md), `scripts/bot_bases.py`, prompts en `bot/agentes/`, tareas de Windows en
+  `bot/windows/`, sección `bases` en config.yaml. Guía: `bot/OPERACION.md`.
+- Python lleva la cuenta; Claude solo navega (Haiku), lee (Sonnet) o aprueba (Opus, solo lectura; Python aplica
+  sus decisiones). Publicador único con revisión de RUT, correos, teléfonos, cuentas y domicilios; nunca `--force`.
+- Probado con datos reales: `elegir` (313 licitaciones y 112 Compras Ágiles en listado) y `extraer` sobre los 11
+  archivos de 1072229-51-L126 (10 leídos, el certificado escaneado detectado; 84 → 69 KB sin repetidos).
+  34 pruebas nuevas; 611 OK con `PYTHONUTF8=1` (sin eso, `test_evaluacion` falla solo en Windows por
+  `read_text()` sin encoding: es anterior a esta rama).
+- **Falta (la usuaria):** instalar el CLI `claude`, perfiles de Chrome por descargador, clon de publicación;
+  luego la prueba con una licitación y una Compra Ágil, y recién después `instalar_tareas.ps1` con 1 + 1.
+- Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
+  campo de adjudicación de la API (ver `bot/OPERACION.md`).
+
 ### 2026-12-02 — Bases en el PC: primera prueba con una licitación (rama `feature/bases-pc`)
 
 - PC de la usuaria (DESKTOP-48737IG): Git 2.55 y Python 3.12 instalados; Claude en Chrome conectado. El clon

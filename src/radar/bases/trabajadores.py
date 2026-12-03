@@ -1,0 +1,243 @@
+"""Descargadores (Haiku + Chrome) y analistas (Sonnet). Cada uno corre en su propio proceso.
+
+Python lleva la cuenta (toma atómica, carpetas, extracción, marcas, registro); Claude solo navega
+(descargador) o lee y escribe el análisis (analista)."""
+from __future__ import annotations
+
+import random
+import time
+from pathlib import Path
+
+from . import claude_cli
+from .carpetas import (EQUIPOS, Carpetas, ahora, bloqueo, borrar_con_reintentos, escribir_json, leer_json,
+                       mover_con_reintentos)
+from .estado import escribir_estado
+from .extractor import FICHA, extraer_carpeta
+
+ESTADOS_OK = ("ok", "sin_adjuntos")
+
+
+def _nombre(rol: str, equipo: str | None, n: int) -> str:
+    return f"{rol}-{equipo}-{n}" if equipo else f"{rol}-{n}"
+
+
+# ---------------------------------------------------------------- descargador
+def siguiente_libre(carpetas: Carpetas, equipo: str, quien: str) -> dict | None:
+    """La primera del listado (la más nueva) que nadie tomó ni bajó; la toma de forma atómica."""
+    listado = leer_json(carpetas.listado(equipo), {}).get("pendientes", [])
+    bajadas = carpetas.carpetas_de(equipo)
+    for fila in listado:
+        codigo = fila["codigo"]
+        if codigo in bajadas:
+            continue
+        if carpetas.tomar(carpetas.tomadas(equipo), codigo, quien):
+            return fila
+    return None
+
+
+def _archivos(carpeta: Path) -> dict[str, float]:
+    return {p.name: p.stat().st_mtime for p in carpeta.iterdir() if p.is_file()} if carpeta.exists() else {}
+
+
+def esperar_descargas(carpeta: Path, tope_s: float, dormir=time.sleep) -> bool:
+    """Espera a que no queden .crdownload / .tmp (Chrome aún bajando)."""
+    fin = time.monotonic() + tope_s
+    while True:
+        pendientes = [p for p in carpeta.glob("*") if p.suffix.lower() in (".crdownload", ".tmp", ".partial")]
+        if not pendientes:
+            return True
+        if time.monotonic() > fin:
+            return False
+        dormir(2)
+
+
+def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict, ejecutar=claude_cli.ejecutar,
+                  dormir=time.sleep) -> str:
+    """Baja una licitación o Compra Ágil ya tomada. Devuelve el estado final."""
+    quien = _nombre("descargador", equipo, n)
+    codigo = fila["codigo"]
+    destino = carpetas.agente(equipo, n) / codigo
+    descargas = carpetas.descargas(equipo, n)
+    descargas.mkdir(parents=True, exist_ok=True)
+    destino.mkdir(parents=True, exist_ok=True)
+    antes = _archivos(descargas)
+    navegadores = cfg.get("navegadores", {}).get(equipo, [])
+    navegador = navegadores[n - 1] if len(navegadores) >= n else ""
+    pausa = cfg.get("pausa_archivos_s", [1, 10])
+    prompt = claude_cli.plantilla(
+        f"descargador_{equipo}", codigo=codigo, url=fila["url"], descargas=descargas,
+        navegador=navegador or "el que esté conectado", pausa_min=pausa[0], pausa_max=pausa[1],
+    )
+    inicio = time.monotonic()
+    try:
+        salida = ejecutar(cfg.get("claude_cli", "claude"), prompt, cfg["modelos"]["descargador"], chrome=True,
+                          herramientas=["mcp__claude-in-chrome"],
+                          timeout_s=cfg.get("timeout_descargador_s", 720))
+        resultado = claude_cli.bloque_json(salida, "RESULTADO") or {"estado": "error", "nota": "sin RESULTADO"}
+    except claude_cli.ErrorClaude as e:
+        salida, resultado = "", {"estado": "error", "nota": str(e)}
+    estado = resultado.get("estado", "error")
+
+    if estado == "captcha":
+        carpetas.detener_todo(f"captcha en {codigo} ({quien})")
+        carpetas.anotar(quien, f"{codigo}: CAPTCHA. Todos detenidos hasta que la usuaria lo revise.", "ERROR")
+    if estado not in ESTADOS_OK:
+        borrar_con_reintentos(destino)
+        carpetas.liberar(carpetas.tomadas(equipo), codigo)
+        if estado != "captcha":
+            carpetas.anotar(quien, f"{codigo}: {estado} — {resultado.get('nota', '')}"[:400], "ERROR")
+        return estado
+
+    if not esperar_descargas(descargas, cfg.get("espera_descargas_s", 180), dormir):
+        carpetas.anotar(quien, f"{codigo}: quedaron descargas a medias (.crdownload); se mueve lo completo", "AVISO")
+    despues = _archivos(descargas)
+    nuevos = [nombre for nombre, mtime in despues.items()
+              if (nombre not in antes or antes[nombre] != mtime)
+              and not nombre.lower().endswith((".crdownload", ".tmp", ".partial"))]
+    for nombre in nuevos:
+        mover_con_reintentos(descargas / nombre, destino / nombre)
+    ficha = claude_cli.bloque_texto(salida, "FICHA")
+    if ficha:
+        (destino / FICHA).write_text(ficha + "\n", encoding="utf-8")
+    texto = extraer_carpeta(destino, cfg.get("pdftotext", "pdftotext"), cfg.get("ocrmypdf", "ocrmypdf"))
+    duracion = round(time.monotonic() - inicio)
+    escribir_json(destino / "resultado.json", {
+        **resultado, "codigo": codigo, "agente": quien, "archivos": nuevos, "extraccion": texto,
+        "duracion_s": duracion, "terminado": ahora().isoformat(),
+    })
+    (destino / "listo").write_text(ahora().isoformat(), encoding="utf-8")
+    carpetas.liberar(carpetas.tomadas(equipo), codigo)
+    esperados = resultado.get("archivos")
+    aviso = f" (Claude informó {esperados})" if isinstance(esperados, int) and esperados != len(nuevos) else ""
+    carpetas.anotar(quien, f"{codigo}: {len(nuevos)} archivos{aviso}, {len(texto['escaneados'])} escaneados, {duracion} s")
+    return estado
+
+
+def bucle_descargador(carpetas: Carpetas, cfg: dict, equipo: str, n: int, vueltas: int | None = None,
+                      ejecutar=claude_cli.ejecutar, dormir=time.sleep) -> None:
+    quien = _nombre("descargador", equipo, n)
+    carpetas.anotar(quien, "inicio")
+    hechas = 0
+    while vueltas is None or hechas < vueltas:
+        hechas += 1
+        if carpetas.detenido():
+            carpetas.latir(quien, "detenido (DETENER)", avance=False)
+            dormir(60)
+            continue
+        liberadas = carpetas.liberar_vencidas(equipo, cfg.get("toma_vencida_min", 60))
+        for codigo in liberadas:
+            carpetas.anotar(quien, f"{codigo}: toma vencida, vuelve a quedar libre", "AVISO")
+        fila = siguiente_libre(carpetas, equipo, quien)
+        if not fila:
+            carpetas.latir(quien, "sin trabajo", avance=False)
+            dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
+            continue
+        carpetas.latir(quien, f"bajando {fila['codigo']}")
+        estado = descargar_una(carpetas, cfg, equipo, n, fila, ejecutar, dormir)
+        carpetas.latir(quien, f"{fila['codigo']}: {estado}")
+        escribir_estado(carpetas)
+        a, b = cfg.get("pausa_licitaciones_s", [20, 60])
+        dormir(random.uniform(a, b) if estado in ESTADOS_OK else 60)
+
+
+# ---------------------------------------------------------------- analista
+def _fecha_pub(catalogo: dict, codigo: str) -> str:
+    return str(catalogo.get(codigo, {}).get("fecha_publicacion") or "")
+
+
+def candidatas(carpetas: Carpetas) -> dict[str, list[str]]:
+    """Por equipo: carpetas «listo» sin análisis, o devueltas por el director; de la más nueva a la más antigua."""
+    catalogo = leer_json(carpetas.catalogo, {})
+    publicados = leer_json(carpetas.publicados, {})
+    res = {}
+    for equipo in EQUIPOS:
+        cods = [c for c in carpetas.listas(equipo)
+                if not carpetas.analisis(equipo, c).exists()
+                or publicados.get(f"{equipo}/{c}", {}).get("estado") == "devuelto"]
+        res[equipo] = sorted(cods, key=lambda c: _fecha_pub(catalogo, c), reverse=True)
+    return res
+
+
+def siguiente_analisis(carpetas: Carpetas, quien: str, ultimo_equipo: str | None) -> tuple[str, str] | None:
+    """Alterna entre licitaciones y Compras Ágiles para que ninguna se atrase."""
+    cands = candidatas(carpetas)
+    orden = list(EQUIPOS)
+    if ultimo_equipo in orden:
+        orden.remove(ultimo_equipo)
+        orden.append(ultimo_equipo)
+    for equipo in orden:
+        for codigo in cands[equipo]:
+            if carpetas.tomar(carpetas.analisis_tomadas, codigo, quien):
+                return equipo, codigo
+    return None
+
+
+def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empresa: str, ejemplo: str,
+                 n: int = 1, ejecutar=claude_cli.ejecutar) -> bool:
+    quien = _nombre("analista", None, n)
+    carpeta = carpetas.listas(equipo)[codigo]
+    clave = f"{equipo}/{codigo}"
+    try:
+        texto = (carpeta / "texto.txt").read_text(encoding="utf-8", errors="replace")
+        tope = cfg.get("max_caracteres_analisis", 120000)
+        if len(texto) > tope:
+            texto = texto[:tope] + f"\n\n[Texto cortado: tenía {len(texto)} caracteres; revisar el resto en los archivos]"
+        datos = leer_json(carpetas.catalogo, {}).get(codigo, {"codigo": codigo})
+        nota = leer_json(carpetas.publicados, {}).get(clave, {}).get("nota", "")
+        prompt = claude_cli.plantilla(
+            "analista", codigo=codigo,
+            tipo="Compra Ágil" if equipo == "compras_agiles" else "licitación",
+            datos="\n".join(f"- {k}: {v}" for k, v in datos.items() if v not in (None, "")),
+            empresa=empresa, ejemplo=ejemplo,
+            nota_director=f"El director devolvió el análisis anterior con esta nota: {nota}" if nota else "",
+        ) + f"\n\n<bases>\n{texto}\n</bases>\n"
+        salida = ejecutar(cfg.get("claude_cli", "claude"), prompt, cfg["modelos"]["analista"],
+                          timeout_s=cfg.get("timeout_analista_s", 840))
+        analisis = claude_cli.bloque_texto(salida, "ANALISIS") or salida.strip()
+        if not analisis.lstrip().startswith("#"):
+            raise claude_cli.ErrorClaude("el análisis no tiene el formato esperado (no parte con un título)")
+        destino = carpetas.analisis(equipo, codigo)
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(analisis.strip() + "\n", encoding="utf-8")
+        with bloqueo(carpetas.publicados):
+            pub = leer_json(carpetas.publicados, {})
+            pub[clave] = {"estado": "por_revisar", "analista": quien, "fecha": ahora().isoformat(), "nota": ""}
+            escribir_json(carpetas.publicados, pub)
+        carpetas.anotar(quien, f"{codigo}: análisis listo ({len(analisis)} caracteres)")
+        return True
+    except (OSError, claude_cli.ErrorClaude, KeyError, TimeoutError) as e:
+        carpetas.anotar(quien, f"{codigo}: no se pudo analizar — {e}"[:400], "ERROR")
+        return False
+    finally:
+        carpetas.liberar(carpetas.analisis_tomadas, codigo)
+
+
+def bucle_analista(carpetas: Carpetas, cfg: dict, n: int, raiz_repo: Path, retraso_min: float = 0,
+                   vueltas: int | None = None, ejecutar=claude_cli.ejecutar, dormir=time.sleep) -> None:
+    quien = _nombre("analista", None, n)
+    empresa = (raiz_repo / ".claude" / "EMPRESA.md").read_text(encoding="utf-8")
+    ejemplo = (raiz_repo / "bot" / "ejemplo_1072229-51-L126.md").read_text(encoding="utf-8")
+    carpetas.anotar(quien, f"inicio (parte en {retraso_min} min)")
+    if retraso_min:
+        carpetas.latir(quien, f"esperando {retraso_min} min a que haya carpetas", avance=False)
+        dormir(retraso_min * 60)
+    ultimo = None
+    hechas = 0
+    while vueltas is None or hechas < vueltas:
+        hechas += 1
+        # Tomas de analistas caídos: el análisis toma minutos, no horas.
+        for toma in list(carpetas.analisis_tomadas.glob("*")):
+            if carpetas.edad_toma_min(toma) >= cfg.get("toma_vencida_min", 60):
+                toma.unlink(missing_ok=True)
+        elegida = siguiente_analisis(carpetas, quien, ultimo)
+        if not elegida:
+            carpetas.latir(quien, "sin carpetas por analizar", avance=False)
+            dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
+            continue
+        ultimo, codigo = elegida
+        carpetas.latir(quien, f"analizando {codigo}")
+        ok = analizar_una(carpetas, cfg, ultimo, codigo, empresa, ejemplo, n, ejecutar)
+        carpetas.latir(quien, f"{codigo}: {'listo' if ok else 'error'}")
+        escribir_estado(carpetas)
+        if not ok:
+            dormir(60)
