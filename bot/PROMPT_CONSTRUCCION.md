@@ -22,8 +22,11 @@ Un proceso que corre en este PC por el Programador de tareas de Windows (**8:30,
 noche**; la usuaria quiere dejarlo corriendo) y en cada corrida:
 
 1. **Elegir** (Python, sin Claude): de la rama `datos` (`licitaciones.json`, `items.json`) y de
-   `informes/evaluacion/README.md`, hasta 5 licitaciones abiertas de los rubros de la empresa, con 3 o más días
-   para el cierre y sin carpeta todavía. Licitaciones (no Compra Ágil: su ficha da 403 a programas).
+   `informes/evaluacion/README.md`, las mejores licitaciones abiertas de los rubros de la empresa, con 3 o más
+   días para el cierre y sin carpeta todavía. Licitaciones (no Compra Ágil: su ficha da 403 a programas).
+   **Cantidad por corrida configurable** (`bases.max_por_corrida` en `config.yaml`). La descarga no usa la cuenta
+   de la usuaria (no se inicia sesión), así que se quieren **más de 5**: partir en 15 y subir de a poco (20, 30…)
+   mientras ninguna corrida encuentre captcha; si aparece, volver al valor anterior y anotarlo en el registro.
 2. **Descargar** (Claude **Haiku** + Claude en Chrome): ficha → URL del `onclick` de «Ver adjuntos» en la misma
    pestaña → botón «Ver» de cada fila, con pausa al azar de 1 a 10 s → mover lo nuevo de Descargas a
    `C:\RadarBases\en_curso\<AAAA-MM-DD>\<código>\`.
@@ -54,6 +57,16 @@ noche**; la usuaria quiere dejarlo corriendo) y en cada corrida:
   de productos (Haiku).
 - No volver a cotizar un producto ya cotizado ese día: caché por búsqueda.
 - Medir: anota en el registro el costo de cada corrida y el promedio por licitación.
+
+## Límites al correr
+- **Una sola corrida a la vez** (usar un archivo de bloqueo): el Chrome y la carpeta Descargas son uno solo, y
+  dos corridas juntas mezclan archivos. Descargar y cotizar, siempre de a uno; leer bases con Sonnet sí puede ir
+  en paralelo, porque no usa Chrome.
+- El riesgo de muchas descargas es para la **conexión** (captcha o bloqueo temporal de la IP), no para la cuenta.
+  Mantener pausas al azar de 1 a 10 s entre archivos y de 20 a 60 s entre licitaciones.
+- API de Mercado Público: llamadas de a una y con tope diario (ver `CLAUDE.md`).
+- Todos los agentes gastan la misma cuota del plan de Claude: si una corrida se corta por límite, la siguiente
+  retoma lo pendiente sin repetir lo hecho.
 
 ## Reglas que no se negocian
 - **Captcha visible: no resolverlo, no eludirlo, no OCR sobre él.** Detenerse, registrar y avisar. Nada de
