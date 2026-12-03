@@ -96,6 +96,15 @@ link`, y Python calcula margen y «¿Postular? SÍ / NO» con `src/radar/evaluac
   bancarios. Revisar con una búsqueda antes de cada commit.
 - (Etapa 2) En las tiendas no comprar, no agregar al carro y no iniciar sesión: solo leer precios.
 
+## Antes de dejarlo corriendo solo (noches y fin de semana largo)
+- Corre **en este PC**, no en una sesión en la nube (desde servidores Mercado Público bloquea las descargas y no
+  hay acceso al Chrome del PC). Si se usa la cuenta de Claude de la empresa, iniciar sesión con ella en Claude Code
+  **y en la extensión Claude en Chrome de cada perfil**.
+- Revisar con la usuaria: PC enchufado, «Suspender: nunca», Chrome abierto, sesión de Windows abierta.
+- Primera noche: 1 descargador + Sonnet. Subir a 2 y 3 solo si el registro no muestra captcha.
+- Dejar en `RadarBases\ESTADO.md` (se actualiza en cada licitación): cuántas bajadas, cuántas analizadas,
+  errores, si está detenido y por qué. Es lo primero que se revisa al volver.
+
 ## Cómo entregar
 - Instalar lo que falta (ver `bot/INVESTIGACION_PC.md`, sección 1) guiando a la usuaria paso a paso. Verificar
   primero que `claude -p` pueda usar Claude en Chrome desde una tarea programada.
