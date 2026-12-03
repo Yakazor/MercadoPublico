@@ -126,7 +126,7 @@ tareas; si no, cada corrida debe abrir una sesión con Chrome disponible.
 
 ## 7. Lo que quedó de la prueba (antes de pasar a modo investigación)
 
-- `C:\RadarBases\` con `en_curso\2026-12-02\1072229-51-L126\` (11 archivos + `analisis.md`), `postuladas\`,
+- `%USERPROFILE%\OneDrive\Desktop\RadarBases\` con `en_curso\2026-12-02\1072229-51-L126\` (11 archivos + `analisis.md`), `postuladas\`,
   `ganadas\`, `perdidas\` y `vencidas\` (vacías).
 - Rama `feature/bases-pc`: `informes/bases/1072229-51-L126.md` y una entrada en `.claude/AVANCES.md`. No hay PR.
   Se puede borrar o dejar como base para el constructor.
