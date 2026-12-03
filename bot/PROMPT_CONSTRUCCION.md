@@ -1,7 +1,7 @@
 # Prompt para el agente que construye el bot de bases y precios
 
 Copiar desde la línea siguiente y pegarlo en una sesión de Claude Code abierta **en el PC de la usuaria**
-(DESKTOP-48737IG), en la carpeta `C:\Users\Yerko Yaksic\Proyectos\Radar`, con Claude en Chrome conectado.
+(DESKTOP-48737IG), en la carpeta `%USERPROFILE%\Proyectos\Radar`, con Claude en Chrome conectado.
 
 ---
 

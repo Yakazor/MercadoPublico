@@ -28,7 +28,7 @@ Probado con 1072229-51-L126 (11 de 11 archivos):
    juntos). **No se usa, no se resuelve y no se intenta eludir, tampoco con OCR.** El sistema de permisos de
    Claude además bloquea inspeccionar el código del captcha.
 4. El botón **«Ver» de cada fila** (`input` con nombre «Ver Anexo») **descarga el archivo directo** a
-   `C:\Users\Yerko Yaksic\Downloads`, sin captcha. Se hizo con pausas al azar de 1 a 10 s.
+   `%USERPROFILE%\Downloads`, sin captcha. Se hizo con pausas al azar de 1 a 10 s.
 5. Los nombres llegan con `_` en vez de espacios (`ANEXO_N_6_OFERTA_ECONOMICA_...DOCX`). Para moverlos, comparar
    la carpeta Descargas antes y después (por fecha de modificación); esperar a que no queden `.crdownload`.
 6. Si algún día «Ver» pide captcha: detenerse, registrar y avisar (regla de la usuaria).
