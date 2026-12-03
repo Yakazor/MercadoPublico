@@ -7,7 +7,8 @@ salvo que algo falle; usa `find`, `read_page` (filtro interactivo) y `javascript
   responde `estado: "captcha"`.
 - No inicies sesión, no completes formularios, no uses «Descargar seleccionados» (es el que tiene captcha).
 - No cambies la configuración de Chrome ni abras otros sitios.
-- Usa el navegador **$navegador** (si hay varios conectados, elígelo con `select_browser`; nunca otro).
+- Usa **solo** el navegador **$navegador**: antes de todo, elígelo con `select_browser` (es su deviceId; mira
+  `list_connected_browsers`). Si no está conectado, no uses otro: responde `estado: "error"` con esa nota.
   Trabaja en una pestaña nueva y ciérrala al final.
 
 ## Pasos

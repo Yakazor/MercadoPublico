@@ -102,13 +102,28 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
             carpetas.anotar(quien, f"{codigo}: {estado} — {resultado.get('nota', '')}"[:400], "ERROR")
         return estado
 
+    def nuevos_ahora() -> list[str]:
+        return [nombre for nombre, mtime in _archivos(descargas).items()
+                if (nombre not in antes or antes[nombre] != mtime)
+                and not nombre.lower().endswith((".crdownload", ".tmp", ".partial"))]
+
+    esperados = resultado.get("archivos")
+    # Chrome puede tardar unos segundos en crear el archivo después del último clic.
+    for _ in range(10):
+        if not (isinstance(esperados, int) and esperados > 0) or nuevos_ahora():
+            break
+        dormir(2)
     if not esperar_descargas(descargas, cfg.get("espera_descargas_s", 180), dormir):
         carpetas.anotar(quien, f"{codigo}: quedaron descargas a medias (.crdownload); se mueve lo completo", "AVISO")
+    nuevos = nuevos_ahora()
+    if isinstance(esperados, int) and esperados > 0 and not nuevos:
+        # Claude pulsó «Ver» pero no llegó nada a la carpeta de este agente: otro navegador, descargas
+        # bloqueadas por Chrome («descargar varios archivos») o carpeta mal configurada. Vuelve a la cola.
+        carpetas.liberar(carpetas.tomadas(equipo), codigo)
+        carpetas.anotar(quien, f"{codigo}: Claude pulsó {esperados} «Ver» pero no llegó ningún archivo a {descargas} "
+                               "(¿otro navegador, descargas bloqueadas o carpeta del perfil mal puesta?)", "ERROR")
+        return "sin_archivos"
     destino.mkdir(parents=True, exist_ok=True)
-    despues = _archivos(descargas)
-    nuevos = [nombre for nombre, mtime in despues.items()
-              if (nombre not in antes or antes[nombre] != mtime)
-              and not nombre.lower().endswith((".crdownload", ".tmp", ".partial"))]
     for nombre in nuevos:
         mover_con_reintentos(descargas / nombre, destino / nombre)
     ficha = claude_cli.bloque_texto(salida, "FICHA")
@@ -122,7 +137,6 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
     })
     (destino / "listo").write_text(ahora().isoformat(), encoding="utf-8")
     carpetas.liberar(carpetas.tomadas(equipo), codigo)
-    esperados = resultado.get("archivos")
     aviso = f" (Claude informó {esperados})" if isinstance(esperados, int) and esperados != len(nuevos) else ""
     carpetas.anotar(quien, f"{codigo}: {len(nuevos)} archivos{aviso}, {len(texto['escaneados'])} escaneados, {duracion} s")
     return estado

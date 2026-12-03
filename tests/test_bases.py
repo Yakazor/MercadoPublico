@@ -18,7 +18,8 @@ AHORA = datetime(2026, 12, 3, 10, 0, 0)
 @pytest.fixture
 def cfg():
     c = dict(cargar_config()["bases"])
-    c.update(pausa_licitaciones_s=[0, 0], espera_descargas_s=1, pdftotext="pdftotext-falso", ocrmypdf="no-existe")
+    c.update(pausa_licitaciones_s=[0, 0], espera_descargas_s=1, pdftotext="pdftotext-falso", ocrmypdf="no-existe",
+             carpetas_descargas={}, navegadores={})  # sin rutas ni navegadores reales del PC
     return c
 
 
@@ -443,3 +444,13 @@ def test_entorno_limpio_quita_sesion_y_suma_path(monkeypatch):
     env = claude_cli.entorno_limpio({"CLAUDECODE": "1", "CLAUDE_CODE_CHILD_SESSION": "1", "CLAUDE_CONFIG_DIR": "c",
                                      "CLAUDE_CODE_OAUTH_TOKEN": "t", "Path": r"C:\ya", "OTRA": "x"})
     assert env == {"CLAUDE_CONFIG_DIR": "c", "CLAUDE_CODE_OAUTH_TOKEN": "t", "Path": r"C:\ya" + __import__("os").pathsep + r"C:\poppler\bin", "OTRA": "x"}
+
+
+def test_claude_dice_que_bajo_pero_no_llega_nada(carpetas, cfg):
+    _preparar_listado(carpetas, "1-1-LE26")
+    f = trabajadores.siguiente_libre(carpetas, "licitaciones", "d1")
+    ejecutar = lambda *a, **k: 'RESULTADO: {"estado": "ok", "archivos": 5}'  # pulsó «Ver», pero en otro navegador
+    assert trabajadores.descargar_una(carpetas, cfg, "licitaciones", 1, f, ejecutar, dormir=lambda s: None) == "sin_archivos"
+    assert not (carpetas.agente("licitaciones", 1) / "1-1-LE26").exists()
+    assert trabajadores.siguiente_libre(carpetas, "licitaciones", "d2")["codigo"] == "1-1-LE26"  # vuelve a la cola
+    assert "no llegó ningún archivo" in carpetas.registro.read_text(encoding="utf-8")

@@ -167,6 +167,10 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
     rehízo leyendo las 34 páginas escaneadas como imagen (79 s): monto $51,4 M, garantía 5 %, sin experiencia
     exigida, entrega al 31-12 → 🟡. El bot relee el PATH de Windows en cada llamada (`path_de_windows`).
   - Falta: perfiles de Chrome propios para el bot y `claude setup-token` (la sesión del CLI vence el 01-01-2027).
+- **Perfiles propios (02-12, 22:45):** «Bot compras 1» (perfil 2, deviceId 83aa0e37…) bajó 1479-190-COT26 bien a su
+  carpeta. La licitación 425-88-LE26 (agente con deviceId 17c40c39…, que debería ser «Bot licitaciones 1») no dejó
+  ningún archivo: la usuaria vio actividad en su Chrome personal. Mapa de navegadores sin confirmar para ese perfil.
+  Ahora, si Claude pulsa «Ver» y no llega nada, queda como error y vuelve a la cola (`sin_archivos`).
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).
 

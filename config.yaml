@@ -1817,14 +1817,17 @@ bases:
   # Navegador de Claude en Chrome de cada descargador (nombre que muestra list_connected_browsers).
   # Vacío: el que esté conectado. Cada uno debe tener su perfil con la descarga apuntando a
   # <carpeta>\<equipo>\agenteN\_descargas (si no, se mezclan anexos con el mismo nombre).
+  # 03-12-2026: «Bot licitaciones 1» (perfil 3) y «Bot compras 1» (perfil 2). El Chrome personal (bbf4e140…) no se usa.
   navegadores:
-    licitaciones: ["", "", ""]
-    compras_agiles: ["", "", ""]
+    licitaciones: ["17c40c39-26c2-4726-83ea-72db9438c2ff", "", ""]
+    compras_agiles: ["83aa0e37-9884-4c2a-9298-6ec2c6b60293", "", ""]
   # Carpeta de descargas de cada agente si no es la de su perfil (<equipo>/agenteN/_descargas). Vacío = esa.
   # Ej.: «~/Downloads» para usar un Chrome sin cambiarle la configuración (se mueve solo lo que bajó ese agente).
+  # Los perfiles quedaron descargando en estas carpetas (cruzadas respecto del nombre, pero cada una es exclusiva
+  # de un agente). Al sumar agentes, darle a cada uno su carpeta aquí para que no choque con estas.
   carpetas_descargas:
-    licitaciones: ["", "", ""]
-    compras_agiles: ["", "", ""]
+    licitaciones: ["~/OneDrive/Desktop/RadarBases/licitaciones/agente2/_descargas", "", ""]
+    compras_agiles: ["~/OneDrive/Desktop/RadarBases/licitaciones/agente1/_descargas", "", ""]
   pdftotext: "C:/Program Files/Git/mingw64/bin/pdftotext.exe"
   ocrmypdf: "ocrmypdf"                       # opcional; si no está, el PDF escaneado queda anotado
   max_caracteres_analisis: 120000            # texto que se le pasa al analista (se corta con aviso)
