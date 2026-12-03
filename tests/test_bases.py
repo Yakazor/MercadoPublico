@@ -441,5 +441,5 @@ def test_topes_de_claude_menores_que_el_vigilante(cfg):
 def test_entorno_limpio_quita_sesion_y_suma_path(monkeypatch):
     monkeypatch.setattr(claude_cli, "path_de_windows", lambda: [r"C:\poppler\bin", r"C:\ya"])
     env = claude_cli.entorno_limpio({"CLAUDECODE": "1", "CLAUDE_CODE_CHILD_SESSION": "1", "CLAUDE_CONFIG_DIR": "c",
-                                     "Path": r"C:\ya", "OTRA": "x"})
-    assert env == {"CLAUDE_CONFIG_DIR": "c", "Path": r"C:\ya" + __import__("os").pathsep + r"C:\poppler\bin", "OTRA": "x"}
+                                     "CLAUDE_CODE_OAUTH_TOKEN": "t", "Path": r"C:\ya", "OTRA": "x"})
+    assert env == {"CLAUDE_CONFIG_DIR": "c", "CLAUDE_CODE_OAUTH_TOKEN": "t", "Path": r"C:\ya" + __import__("os").pathsep + r"C:\poppler\bin", "OTRA": "x"}

@@ -16,13 +16,16 @@ class ErrorClaude(RuntimeError):
     pass
 
 
+CONSERVAR = {"CLAUDE_CONFIG_DIR", "CLAUDE_CODE_OAUTH_TOKEN"}
+
+
 def entorno_limpio(base: dict | None = None) -> dict:
     """Entorno sin las variables de una sesión de Claude Code que lo lance (CLAUDECODE, CLAUDE_CODE_*…).
     Con ellas, el CLI hijo espera la autenticación de la app y responde «Not logged in».
-    Se conserva CLAUDE_CONFIG_DIR."""
+    Se conservan CLAUDE_CONFIG_DIR y el token de larga duración (CLAUDE_CODE_OAUTH_TOKEN, de `claude setup-token`)."""
     base = dict(os.environ if base is None else base)
     limpio = {k: v for k, v in base.items()
-              if not (k == "CLAUDECODE" or (k.startswith("CLAUDE_") and k != "CLAUDE_CONFIG_DIR"))}
+              if not (k == "CLAUDECODE" or (k.startswith("CLAUDE_") and k not in CONSERVAR))}
     clave = next((k for k in limpio if k.upper() == "PATH"), "PATH")
     actuales = [p for p in limpio.get(clave, "").split(os.pathsep) if p]
     faltan = [p for p in path_de_windows() if p.lower() not in {a.lower() for a in actuales}]
