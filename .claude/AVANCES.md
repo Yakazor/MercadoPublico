@@ -173,6 +173,15 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   «local» igual; los anexos quedaron allá). El de «Bot licitaciones 1» es ce96972b… (está en los datos de la
   extensión del perfil 3); con él, 425-88-LE26 bajó 5/5 en 72 s a su carpeta. Siempre elegir por deviceId.
   Ahora, si Claude pulsa «Ver» y no llega nada, queda como error y vuelve a la cola (`sin_archivos`).
+- **En marcha sola desde 02-12 23:05** (tareas en `\RadarBases\` del Programador de tareas): 1 descargador de
+  licitaciones, 1 de Compras Ágiles, 1 analista; elector y publicador cada 30 min, vigilante cada 5, director cada
+  2 h, ordenador diario. `claude -p --chrome` sí funciona desde el Programador de tareas. Publicador: worktree
+  `~/Proyectos/Radar-publicacion`, rama `bot/informes-bases` (la crea en su primer push).
+  - Usa la sesión normal del CLI (vence 01-01-2027): **antes de esa fecha**, `claude setup-token` y guardar el token
+    en la variable de usuario `CLAUDE_CODE_OAUTH_TOKEN` (la primera vez quedó con el texto de ejemplo y daba 401).
+  - Cada perfil del bot necesita permitir descargas automáticas de `[*.]mercadopublico.cl` (sin eso, 1 de 3 anexos).
+  - La usuaria decidió quedarse con 2 perfiles por ahora; para escalar, un perfil por agente (ver `bot/OPERACION.md`).
+  - Detener tareas no cierra sus procesos Python: cerrarlos aparte (o crear `DETENER`).
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).
 
