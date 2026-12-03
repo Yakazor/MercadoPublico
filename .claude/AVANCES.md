@@ -219,6 +219,12 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 - **03-12, 08:30:** vuelta a **1 analista** (pedido de la usuaria; con 3 se agotó el límite de 5 h en ~40 min).
   Tareas analista-2 y analista-3 desactivadas. Director limitado a `director_max_por_vuelta: 10` (los más nuevos
   primero; solo puede aprobar o devolver esos): los 94 por revisar se van revisando de a 10 cada 2 h.
+- **03-12, 08:40 — BOT EN PAUSA (pedido de la usuaria):** llevaba el 50 % del límite de Claude; se retoma de noche,
+  **solo cuando ella lo diga**. Todas las tareas `\RadarBases\` desactivadas, sin procesos y con DETENER («pausa de la
+  usuaria», el reanudador no lo quita). Quedaban 268 licitaciones y 43 Compras Ágiles por bajar (~10,5 h con 1 + 1
+  y ritmo normal; ~5–6 h si se reactiva «Bot licitaciones 2»). **Para retomar:**
+  `powershell -ExecutionPolicy Bypass -File bot\windowseanudar_bot.ps1` (rehace tareas según config.yaml, quita
+  DETENER y arranca); para pausar otra vez, el mismo script con `-Pausar`.
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).
 
