@@ -19,78 +19,92 @@ todo en español (código, comentarios, commits, PR y mensajes).
 
 ## Qué construir (etapa 1: descargar y analizar; la cotización queda para la etapa 2)
 
-Una línea de producción con **7 agentes**: 4 Haiku que descargan y 2 Sonnet que analizan, en paralelo, y 1 **director Opus** que los revisa que
-corre **sin parar** en este PC (arranca con Windows desde el Programador de tareas y se reinicia si se cae).
-Se comunican **solo por carpetas**. Estructura pedida por la usuaria:
+Una línea de producción con **9 agentes** que corre **sin parar** en este PC (arranca con Windows desde el
+Programador de tareas y se reinicia si se cae): **3 Haiku descargan licitaciones**, **3 Haiku descargan Compras
+Ágiles**, **2 Sonnet analizan** y **1 director Opus** supervisa. Se comunican **solo por carpetas**, con
+licitaciones y Compras Ágiles **separadas en carpetas distintas** (pedido de la usuaria):
 
 ```
 %USERPROFILE%\OneDrive\Desktop\RadarBases\    ← en el escritorio de la usuaria (ruta en config.yaml: bases.carpeta)
-  listado.json              ← licitaciones a bajar, en orden (lo arma el elector)
+  listado_licitaciones.json  ← licitaciones a bajar, de la más nueva a la más antigua (lo arma el elector)
+  listado_compras_agiles.json← Compras Ágiles a bajar, de la más nueva a la más antigua
   licitaciones\
-    agente1\<código>\       ← lo que bajó el Haiku 1 (archivos + texto.txt + listo)
+    agente1\<código>\        ← lo que bajó el Haiku 1 de licitaciones (archivos + texto.txt + listo)
     agente2\<código>\
     agente3\<código>\
-    agente4\<código>\
+  compras_agiles\
+    agente1\<código>\        ← lo que bajó el Haiku 1 de Compras Ágiles (archivos + ficha.txt + texto.txt + listo)
+    agente2\<código>\
+    agente3\<código>\
   analisis\
-    <código>.md             ← lo que escribe Sonnet, licitación por licitación
+    licitaciones\<código>.md ← lo que escriben los Sonnet
+    compras_agiles\<código>.md
+  publicados.json            ← qué análisis ya se subieron a GitHub (lo lleva el publicador)
   postuladas\  ganadas\  perdidas\  vencidas\
-  DETENER                   ← si existe, todos paran (captcha, error grave)
-  registro.log
+  DETENER                    ← si existe, todos paran (captcha, error grave)
+  ESTADO.md  DIRECTOR.md  registro.log
 ```
 
-1. **Elector** (Python, sin Claude, cada 30 min): de la rama `datos` (`licitaciones.json`, `items.json`) y de
-   `informes/evaluacion/README.md`, agrega al final de `listado.json` las licitaciones abiertas de los rubros de
-   la empresa, **vigentes**, que no estén ya en el listado; primero las mejores. **Licitaciones y Compras
-   Ágiles** (las dos vienen en `licitaciones.json`; las Compras Ágiles tienen `COT` en el código y su `url` va a
-   `buscador.mercadopublico.cl/ficha?code=…`). Días mínimos para el cierre configurables por tipo: licitaciones
-   3 días; Compras Ágiles 1 día (cierran rápido). Si no hay nuevas, espera la siguiente actualización del radar.
-2. **4 descargadores Haiku, por turnos** (`descargadores: 4` en `config.yaml`): se van turnando el listado —
-   licitación 1 al agente 1, la 2 al agente 2, la 3 al agente 3, la 4 al agente 4— y **el que termina primero toma la siguiente
-   libre**. Para que **nunca dos tomen la misma**, la toma es atómica: el agente crea su carpeta
-   `licitaciones\agenteN\<código>\` solo si el código no está tomado (registro de tomadas con bloqueo de archivo,
-   o creación exclusiva de un archivo `tomadas\<código>`). Cada uno usa **su propio perfil de Chrome** con la
-   extensión conectada, con la carpeta de descargas apuntando a `licitaciones\agenteN\_descargas\` (si
-   compartieran Chrome se mezclarían archivos: muchas licitaciones traen anexos con el mismo nombre).
-   **Antes de todo, verificar que Claude en Chrome maneja 4 navegadores a la vez** (`list_connected_browsers` /
-   `select_browser`); si no se puede, usar 1 descargador sin parar.
-   Por licitación: ficha → URL del `onclick` de «Ver adjuntos» en la misma pestaña → botón «Ver» de cada fila con
-   pausa al azar de 1 a 10 s → espera que no queden `.crdownload` → mueve sus archivos a su carpeta → marca
-   `listo` → pausa de 20 a 60 s → siguiente. Si encuentra captcha: crea `DETENER`, registra y avisa.
-   **Compra Ágil** (probado el 02-12 con 3659-255-COT26): la ficha `buscador.mercadopublico.cl/ficha?code=<código>`
-   carga en Chrome (el 403 es solo para programas) pero se dibuja con JavaScript: esperar ~10 s. Los adjuntos
-   aparecen como links en la fila «Adjuntos» y se descargan con un clic, sin captcha. Guardar también el texto
-   de la ficha (descripción, presupuesto, plazo y dirección de entrega, productos) en `ficha.txt`: muchas
-   Compras Ágiles no traen más que eso.
-3. **Extractor** (Python, sin Claude, lo llama cada descargador al terminar una licitación): `pdftotext -layout` (cp1252), DOCX por
-   XML, OCR con Tesseract/ocrmypdf si el PDF no trae texto; quita párrafos repetidos y texto legal fijo.
-4. **2 analistas Sonnet** (sin Chrome, `analistas: 2` en `config.yaml`, con toma atómica igual que los
-   descargadores para no analizar dos veces la misma): **parten 15 a 20 minutos después que los Haiku**, para que ya haya
-   carpetas llenas y **no pare nunca**. Recorre `licitaciones\agente1..4\` y toma, de a una, cada carpeta
-   marcada `listo` con `texto.txt` y sin `analisis\<código>.md`. Escribe requisitos de admisibilidad, garantías,
-   experiencia, certificados, muestras, plazos y lugar de entrega, criterios con porcentajes, multas, documentos
-   y semáforo verde / amarillo / rojo con el motivo, mirando `.claude/EMPRESA.md`, con el formato de
-   `bot/ejemplo_1072229-51-L126.md`. Lo guarda en `analisis\<código>.md` y sube **solo ese texto** a
-   `informes/bases/<código>.md` (commits agrupados, por ejemplo cada 10, con `[skip actions]`). Si se queda sin
-   carpetas, espera 5 minutos y vuelve a mirar. Por qué 4 + 2 (decisión de la usuaria, 02-12): descargar es lo lento y lo frágil
-   (Chrome se puede caer o colgar); Sonnet no depende de Chrome y sigue trabajando. Con un descargador de sobra,
-   los analistas no se quedan sin carpetas aunque uno caiga. Ajustar con los tiempos reales del registro.
-5. **Ordenador** (Python, una vez al día): cerradas → `postuladas\` (si está en `.claude/POSTULACIONES.md`),
+1. **Elector** (Python, sin Claude, cada 30 min): de la rama `datos` (`licitaciones.json`, `items.json`) arma
+   **dos listados**, uno de licitaciones y otro de Compras Ágiles (las que tienen `COT` en el código; su `url` va
+   a `buscador.mercadopublico.cl/ficha?code=…`), con las **vigentes** de los rubros de la empresa que no estén
+   ya en el listado ni bajadas, **ordenadas de la más nueva a la más antigua** (por `fecha_publicacion`). Las
+   nuevas que lleguen después se ponen **adelante**, para que se bajen primero. Días mínimos para el cierre
+   configurables por tipo: licitaciones 3 días; Compras Ágiles 1 día (cierran rápido).
+2. **6 descargadores Haiku, en dos equipos de 3** (`descargadores: {licitaciones: 3, compras_agiles: 3}` en
+   `config.yaml`). Cada equipo trabaja **solo su listado y su carpeta**. Dentro del equipo se turnan —la 1 al
+   agente 1, la 2 al agente 2, la 3 al agente 3— y **el que termina primero toma la siguiente libre**. Para que
+   **nunca dos tomen la misma**, la toma es atómica (creación exclusiva de un archivo `tomadas\<código>` o
+   registro con bloqueo de archivo). Cada descargador usa **su propio perfil de Chrome** con la extensión
+   conectada y su carpeta de descargas apuntando a `<equipo>\agenteN\_descargas\` (si compartieran Chrome se
+   mezclarían archivos: muchas traen anexos con el mismo nombre). **Antes de todo, verificar cuántos
+   navegadores maneja Claude en Chrome a la vez** (`list_connected_browsers` / `select_browser`); si no llega a
+   6, repartir los que haya entre los dos equipos (mínimo 1 y 1).
+   - **Licitación:** ficha → URL del `onclick` de «Ver adjuntos» en la misma pestaña → botón «Ver» de cada fila
+     con pausa al azar de 1 a 10 s → espera que no queden `.crdownload` → mueve sus archivos a su carpeta →
+     marca `listo` → pausa de 20 a 60 s → siguiente.
+   - **Compra Ágil** (probado el 02-12 con 3659-255-COT26): la ficha `buscador.mercadopublico.cl/ficha?code=<código>`
+     carga en Chrome (el 403 es solo para programas) pero se dibuja con JavaScript: esperar ~10 s. Guardar el
+     texto de la ficha (descripción, presupuesto, plazo y dirección de entrega, productos) en `ficha.txt` y bajar
+     cada link de la fila «Adjuntos» con un clic (sin captcha), con las mismas pausas. Muchas no traen adjuntos:
+     entonces basta con `ficha.txt`.
+   - Si encuentra captcha: crea `DETENER`, registra y avisa.
+3. **Extractor** (Python, sin Claude, lo llama cada descargador al terminar): `pdftotext -layout` (cp1252), DOCX
+   por XML, OCR con Tesseract/ocrmypdf si el PDF no trae texto; quita párrafos repetidos y texto legal fijo.
+4. **2 analistas Sonnet** (sin Chrome, `analistas: 2`, con toma atómica para no analizar dos veces la misma):
+   **parten 15 a 20 minutos después que los Haiku** para que ya haya carpetas llenas y **no paren nunca**.
+   Toman, de la más nueva a la más antigua, cada carpeta marcada `listo` de `licitaciones\` y `compras_agiles\`
+   que no tenga análisis, alternando entre los dos tipos para que ninguno se atrase. Escriben requisitos de
+   admisibilidad, garantías, experiencia, certificados, muestras, plazos y lugar de entrega, criterios con
+   porcentajes, multas, documentos y semáforo verde / amarillo / rojo con el motivo, mirando `.claude/EMPRESA.md`,
+   con el formato de `bot/ejemplo_1072229-51-L126.md` (las Compras Ágiles, más corto: suelen no tener criterios
+   ni garantías). Lo guardan en `analisis\<tipo>\<código>.md`. **No suben nada a GitHub.** Si se quedan sin
+   carpetas, esperan 5 minutos y vuelven a mirar. Si se atrasan mucho (con 6 descargadores es probable), el
+   director puede proponerle a la usuaria un tercer analista.
+5. **Publicador** (Python, sin Claude, cada 30 min, **el único que sube a GitHub**, así no hay choques entre
+   agentes): toma los análisis nuevos que el director ya revisó (marcados en `publicados.json` como
+   `aprobado`), hace una búsqueda de datos sensibles (RUT, correos, teléfonos, direcciones, datos bancarios) y,
+   si está limpio, los copia a `informes/bases/licitaciones/<código>.md` y `informes/bases/compras_agiles/<código>.md`
+   en la rama del bot, y hace **un solo commit y push** con todos (`[skip actions]`). Si el push falla, reintenta
+   en la siguiente vuelta; nunca fuerza (`--force`). Si algo no pasa la revisión, no se sube y lo anota.
+6. **Ordenador** (Python, una vez al día): cerradas → `postuladas\` (si está en `.claude/POSTULACIONES.md`),
    `ganadas\` o `perdidas\` (adjudicación en la API de Mercado Público, respetando sus límites de `CLAUDE.md`) o
    `vencidas\` (cerraron sin postular). Borra las vencidas de más de 30 días; ganadas y perdidas se guardan.
-6. **Director Opus** (`director: claude-opus`, cada 1 a 2 horas, no sin parar): lee `ESTADO.md`, `registro.log` y
-   `listado.json` y revisa que todo quede como corresponde:
-   - Que los 4 descargadores y los 2 analistas avancen; reinicia al que esté pegado (vía el vigilante) y lo anota.
-   - Que ninguna licitación esté repetida, perdida (tomada y nunca terminada) ni en la carpeta equivocada.
-   - Calidad: lee al azar 3 análisis nuevos y los compara con sus archivos; si faltan secciones, el semáforo no se
-     sostiene o hay errores, devuelve esa licitación a los analistas con una nota.
-   - Seguridad: antes de cada push revisa que en `informes/bases/` no haya RUT, domicilios, nombres de personas,
-     correos ni datos bancarios; si los hay, no se sube.
-   - Ritmo: con el registro decide si subir o bajar descargadores (nunca por sobre 4 sin la usuaria) y si
-     apareció captcha (en ese caso todo queda en `DETENER` hasta que la usuaria lo revise).
-   - Escribe un resumen en `RadarBases\DIRECTOR.md` (qué revisó, qué corrigió, qué necesita de la usuaria) y,
-     una vez al día, las mejores oportunidades (semáforo verde o amarillo) arriba de todo.
-   El director **no** descarga, no navega y no cambia las reglas de abajo: supervisa y corrige.
-7. **Registro** en `registro.log`: qué bajó cada descargador, fallas, duración, licitaciones por hora y costo.
+7. **Director Opus** (cada 1 a 2 horas, no sin parar): lee `ESTADO.md`, `registro.log` y los dos listados, y
+   revisa que todo quede como corresponde:
+   - Que los 6 descargadores y los 2 analistas avancen; reinicia al que esté pegado (vía el vigilante).
+   - Que nada esté repetido, perdido (tomado y nunca terminado) ni en la carpeta o el equipo equivocado, y que
+     se esté bajando de lo más nuevo a lo más antiguo.
+   - Calidad: lee los análisis nuevos (o una muestra de al menos 5 si son muchos) y los compara con sus
+     archivos; marca `aprobado` en `publicados.json` los que estén bien y devuelve a los analistas, con una
+     nota, los que tengan secciones faltantes, errores o un semáforo que no se sostiene.
+   - Seguridad: confirma que lo aprobado no tenga RUT, domicilios, nombres de personas, correos ni datos bancarios.
+   - Ritmo: decide si subir o bajar descargadores (nunca por sobre 3 + 3 sin la usuaria); si apareció captcha,
+     todo queda en `DETENER` hasta que la usuaria lo revise.
+   - Escribe `DIRECTOR.md` (qué revisó, qué corrigió, qué necesita de la usuaria) y, una vez al día, las mejores
+     oportunidades (semáforo verde o amarillo) arriba de todo.
+   El director **no** descarga, no navega, no sube a GitHub y no cambia las reglas de abajo: supervisa y aprueba.
+8. **Registro** en `registro.log`: qué bajó cada descargador, fallas, duración, cantidad por hora y costo.
 
 **Etapa 2 (después, no ahora): cotizar.** Haiku + Chrome busca cada línea en todas las tiendas de retail y
 mayoristas que funcionen (ver `bot/INVESTIGACION_PC.md`, sección 4) con extractores JS de `nombre | precio |
@@ -98,8 +112,8 @@ link`, y Python calcula margen y «¿Postular? SÍ / NO» con `src/radar/evaluac
 
 ## Ritmo y límites
 - Los tokens no son el límite en la cuenta que correrá esto: lo son **Mercado Público** (captcha o bloqueo
-  temporal de la IP si ve demasiadas descargas) y el tiempo de Chrome. Con 4 descargadores las descargas
-  desde la misma IP se cuadruplican: **partir con 1 descargador, luego 2, 3 y 4**, mirando el registro.
+  temporal de la IP si ve demasiadas descargas) y el tiempo de Chrome. Con 6 descargadores las descargas
+  desde la misma IP se multiplican por 6: **partir con 1 + 1 (uno por equipo) y subir de a uno hasta 3 + 3**, mirando el registro.
   Al primer captcha, `DETENER` para todos, volver al número anterior y avisar.
 - **Si se cae o se cuelga Chrome** (o la extensión se desconecta): ese descargador libera su licitación (vuelve a
   quedar libre, se borra lo bajado a medias), espera 1 minuto, reabre su perfil de Chrome y sigue. Un vigilante
@@ -127,7 +141,8 @@ link`, y Python calcula margen y «¿Postular? SÍ / NO» con `src/radar/evaluac
   hay acceso al Chrome del PC). Si se usa la cuenta de Claude de la empresa, iniciar sesión con ella en Claude Code
   **y en la extensión Claude en Chrome de cada perfil**.
 - Revisar con la usuaria: PC enchufado, «Suspender: nunca», Chrome abierto, sesión de Windows abierta.
-- Primera noche: 1 descargador + 1 Sonnet. Subir hasta 4 + 2 solo si el registro no muestra captcha.
+- Primera noche: 1 descargador de licitaciones + 1 de Compras Ágiles + 1 Sonnet + el director. Subir hasta
+  3 + 3 + 2 solo si el registro no muestra captcha.
 - Dejar en `RadarBases\ESTADO.md` (se actualiza en cada licitación): cuántas bajadas, cuántas analizadas,
   errores, si está detenido y por qué. Es lo primero que se revisa al volver.
 
@@ -136,7 +151,7 @@ link`, y Python calcula margen y «¿Postular? SÍ / NO» con `src/radar/evaluac
   primero que `claude -p` pueda usar Claude en Chrome desde una tarea programada.
 - Rama nueva desde `feature/api-mercadopublico` (puede partir de `feature/bases-pc`, que tiene la prueba), con
   **pruebas** en `tests/` sin llamar a la API ni a las tiendas (fixtures) y `python -m pytest -q` en verde.
-- Probar primero con **una** licitación (descarga + análisis) y mostrársela a la usuaria; luego 1 descargador
-  sin parar unas horas, y recién después 4 + 2.
+- Probar primero con **una** licitación (descarga + análisis) y mostrársela a la usuaria; luego 1 + 1
+  descargadores sin parar unas horas, y recién después 3 + 3 + 2.
 - Pull request hacia `feature/api-mercadopublico`; actualizar `.claude/AVANCES.md`, commit y push en cada avance.
 - Al terminar, dejar en el PR una lista de qué revisar: otra sesión de Claude hará la revisión.
