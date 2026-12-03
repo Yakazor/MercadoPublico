@@ -17,61 +17,60 @@ todo en español (código, comentarios, commits, PR y mensajes).
 3. Lo que ya existe y debes reutilizar, no duplicar: `src/radar/evaluacion.py` (margen y GO / NO GO),
    `src/radar/presupuesto.py` (packs enteros, mejor opción), `config.yaml` (sección `evaluacion`).
 
-## Qué construir
-Un proceso que corre en este PC por el Programador de tareas de Windows (**8:30, 16:30 y una corrida de
-noche**; la usuaria quiere dejarlo corriendo) y en cada corrida:
+## Qué construir (etapa 1: descargar y analizar; la cotización queda para la etapa 2)
 
-1. **Elegir** (Python, sin Claude): de la rama `datos` (`licitaciones.json`, `items.json`) y de
-   `informes/evaluacion/README.md`, las mejores licitaciones abiertas de los rubros de la empresa, con 3 o más
-   días para el cierre y sin carpeta todavía. Licitaciones (no Compra Ágil: su ficha da 403 a programas).
-   **Cantidad por corrida configurable por horario** (`bases.max_por_corrida` en `config.yaml`). La descarga no
-   usa la cuenta de la usuaria (no se inicia sesión) y **los tokens no son limitación** en la cuenta que correrá
-   esto (sobre todo con Haiku): lo que limita es el tiempo de Chrome (todo va de a uno, con pausas) y no
-   gatillar captchas. Valores iniciales: **mañana y tarde 15** (~1,5 h, para no ocupar Chrome mientras la usuaria
-   lo usa) y **noche 40, subiendo de a poco hasta 60–80** (corrida de ~8 h) mientras ninguna encuentre captcha;
-   si aparece, volver al valor anterior y anotarlo en el registro. Si se acaban las licitaciones nuevas, cotizar
-   las que quedaron con precios incompletos.
-2. **Descargar** (Claude **Haiku** + Claude en Chrome): ficha → URL del `onclick` de «Ver adjuntos» en la misma
-   pestaña → botón «Ver» de cada fila, con pausa al azar de 1 a 10 s → mover lo nuevo de Descargas a
-   `C:\RadarBases\en_curso\<AAAA-MM-DD>\<código>\`.
-3. **Extraer texto** (Python): `pdftotext -layout` (cp1252), DOCX por XML, OCR con Tesseract/ocrmypdf si el PDF
-   no trae texto. Quitar párrafos repetidos y texto legal fijo antes de dárselo a Claude.
-4. **Analizar** (Claude **Sonnet**, solo con el texto limpio): requisitos de admisibilidad, garantías,
-   experiencia, certificados, muestras, plazos y lugar de entrega, criterios con porcentajes, multas, documentos
-   y semáforo verde / amarillo / rojo con el motivo, mirando `.claude/EMPRESA.md`. Mismo formato del ejemplo.
-5. **Cotizar** (Claude **Haiku** + Chrome): por cada línea, buscar en **la mayor cantidad de tiendas de retail y
-   mayoristas de Chile que funcionen** (empezar por Mercado Libre, Falabella, SoloTodo para tecnología, París,
-   Ripley, Líder, Jumbo, Sodimac, Easy, PC Factory y mayoristas de librería, aseo, juguetes y ferretería; probar
-   cada una y dejar en `config.yaml` la lista por rubro con su URL de búsqueda y su extractor JS). Guardar por
-   opción: tienda, nombre, **link**, precio con IVA, unidades por pack y calce (exacto / equivalente / no sirve).
-   Usar extractores JavaScript que devuelvan solo `nombre | precio | link`; **nada de capturas ni de
-   `get_page_text` en las búsquedas**. El plazo de despacho, solo para la opción elegida de cada línea.
-6. **Decidir** (Python con `evaluacion.py` y `presupuesto.py`): costo por línea con la tienda más barata que
-   calce, cobertura, margen neto (IVA recuperable, despacho por región, horas, costo financiero), plazo de
-   entrega posible frente al exigido y una línea final: **«¿Postular? SÍ / NO, porque…»**.
-7. **Guardar**: `analisis.md` (bases + tabla de precios con links + margen + veredicto) en la carpeta de la
-   licitación y **solo ese texto** en `informes/bases/<código>.md`, con commit y push.
-8. **Ordenar** (Python): cerradas → `postuladas\` (si está en `.claude/POSTULACIONES.md`), `ganadas\` o
-   `perdidas\` (adjudicación en la API de Mercado Público; respetar los límites de la API de `CLAUDE.md`) o
-   `vencidas\` (cerraron sin postular). Borrar las vencidas de más de 30 días; ganadas y perdidas se guardan.
-9. **Registro** de cada corrida en `C:\RadarBases\registro.log` (qué bajó, qué falló, tokens o costo si se sabe).
+Una línea de producción que corre **sin parar** en este PC (arranca con Windows desde el Programador de
+tareas y se reinicia si se cae). Tres tipos de trabajador se comunican **solo por carpetas** (cola de archivos):
 
-## Modelos y eficiencia
-- Los tokens no son el límite, pero igual: todo lo mecánico en Python (más rápido y sin errores). Claude para
-  navegar y cotizar (Haiku), leer bases (Sonnet) y decidir si un producto calza (Haiku).
-- Como sobra cuota, cotizar en **todas las tiendas que funcionen**, no solo en las primeras.
-- No volver a cotizar un producto ya cotizado ese día: caché por búsqueda (ahorra tiempo de Chrome).
-- Medir en el registro: duración de cada corrida, licitaciones por hora y costo, para ajustar las cantidades.
+```
+C:\RadarBases\
+  cola\pendientes\<código>.json   ← lo deja el elector
+  cola\tomadas\<código>.json      ← un descargador la tomó (movimiento atómico: nadie más la toma)
+  en_curso\<AAAA-MM-DD>\<código>\ ← archivos + texto.txt + analisis.md
+  postuladas\ ganadas\ perdidas\ vencidas\
+  DETENER                          ← si existe, todos paran (captcha, error grave)
+  registro.log
+```
 
-## Límites al correr
-- **Una sola corrida a la vez** (usar un archivo de bloqueo): el Chrome y la carpeta Descargas son uno solo, y
-  dos corridas juntas mezclan archivos. Descargar y cotizar, siempre de a uno; leer bases con Sonnet sí puede ir
-  en paralelo, porque no usa Chrome.
-- El riesgo de muchas descargas es para la **conexión** (captcha o bloqueo temporal de la IP), no para la cuenta.
-  Mantener pausas al azar de 1 a 10 s entre archivos y de 20 a 60 s entre licitaciones.
+1. **Elector** (Python, sin Claude, cada 30 min): de la rama `datos` (`licitaciones.json`, `items.json`) y de
+   `informes/evaluacion/README.md`, pone en `cola\pendientes\` las licitaciones abiertas de los rubros de la
+   empresa, con 3 o más días para el cierre, sin carpeta ni cola; primero las mejores. Solo licitaciones (no
+   Compra Ágil: su ficha da 403 a programas). Cuando no hay nuevas, espera la siguiente actualización del radar.
+2. **3 descargadores** (Claude **Haiku** + Claude en Chrome, `descargadores: 3` en `config.yaml`), cada uno
+   con **su propio perfil de Chrome** con la extensión conectada y **su propia carpeta de descargas**
+   (`C:\RadarBases\descargas\d1`, `d2`, `d3`): si compartieran Chrome se mezclarían archivos (muchas licitaciones
+   traen anexos con el mismo nombre). **Antes de todo, verificar que Claude en Chrome maneja 3 navegadores a la
+   vez** (`list_connected_browsers` / `select_browser`); si no se puede, usar 1 descargador sin parar.
+   Cada uno: toma una de la cola → ficha → URL del `onclick` de «Ver adjuntos» en la misma pestaña → botón «Ver»
+   de cada fila con pausa al azar de 1 a 10 s → espera que no queden `.crdownload` → mueve sus archivos a
+   `en_curso\<fecha>\<código>\` → pausa de 20 a 60 s → siguiente. Si encuentra captcha: crea `DETENER`, registra
+   y avisa.
+3. **Extractor** (Python, sin Claude): para cada carpeta sin `texto.txt`: `pdftotext -layout` (cp1252), DOCX por
+   XML, OCR con Tesseract/ocrmypdf si el PDF no trae texto; quita párrafos repetidos y texto legal fijo.
+4. **Analista** (Claude **Sonnet**, sin Chrome, puede haber más de uno): para cada carpeta con `texto.txt` y sin
+   `analisis.md`: requisitos de admisibilidad, garantías, experiencia, certificados, muestras, plazos y lugar
+   de entrega, criterios con porcentajes, multas, documentos y semáforo verde / amarillo / rojo con el motivo,
+   mirando `.claude/EMPRESA.md`. Mismo formato que `bot/ejemplo_1072229-51-L126.md`. Sube **solo ese texto** a
+   `informes/bases/<código>.md` (commits agrupados, por ejemplo cada 10 análisis, con `[skip actions]`).
+5. **Ordenador** (Python, una vez al día): cerradas → `postuladas\` (si está en `.claude/POSTULACIONES.md`),
+   `ganadas\` o `perdidas\` (adjudicación en la API de Mercado Público, respetando sus límites de `CLAUDE.md`) o
+   `vencidas\` (cerraron sin postular). Borra las vencidas de más de 30 días; ganadas y perdidas se guardan.
+6. **Registro** en `registro.log`: qué bajó cada descargador, fallas, duración, licitaciones por hora y costo.
+
+**Etapa 2 (después, no ahora): cotizar.** Haiku + Chrome busca cada línea en todas las tiendas de retail y
+mayoristas que funcionen (ver `bot/INVESTIGACION_PC.md`, sección 4) con extractores JS de `nombre | precio |
+link`, y Python calcula margen y «¿Postular? SÍ / NO» con `src/radar/evaluacion.py` y `presupuesto.py`.
+
+## Ritmo y límites
+- Los tokens no son el límite en la cuenta que correrá esto: lo son **Mercado Público** (captcha o bloqueo
+  temporal de la IP si ve demasiadas descargas) y el tiempo de Chrome. Con 3 descargadores las descargas
+  desde la misma IP se triplican: **partir con 1 descargador un día, luego 2 y luego 3**, mirando el registro.
+  Al primer captcha, `DETENER` para todos, volver al número anterior y avisar.
+- Un descargador nunca usa el perfil de Chrome de otro. El Chrome personal de la usuaria no se usa para esto.
 - API de Mercado Público: llamadas de a una y con tope diario (ver `CLAUDE.md`).
-- Todos los agentes gastan la misma cuota del plan de Claude: si una corrida se corta por límite, la siguiente
-  retoma lo pendiente sin repetir lo hecho.
+- Si un trabajador se corta (límite del plan, reinicio), al volver retoma lo pendiente sin repetir lo hecho:
+  las licitaciones de `cola\tomadas\` con más de 1 hora vuelven a `pendientes\`.
+- El PC debe quedar encendido y sin suspenderse: configúralo con la usuaria.
 
 ## Reglas que no se negocian
 - **Captcha visible: no resolverlo, no eludirlo, no OCR sobre él.** Detenerse, registrar y avisar. Nada de
@@ -79,14 +78,14 @@ noche**; la usuaria quiere dejarlo corriendo) y en cada corrida:
 - No iniciar sesión en Mercado Público, no completar formularios, no postular ni enviar ofertas.
 - Repositorio público: **nunca** subir PDF, Word, RUT, domicilios, nombres de personas, correos ni datos
   bancarios. Revisar con una búsqueda antes de cada commit.
-- En las tiendas no comprar, no agregar al carro y no iniciar sesión: solo leer precios.
+- (Etapa 2) En las tiendas no comprar, no agregar al carro y no iniciar sesión: solo leer precios.
 
 ## Cómo entregar
 - Instalar lo que falta (ver `bot/INVESTIGACION_PC.md`, sección 1) guiando a la usuaria paso a paso. Verificar
   primero que `claude -p` pueda usar Claude en Chrome desde una tarea programada.
 - Rama nueva desde `feature/api-mercadopublico` (puede partir de `feature/bases-pc`, que tiene la prueba), con
   **pruebas** en `tests/` sin llamar a la API ni a las tiendas (fixtures) y `python -m pytest -q` en verde.
-- Probar primero con **una** licitación completa (bases + precios + veredicto) y mostrársela a la usuaria antes
-  de programar la tarea.
+- Probar primero con **una** licitación (descarga + análisis) y mostrársela a la usuaria; luego 1 descargador
+  sin parar durante un día, y recién después 3.
 - Pull request hacia `feature/api-mercadopublico`; actualizar `.claude/AVANCES.md`, commit y push en cada avance.
 - Al terminar, dejar en el PR una lista de qué revisar: otra sesión de Claude hará la revisión.
