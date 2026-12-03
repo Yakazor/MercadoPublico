@@ -143,7 +143,7 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 - PC de la usuaria (DESKTOP-48737IG): Git 2.55 y Python 3.12 instalados; Claude en Chrome conectado. El clon
   antiguo `Proyectos\MercadoPublico` tiene otra historia (el remoto se reescribió): se clonó de nuevo en
-  `C:\Users\Yerko Yaksic\Proyectos\Radar`. Faltan el CLI `claude` en el PATH (el de la app de escritorio cambia de
+  `%USERPROFILE%\Proyectos\Radar`. Faltan el CLI `claude` en el PATH (el de la app de escritorio cambia de
   ruta con cada versión), `gh` y Tesseract (opcional).
 - **Hallazgo clave:** en «Ver anexos», el captcha de imagen solo protege «Descargar seleccionados». El botón
   **«Ver» de cada fila descarga el archivo directo, sin captcha**. Ese es el único camino que se usa; el captcha
