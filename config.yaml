@@ -1817,9 +1817,10 @@ bases:
   # Navegador de Claude en Chrome de cada descargador (nombre que muestra list_connected_browsers).
   # Vacío: el que esté conectado. Cada uno debe tener su perfil con la descarga apuntando a
   # <carpeta>\<equipo>\agenteN\_descargas (si no, se mezclan anexos con el mismo nombre).
-  # 03-12-2026: «Bot licitaciones 1» (perfil 3) y «Bot compras 1» (perfil 2). El Chrome personal (bbf4e140…) no se usa.
+  # 03-12-2026: «Bot licitaciones 1» (perfil 3, ce96972b…) y «Bot compras 1» (perfil 2, 83aa0e37…). Nunca el Chrome
+  # personal (bbf4e140…) ni el de otro computador con la misma cuenta (17c40c39…): la extensión los marca «local» igual.
   navegadores:
-    licitaciones: ["17c40c39-26c2-4726-83ea-72db9438c2ff", "", ""]
+    licitaciones: ["ce96972b-a09a-4df0-a3e3-109ed8d7a45b", "", ""]
     compras_agiles: ["83aa0e37-9884-4c2a-9298-6ec2c6b60293", "", ""]
   # Carpeta de descargas de cada agente si no es la de su perfil (<equipo>/agenteN/_descargas). Vacío = esa.
   # Ej.: «~/Downloads» para usar un Chrome sin cambiarle la configuración (se mueve solo lo que bajó ese agente).
