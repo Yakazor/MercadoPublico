@@ -454,3 +454,18 @@ def test_claude_dice_que_bajo_pero_no_llega_nada(carpetas, cfg):
     assert not (carpetas.agente("licitaciones", 1) / "1-1-LE26").exists()
     assert trabajadores.siguiente_libre(carpetas, "licitaciones", "d2")["codigo"] == "1-1-LE26"  # vuelve a la cola
     assert "no llegó ningún archivo" in carpetas.registro.read_text(encoding="utf-8")
+
+
+def test_publicador_crea_la_rama_en_el_primer_push(carpetas, cfg, tmp_path):
+    cfg = {**cfg, "repo_publicacion": str(tmp_path), "rama_publicacion": "bot/informes-bases"}
+    carpetas.analisis("licitaciones", "1-1-LE26").write_text("# limpio", encoding="utf-8")
+    escribir_json(carpetas.publicados, {"licitaciones/1-1-LE26": {"estado": "aprobado"}})
+    comandos = []
+
+    def git(cmd, **kw):
+        comandos.append(cmd[3:])
+        codigo = 1 if cmd[3] == "fetch" else 0  # la rama no existe en GitHub
+        return subprocess.CompletedProcess(cmd, codigo, "bot/informes-bases\n" if cmd[3] == "branch" else "", "")
+
+    assert publicador.publicar(carpetas, cfg, git) == {"publicados": 1, "rechazados": 0}
+    assert ["push", "-q", "-u", "origin", "bot/informes-bases"] in comandos

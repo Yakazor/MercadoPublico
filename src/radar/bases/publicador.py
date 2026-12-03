@@ -76,7 +76,17 @@ def publicar(carpetas: Carpetas, cfg: dict, correr=subprocess.run) -> dict:
         escribir_json(carpetas.publicados, pub)
 
     # Push (también sube commits que quedaron de una vuelta anterior). Nunca --force.
-    _git(repo, "fetch", "-q", "origin", rama, correr=correr)
+    existe = _git(repo, "fetch", "-q", "origin", rama, correr=correr).returncode == 0
+    if not existe:
+        # La rama aún no está en GitHub: el primer push la crea (solo si hay algo que subir).
+        if not nuevos:
+            return {"publicados": 0, "rechazados": len(rechazados)}
+        r = _git(repo, "push", "-q", "-u", "origin", rama, correr=correr)
+        if r.returncode != 0:
+            carpetas.anotar(quien, f"push falló: {r.stderr.strip()[:300]}; se reintenta", "ERROR")
+            return {"publicados": len(nuevos), "rechazados": len(rechazados), "error": "push"}
+        carpetas.anotar(quien, f"{len(nuevos)} publicados (rama {rama} creada en GitHub)")
+        return {"publicados": len(nuevos), "rechazados": len(rechazados)}
     adelante = _git(repo, "rev-list", "--count", f"origin/{rama}..HEAD", correr=correr).stdout.strip()
     if adelante not in ("", "0"):
         r = _git(repo, "pull", "--rebase", "-q", "origin", rama, correr=correr)

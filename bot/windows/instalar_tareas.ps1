@@ -32,7 +32,8 @@ function Nueva-Tarea($nombre, $orden, $argumentos, $disparador, [switch]$SinPara
     $extra = if ($argumentos) { "-Argumentos " + (($argumentos | ForEach-Object { "'$_'" }) -join ",") } else { "" }
     $sp = if ($SinParar) { "-SinParar" } else { "" }
     $accion = New-ScheduledTaskAction -Execute "powershell.exe" -WorkingDirectory $repo `
-        -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$lanzador`" -Orden $orden $extra $sp"
+        -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command `"& '$lanzador' -Orden $orden $extra $sp`""
+    # -Command (no -File): con -File, PowerShell no arma la lista de -Argumentos y llega como un solo texto.
     Register-ScheduledTask -TaskPath $carpetaTareas -TaskName $nombre -Action $accion -Trigger $disparador `
         -Principal $principal -Settings $ajustes | Out-Null
     Write-Host "  $nombre"

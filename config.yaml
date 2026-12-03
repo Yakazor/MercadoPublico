@@ -1833,6 +1833,7 @@ bases:
   ocrmypdf: "ocrmypdf"                       # opcional; si no está, el PDF escaneado queda anotado
   max_caracteres_analisis: 120000            # texto que se le pasa al analista (se corta con aviso)
   # Publicación: el único que sube a GitHub. Repositorio y rama aparte para no chocar con el trabajo a mano.
-  repo_publicacion: "~/Proyectos/Radar-bot"
-  rama_publicacion: "feature/bot-bases"
+  # Copia de trabajo propia (git worktree) para que el publicador no choque con el trabajo a mano.
+  repo_publicacion: "~/Proyectos/Radar-publicacion"
+  rama_publicacion: "bot/informes-bases"
   carpeta_informes: "informes/bases"
