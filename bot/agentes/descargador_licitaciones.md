@@ -13,18 +13,21 @@ salvo que algo falle; usa `find`, `read_page` (filtro interactivo) y `javascript
 ## Pasos
 1. Abre la ficha: $url
 2. Busca el ícono «Ver adjuntos» (`#imgAdjuntos`). **No le hagas clic** (abre una ventana emergente que no
-   puedes manejar). Lee la URL de su `onclick` con JavaScript, por ejemplo:
-   `document.querySelector('#imgAdjuntos')?.getAttribute('onclick')` → trae
-   `open('../Attachment/ViewAttachment.aspx?enc=…')`. Arma la URL absoluta
-   (`https://www.mercadopublico.cl/Procurement/Modules/Attachment/ViewAttachment.aspx?enc=…`) y navega a ella
-   **en la misma pestaña**. Redirige a la tabla de anexos (`ViewAttachmentLC.aspx`).
-   Si no hay ícono de adjuntos, responde `estado: "sin_adjuntos"`.
-3. Cuenta las filas de la tabla. En cada fila pulsa el botón **«Ver»** (input con nombre o título «Ver Anexo»):
-   descarga el archivo directo, sin captcha. **Entre cada clic espera un tiempo al azar entre $pausa_min y
+   puedes manejar). Navega a la URL de su `onclick` **en la misma pestaña, desde el mismo JavaScript** (la
+   herramienta no deja devolver una URL con parámetros, así que no la leas: úsala directo):
+   `const m=(document.querySelector('#imgAdjuntos')?.getAttribute('onclick')||'').match(/open\('([^']+)'/); m ? (location.href=new URL(m[1], location.href).href, 'ok') : 'sin adjuntos'`
+   Redirige a la tabla de anexos (`ViewAttachmentLC.aspx`). Si responde «sin adjuntos», responde
+   `estado: "sin_adjuntos"`.
+3. **Esa página siempre muestra abajo un captcha de imagen** («Ingrese el texto de la imagen») junto al botón
+   «Descargar seleccionados»: protege **solo** la descarga de varios archivos juntos. **No lo mires, no lo
+   toques y no uses ese botón.** Su sola presencia **no** es motivo para detenerse.
+4. Cuenta las filas de la tabla. En cada fila pulsa el botón **«Ver»** (input con nombre o título «Ver Anexo»):
+   descarga ese archivo directo, sin captcha. **Entre cada clic espera un tiempo al azar entre $pausa_min y
    $pausa_max segundos** (acción `wait` de `computer`). Si una tabla tiene varias páginas, recórrelas.
-4. Si en cualquier momento aparece un captcha o un bloqueo («demasiadas solicitudes», acceso denegado),
-   detente de inmediato.
-5. Espera unos 5 segundos después del último clic y cierra la pestaña.
+5. **Detente de inmediato** (`estado: "captcha"`) solo si al pulsar «Ver» se te pide un captcha, aparece un
+   captcha que tapa la página o una verificación «no soy un robot», o hay un bloqueo («demasiadas solicitudes»,
+   acceso denegado).
+6. Espera unos 5 segundos después del último clic y cierra la pestaña.
 
 Los archivos llegan solos a la carpeta de descargas de tu perfil ($descargas); no los muevas ni los
 abras: de eso se encarga Python.

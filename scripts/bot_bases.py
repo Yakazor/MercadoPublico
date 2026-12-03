@@ -36,6 +36,7 @@ def main(argv=None) -> int:
     d.add_argument("--agente", type=int, required=True)
     d.add_argument("--codigo", help="baja este código (debe estar en el listado o el catálogo)")
     d.add_argument("--una", action="store_true", help="baja una y termina (prueba)")
+    d.add_argument("--descargas", help="carpeta donde Chrome deja las descargas (si no, la de config.yaml)")
     a = sub.add_parser("analizar")
     a.add_argument("--agente", type=int, default=1)
     a.add_argument("--retraso", type=float, default=0, help="minutos de espera antes de partir")
@@ -57,6 +58,11 @@ def main(argv=None) -> int:
     cfg = config["bases"]
     carpetas = Carpetas(cfg["carpeta"])
     carpetas.crear(cfg.get("maximo_por_equipo", 3))
+
+    if getattr(args, "descargas", None):
+        lista = [""] * cfg.get("maximo_por_equipo", 3)
+        lista[args.agente - 1] = args.descargas
+        cfg["carpetas_descargas"] = {**(cfg.get("carpetas_descargas") or {}), args.equipo: lista}
 
     if args.orden == "crear":
         print(f"Carpeta lista: {carpetas.raiz}")

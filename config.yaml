@@ -1820,6 +1820,11 @@ bases:
   navegadores:
     licitaciones: ["", "", ""]
     compras_agiles: ["", "", ""]
+  # Carpeta de descargas de cada agente si no es la de su perfil (<equipo>/agenteN/_descargas). Vacío = esa.
+  # Ej.: «~/Downloads» para usar un Chrome sin cambiarle la configuración (se mueve solo lo que bajó ese agente).
+  carpetas_descargas:
+    licitaciones: ["", "", ""]
+    compras_agiles: ["", "", ""]
   pdftotext: "C:/Program Files/Git/mingw64/bin/pdftotext.exe"
   ocrmypdf: "ocrmypdf"                       # opcional; si no está, el PDF escaneado queda anotado
   max_caracteres_analisis: 120000            # texto que se le pasa al analista (se corta con aviso)

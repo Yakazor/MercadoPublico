@@ -248,6 +248,13 @@ def mover_con_reintentos(origen: Path, destino: Path) -> Path:
     return _reintentar(lambda: Path(shutil.move(str(origen), str(destino))))
 
 
-def borrar_con_reintentos(carpeta: Path) -> None:
-    if carpeta.exists():
-        _reintentar(lambda: shutil.rmtree(carpeta))
+def borrar_con_reintentos(carpeta: Path) -> bool:
+    """True si quedó borrada. OneDrive puede negar el acceso un buen rato: no se cae por eso
+    (la toma vencida la vuelve a intentar en la siguiente vuelta)."""
+    if not carpeta.exists():
+        return True
+    try:
+        _reintentar(lambda: shutil.rmtree(carpeta), intentos=4)
+        return True
+    except OSError:
+        return False

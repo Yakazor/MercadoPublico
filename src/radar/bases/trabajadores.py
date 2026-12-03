@@ -4,6 +4,7 @@ Python lleva la cuenta (toma atómica, carpetas, extracción, marcas, registro);
 (descargador) o lee y escribe el análisis (analista)."""
 from __future__ import annotations
 
+import os
 import random
 import time
 from pathlib import Path
@@ -51,15 +52,23 @@ def esperar_descargas(carpeta: Path, tope_s: float, dormir=time.sleep) -> bool:
         dormir(2)
 
 
+def carpeta_descargas(carpetas: Carpetas, cfg: dict, equipo: str, n: int) -> Path:
+    """La de bases.carpetas_descargas si está puesta (p. ej. la carpeta Descargas de un Chrome que no se quiere
+    tocar); si no, <equipo>/agenteN/_descargas, donde debe apuntar el perfil de Chrome de ese agente."""
+    propias = (cfg.get("carpetas_descargas") or {}).get(equipo) or []
+    if len(propias) >= n and propias[n - 1]:
+        return Path(os.path.expanduser(propias[n - 1]))
+    return carpetas.descargas(equipo, n)
+
+
 def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict, ejecutar=claude_cli.ejecutar,
                   dormir=time.sleep) -> str:
     """Baja una licitación o Compra Ágil ya tomada. Devuelve el estado final."""
     quien = _nombre("descargador", equipo, n)
     codigo = fila["codigo"]
     destino = carpetas.agente(equipo, n) / codigo
-    descargas = carpetas.descargas(equipo, n)
+    descargas = carpeta_descargas(carpetas, cfg, equipo, n)
     descargas.mkdir(parents=True, exist_ok=True)
-    destino.mkdir(parents=True, exist_ok=True)
     antes = _archivos(descargas)
     navegadores = cfg.get("navegadores", {}).get(equipo, [])
     navegador = navegadores[n - 1] if len(navegadores) >= n else ""
@@ -77,12 +86,17 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
     except claude_cli.ErrorClaude as e:
         salida, resultado = "", {"estado": "error", "nota": str(e)}
     estado = resultado.get("estado", "error")
+    try:  # la última respuesta de Claude, para revisar qué pasó si algo falla
+        (carpetas.agente(equipo, n) / "_ultima_salida.txt").write_text(salida[-20000:], encoding="utf-8")
+    except OSError:
+        pass
 
     if estado == "captcha":
         carpetas.detener_todo(f"captcha en {codigo} ({quien})")
         carpetas.anotar(quien, f"{codigo}: CAPTCHA. Todos detenidos hasta que la usuaria lo revise.", "ERROR")
     if estado not in ESTADOS_OK:
-        borrar_con_reintentos(destino)
+        if destino.exists() and not borrar_con_reintentos(destino):
+            carpetas.anotar(quien, f"{codigo}: no se pudo borrar {destino.name} (¿OneDrive?); se reintenta luego", "AVISO")
         carpetas.liberar(carpetas.tomadas(equipo), codigo)
         if estado != "captcha":
             carpetas.anotar(quien, f"{codigo}: {estado} — {resultado.get('nota', '')}"[:400], "ERROR")
@@ -90,6 +104,7 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
 
     if not esperar_descargas(descargas, cfg.get("espera_descargas_s", 180), dormir):
         carpetas.anotar(quien, f"{codigo}: quedaron descargas a medias (.crdownload); se mueve lo completo", "AVISO")
+    destino.mkdir(parents=True, exist_ok=True)
     despues = _archivos(descargas)
     nuevos = [nombre for nombre, mtime in despues.items()
               if (nombre not in antes or antes[nombre] != mtime)
