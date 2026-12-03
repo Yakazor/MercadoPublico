@@ -108,6 +108,11 @@ def apartar_sobrantes(carpetas: Carpetas, descargas: Path, agente: Path, quien: 
     return [p.name for p in sobrantes]
 
 
+def pausa_de(cfg: dict, equipo: str, clave: str, defecto: list) -> list:
+    """Pausa propia del equipo (`bases.pausas.<equipo>.<clave>`) o, si no hay, la común (`bases.<clave>`)."""
+    return (cfg.get("pausas") or {}).get(equipo, {}).get(clave) or cfg.get(clave, defecto)
+
+
 def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict, ejecutar=claude_cli.ejecutar,
                   dormir=time.sleep) -> str:
     """Baja una licitación o Compra Ágil ya tomada. Devuelve el estado final."""
@@ -120,7 +125,7 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
     antes = _archivos(descargas)
     navegadores = cfg.get("navegadores", {}).get(equipo, [])
     navegador = navegadores[n - 1] if len(navegadores) >= n else ""
-    pausa = cfg.get("pausa_archivos_s", [1, 10])
+    pausa = pausa_de(cfg, equipo, "pausa_archivos_s", [1, 10])
     prompt = claude_cli.plantilla(
         f"descargador_{equipo}", codigo=codigo, url=fila["url"], descargas=descargas,
         navegador=navegador or "el que esté conectado", pausa_min=pausa[0], pausa_max=pausa[1],
@@ -249,7 +254,7 @@ def bucle_descargador(carpetas: Carpetas, cfg: dict, equipo: str, n: int, vuelta
             continue
         carpetas.latir(quien, f"{fila['codigo']}: {estado}")
         escribir_estado(carpetas)
-        a, b = cfg.get("pausa_licitaciones_s", [20, 60])
+        a, b = pausa_de(cfg, equipo, "pausa_licitaciones_s", [20, 60])
         dormir(random.uniform(a, b) if estado in ESTADOS_OK else 60)
 
 

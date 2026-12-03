@@ -1817,6 +1817,12 @@ bases:
   # (acceso denegado). Vueltas a los valores originales.
   pausa_archivos_s: [1, 10]                  # entre cada «Ver» / adjunto (la aplica el agente en Chrome)
   pausa_licitaciones_s: [20, 60]             # entre una licitación y la siguiente
+  # Pausas propias de un equipo (pisan las de arriba). 03-12 20:35: licitaciones más rápidas, a pedido de la
+  # usuaria, sin llegar a las que dieron 403. Si vuelve el 403 seguido, borrar este bloque.
+  pausas:
+    licitaciones:
+      pausa_archivos_s: [1, 6]
+      pausa_licitaciones_s: [10, 30]
   espera_sin_trabajo_min: 5
   toma_vencida_min: 60                       # tomada y sin «listo» en este tiempo: vuelve a quedar libre
   espera_descargas_s: 180                    # tope para que desaparezcan los .crdownload

@@ -607,3 +607,11 @@ def test_director_revisa_a_lo_mas_10_por_vuelta(carpetas, cfg):
     assert res["aprobados"] == 10                                      # aunque intente aprobar los 15
     pub = leer_json(carpetas.publicados, {})
     assert sum(v["estado"] == "aprobado" for v in pub.values()) == 10
+
+
+def test_pausa_de_prefiere_la_del_equipo():
+    from radar.bases.trabajadores import pausa_de
+    cfg = {"pausa_licitaciones_s": [20, 60], "pausas": {"licitaciones": {"pausa_licitaciones_s": [10, 30]}}}
+    assert pausa_de(cfg, "licitaciones", "pausa_licitaciones_s", [1, 2]) == [10, 30]
+    assert pausa_de(cfg, "compras_agiles", "pausa_licitaciones_s", [1, 2]) == [20, 60]
+    assert pausa_de({}, "licitaciones", "pausa_archivos_s", [1, 10]) == [1, 10]
