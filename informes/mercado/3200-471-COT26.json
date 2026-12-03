@@ -1,0 +1,119 @@
+{
+ "codigo": "3200-471-COT26",
+ "nombre": "ADQUISICIÓN DE INSUMOS DE ESCRITORIO, IMPRESORA Y TINTAS.",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Impresora",
+   "nota": "",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Impresora multifuncional inyección de tinta Brother DCP-T530DW negro",
+     "url": "https://www.lider.cl/browse/vuelta-a-clases/conectate-con-todo/76856620_03366866",
+     "precio": 179990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 151252.1,
+     "coincidencia": "exacta",
+     "nota": "Precio de listado de Lider (antes $249.990); despacho gratis o retiro según la ficha.",
+     "fecha_consulta": "2026-12-03"
+    },
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Impresora multifuncional tinta continua DCP-T530DW WiFi y dúplex",
+     "url": "https://www.paris.cl/impresora-multifuncional-tinta-continua-dcpt530dw-wifi-y-duplex-864894999.html",
+     "precio": 189990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 159655.46,
+     "coincidencia": "exacta",
+     "nota": "",
+     "fecha_consulta": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "linea": 2,
+   "producto": "Termolaminadora",
+   "nota": "Piden 32 cm, 220 V, 560 mm/min: confirmar en la ficha.",
+   "opciones": [
+    {
+     "tienda": "Sodimac",
+     "producto_mercado": "TORRE plastificadora A3 con guillotina para oficina",
+     "url": "https://www.sodimac.cl/sodimac-cl/b/termolaminadora-plastificadora",
+     "precio": 54990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 46210.08,
+     "coincidencia": "aproximada",
+     "nota": "A3 (330 mm). Velocidad 560 mm/min por confirmar. Hay una Termolam 8306 A3 en Falabella a $34.990.",
+     "fecha_consulta": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "linea": 3,
+   "producto": "Micas 400 (oficio y carta)",
+   "nota": "2 packs oficio + 2 packs carta de 100.",
+   "opciones": [
+    {
+     "tienda": "Falabella",
+     "producto_mercado": "Termolam micas oficio 100 micrones x100 (2) + carta 100 micrones x100 (2)",
+     "url": "https://www.falabella.com/falabella-cl/search?Ntt=termolam",
+     "precio": 38960,
+     "iva_incluido": true,
+     "contenido": "400 micas",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 32739.5,
+     "coincidencia": "equivalente",
+     "nota": "2 x $9.990 (oficio) + 2 x $9.490 (carta).",
+     "fecha_consulta": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "linea": 4,
+   "producto": "Papel fotográfico adhesivo",
+   "nota": "",
+   "opciones": [
+    {
+     "tienda": "Falabella",
+     "producto_mercado": "Pacific Color papel fotográfico adhesivo glossy A4 120 g 100 hojas (Superstore)",
+     "url": "https://www.falabella.com/falabella-cl/shop/papel-fotografico-adhesivo",
+     "precio": 13990,
+     "iva_incluido": true,
+     "contenido": "100 hojas",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 11756.3,
+     "coincidencia": "exacta",
+     "nota": "Vendido por Superstore (antes $19.986).",
+     "fecha_consulta": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "linea": 5,
+   "producto": "Pack 4 tintas T530DW",
+   "nota": "Se piden 2 packs.",
+   "opciones": [
+    {
+     "tienda": "Sodimac",
+     "producto_mercado": "Pack tintas Brother BTD60BK + BT5001 C/M/Y (Alcaplus)",
+     "url": "https://www.sodimac.cl/sodimac-cl/marca/BROTHER",
+     "precio": 34990,
+     "iva_incluido": true,
+     "contenido": "1 pack de 4",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 29403.36,
+     "coincidencia": "exacta",
+     "nota": "Originales; vendedor Alcaplus.",
+     "fecha_consulta": "2026-12-03"
+    }
+   ]
+  }
+ ]
+}
