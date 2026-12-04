@@ -736,3 +736,24 @@ def test_estado_publico_sin_errores(carpetas):
                                              encoding="utf-8")
     texto = publicador.estado_publico(carpetas)
     assert "Últimos errores" not in texto and "Users" not in texto and "| a | 1 |" in texto
+
+
+def test_descargador_de_compras_agiles_apoya_a_licitaciones(carpetas, cfg):
+    cfg = {**cfg, "apoyo": {"compras_agiles": "licitaciones"}, "apoyo_agente": 9,
+           "navegadores": {"compras_agiles": ["chrome-ca"], "licitaciones": ["chrome-l1"]}}
+    _preparar_listado(carpetas, "1-1-LE26")
+    vistos = []
+
+    def ejecutar(cli, prompt, modelo, **kw):
+        vistos.append(prompt)
+        return 'RESULTADO: {"estado": "error", "archivos": 0, "nota": "prueba"}'
+
+    trabajadores.bucle_descargador(carpetas, cfg, "compras_agiles", 1, vueltas=1, ejecutar=ejecutar,
+                                   dormir=lambda s: None)
+    assert len(vistos) == 1 and "chrome-ca" in vistos[0] and "1-1-LE26" in vistos[0]
+    assert str(carpetas.descargas("compras_agiles", 1)) in vistos[0]                 # su propia carpeta
+    assert "apoya a licitaciones" in carpetas.registro.read_text(encoding="utf-8")
+    # sin apoyo configurado no toma licitaciones
+    trabajadores.APOYANDO.clear()
+    trabajadores.bucle_descargador(carpetas, {**cfg, "apoyo": {}}, "compras_agiles", 1, vueltas=1,
+                                   ejecutar=lambda *a, **k: pytest.fail("no debía bajar"), dormir=lambda s: None)

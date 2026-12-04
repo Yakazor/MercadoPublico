@@ -1835,6 +1835,11 @@ bases:
   # Equipos cuyo bloqueo repetido los detiene solo a ellos (DETENER_<equipo>), sin parar al resto. 03-12 20:40:
   # Compras Ágiles, cuyas fichas vacías detenían todo varias veces por hora.
   bloqueo_detiene_solo_equipo: ["compras_agiles"]
+  # Apoyo entre equipos: sin trabajo propio, un descargador baja del otro equipo con su propio Chrome y carpeta
+  # (quedan en <equipo>/agente9). Ej.: {compras_agiles: "licitaciones"}. 03-12 22:35: apagado; la usuaria prefiere
+  # un perfil de Chrome nuevo para un 3.er descargador de licitaciones.
+  apoyo: {}
+  apoyo_agente: 9
   pausas:
     licitaciones:
       pausa_archivos_s: [1, 6]

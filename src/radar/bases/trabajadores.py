@@ -123,17 +123,20 @@ def pausa_de(cfg: dict, equipo: str, clave: str, defecto: list) -> list:
 
 
 def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict, ejecutar=claude_cli.ejecutar,
-                  dormir=time.sleep) -> str:
-    """Baja una licitación o Compra Ágil ya tomada. Devuelve el estado final."""
-    quien = _nombre("descargador", equipo, n)
+                  dormir=time.sleep, perfil: tuple[str, int] | None = None) -> str:
+    """Baja una licitación o Compra Ágil ya tomada. Devuelve el estado final.
+    `perfil` = (equipo, n) del descargador que la baja cuando apoya a otro equipo: usa su Chrome, su carpeta de
+    descargas y su nombre; la carpeta final queda en el equipo de la licitación (agente `n`)."""
+    pe, pn = perfil or (equipo, n)
+    quien = _nombre("descargador", pe, pn)
     codigo = fila["codigo"]
     destino = carpetas.agente(equipo, n) / codigo
-    descargas = carpeta_descargas(carpetas, cfg, equipo, n)
+    descargas = carpeta_descargas(carpetas, cfg, pe, pn)
     descargas.mkdir(parents=True, exist_ok=True)
     apartar_sobrantes(carpetas, descargas, carpetas.agente(equipo, n), quien, dormir)
     antes = _archivos(descargas)
-    navegadores = cfg.get("navegadores", {}).get(equipo, [])
-    navegador = navegadores[n - 1] if len(navegadores) >= n else ""
+    navegadores = cfg.get("navegadores", {}).get(pe, [])
+    navegador = navegadores[pn - 1] if len(navegadores) >= pn else ""
     pausa = pausa_de(cfg, equipo, "pausa_archivos_s", [1, 10])
     prompt = claude_cli.plantilla(
         f"descargador_{equipo}", codigo=codigo, url=fila["url"], descargas=descargas,
@@ -243,6 +246,8 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
     return estado
 
 
+# Descargadores que están apoyando a otro equipo (para anotar solo el cambio).
+APOYANDO: dict[str, str] = {}
 # Último aviso de límite de cada descargador: trae la hora de reinicio («resets 11:10pm»).
 ULTIMO_LIMITE: dict[str, str] = {}
 RESETEA = re.compile(r"resets\s+(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\b", re.I)
@@ -301,18 +306,35 @@ def bucle_descargador(carpetas: Carpetas, cfg: dict, equipo: str, n: int, vuelta
         for codigo in liberadas:
             carpetas.anotar(quien, f"{codigo}: toma vencida, vuelve a quedar libre", "AVISO")
         fila = siguiente_libre(carpetas, equipo, quien)
+        eq_fila, n_fila, perfil = equipo, n, None
+        if not fila:
+            # Apoyo (pedido de la usuaria, 03-12): sin trabajo propio, baja del equipo de `apoyo` con su propio
+            # Chrome y carpeta de descargas. Lo propio siempre va primero (se revisa en cada vuelta).
+            otro = (cfg.get("apoyo") or {}).get(equipo)
+            if otro and not carpetas.detenido_equipo(otro):
+                carpetas.liberar_vencidas(otro, cfg.get("toma_vencida_min", 60))
+                fila = siguiente_libre(carpetas, otro, quien)
+                if fila:
+                    eq_fila, n_fila, perfil = otro, cfg.get("apoyo_agente", 9), (equipo, n)
+                    if not carpetas.agente(otro, n_fila).exists():
+                        carpetas.agente(otro, n_fila).mkdir(parents=True, exist_ok=True)
+                    if APOYANDO.get(quien) != otro:
+                        carpetas.anotar(quien, f"sin {equipo} por bajar: apoya a {otro}")
+                    APOYANDO[quien] = otro
         if not fila:
             carpetas.latir(quien, "sin trabajo", avance=False)
             dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
             continue
-        carpetas.latir(quien, f"bajando {fila['codigo']}")
-        estado = descargar_una(carpetas, cfg, equipo, n, fila, ejecutar, dormir)
+        if perfil is None and APOYANDO.pop(quien, None):
+            carpetas.anotar(quien, f"vuelve a {equipo}")
+        carpetas.latir(quien, f"bajando {fila['codigo']}" + (f" (apoyo {eq_fila})" if perfil else ""))
+        estado = descargar_una(carpetas, cfg, eq_fila, n_fila, fila, ejecutar, dormir, perfil)
         if estado == "sin_creditos":
             esperar_creditos(carpetas, cfg, quien, dormir, ULTIMO_LIMITE.pop(quien, ""))
             continue
         carpetas.latir(quien, f"{fila['codigo']}: {estado}")
         escribir_estado(carpetas)
-        a, b = pausa_de(cfg, equipo, "pausa_licitaciones_s", [20, 60])
+        a, b = pausa_de(cfg, eq_fila, "pausa_licitaciones_s", [20, 60])
         dormir(random.uniform(a, b) if estado in ESTADOS_OK + ("no_disponible",) else 60)
 
 
