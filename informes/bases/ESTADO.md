@@ -1,13 +1,13 @@
-# Estado del bot de bases — 04-12-2026 02:44
+# Estado del bot de bases — 04-12-2026 03:44
 
 **En marcha.**
 
 | | En listado | Bajando | Bajadas | Analizadas |
 |---|---:|---:|---:|---:|
-| Licitaciones | 215 | 2 | 126 | 107 |
-| Compras Ágiles | 7 | 0 | 112 | 112 |
+| Licitaciones | 156 | 2 | 185 | 147 |
+| Compras Ágiles | 6 | 0 | 112 | 112 |
 
-Análisis: por_revisar 219
+Análisis: por_revisar 259
 
 Ordenadas: postuladas 0, ganadas 0, perdidas 0, vencidas 0
 
@@ -15,9 +15,9 @@ Ordenadas: postuladas 0, ganadas 0, perdidas 0, vencidas 0
 
 | Trabajador | Estado | Último latido | Último avance |
 |---|---|---|---|
-| analista-1 | esperando 269 min: sin créditos, reintenta a las 04-12 03:03 | 22:33 | 22:33 |
-| analista-jr | sin carpetas por analizar | 02:43 | 22:33 |
-| descargador-compras_agiles-1 | esperando 251 min: sin créditos, reintenta a las 04-12 03:03 | 22:51 | 22:51 |
-| descargador-licitaciones-1 | esperando 269 min: sin créditos, reintenta a las 04-12 03:03 | 22:33 | 22:33 |
-| descargador-licitaciones-2 | esperando 269 min: sin créditos, reintenta a las 04-12 03:03 | 22:33 | 22:33 |
-| descargador-licitaciones-3 | esperando 269 min: sin créditos, reintenta a las 04-12 03:03 | 22:33 | 22:33 |
+| analista-1 | esperando 264 min: sin créditos, reintenta a las 08:03 | 03:39 | 03:39 |
+| analista-jr | sin carpetas por analizar | 03:43 | 22:33 |
+| descargador-compras_agiles-1 | sin trabajo | 03:44 | 03:03 |
+| descargador-licitaciones-1 | esperando 263 min: sin créditos, reintenta a las 08:03 | 03:39 | 03:39 |
+| descargador-licitaciones-2 | esperando 261 min: sin créditos, reintenta a las 08:03 | 03:42 | 03:41 |
+| descargador-licitaciones-3 | esperando 263 min: sin créditos, reintenta a las 08:03 | 03:39 | 03:39 |
