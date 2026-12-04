@@ -323,6 +323,12 @@ def bucle_descargador(carpetas: Carpetas, cfg: dict, equipo: str, n: int, vuelta
                         carpetas.anotar(quien, f"sin {equipo} por bajar: apoya a {otro}")
                     APOYANDO[quien] = otro
         if not fila:
+            otro = (cfg.get("apoyo") or {}).get(equipo)
+            if otro and carpetas.detenido_equipo(otro) and not cierre.descargas_terminadas(carpetas, cfg, (otro,)):
+                # El equipo apoyado está en pausa por bloqueo: no cuenta como cola vacía (no se apaga antes de tiempo).
+                carpetas.latir(quien, f"sin trabajo: {otro} en pausa", avance=False)
+                dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
+                continue
             vacias += 1
             # Cola vacía dos veces seguidas (con 5 min entre medio): terminó; se desactiva (pedido del 04-12).
             if cfg.get("desactivar_al_terminar") and vacias >= cfg.get("vueltas_vacias_para_terminar", 2):

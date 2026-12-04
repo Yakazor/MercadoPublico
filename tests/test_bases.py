@@ -771,6 +771,17 @@ def test_descargador_termina_y_se_desactiva(carpetas, cfg):
     assert "descargador-licitaciones-1" in cierre.terminados(carpetas)
 
 
+def test_descargador_no_termina_si_el_apoyado_esta_en_pausa(carpetas, cfg):
+    cfg = {**cfg, "desactivar_al_terminar": True, "vueltas_vacias_para_terminar": 2,
+           "apoyo": {"licitaciones": "compras_agiles"}}
+    carpetas.detener_equipo("compras_agiles", "bloqueo")
+    apagados = []
+    res = trabajadores.bucle_descargador(carpetas, cfg, "licitaciones", 1, vueltas=4, dormir=lambda s: None,
+                                         ejecutar=lambda *a, **k: pytest.fail("no hay nada que bajar"),
+                                         desactivar=apagados.append)
+    assert res is None and apagados == []
+
+
 def test_analistas_terminan_en_orden(carpetas, cfg, tmp_path):
     from radar.bases import cierre
     (tmp_path / ".claude").mkdir()

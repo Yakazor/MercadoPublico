@@ -1838,7 +1838,8 @@ bases:
   # Apoyo entre equipos: sin trabajo propio, un descargador baja del otro equipo con su propio Chrome y carpeta
   # (quedan en <equipo>/agente9). Ej.: {compras_agiles: "licitaciones"}. 03-12 22:35: apagado; la usuaria prefiere
   # un perfil de Chrome nuevo para un 3.er descargador de licitaciones.
-  apoyo: {}
+  # 04-12 14:00 (pedido de la usuaria): el equipo que termina de bajar apoya al otro; los análisis parten cuando ambos terminan.
+  apoyo: {licitaciones: compras_agiles, compras_agiles: licitaciones}
   # 04-12 (pedido de la usuaria): cada bot se desactiva solo al terminar (ver src/radar/bases/cierre.py). Para
   # volver a encenderlos: bot\windows\reanudar_bot.ps1 (borra terminados.json).
   desactivar_al_terminar: true
