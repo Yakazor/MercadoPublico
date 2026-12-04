@@ -64,6 +64,23 @@ def registrar_bloqueo(carpetas: Carpetas, cfg: dict, codigo: str, equipo: str | 
     return repetido
 
 
+def proxima_saltada(carpetas: Carpetas, equipos: tuple[str, ...]) -> datetime | None:
+    """Cuándo vuelve a la cola la primera saltada que sigue en el listado sin bajar (None si no hay)."""
+    datos = leer_json(_saltadas_ruta(carpetas), {})
+    horas = []
+    for equipo in equipos:
+        bajadas = carpetas.carpetas_de(equipo)
+        for fila in leer_json(carpetas.listado(equipo), {}).get("pendientes", []):
+            codigo = fila["codigo"]
+            if codigo in bajadas or not saltada(carpetas, codigo):
+                continue
+            try:
+                horas.append(datetime.fromisoformat(datos[codigo]))
+            except (KeyError, ValueError):
+                pass
+    return min(horas) if horas else None
+
+
 def siguiente_libre(carpetas: Carpetas, equipo: str, quien: str) -> dict | None:
     """La primera del listado (la más nueva) que nadie tomó ni bajó; la toma de forma atómica."""
     listado = leer_json(carpetas.listado(equipo), {}).get("pendientes", [])
@@ -224,10 +241,18 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
         carpetas.anotar(quien, f"{codigo}: Claude pulsó {esperados} «Ver» pero no llegó ningún archivo a {descargas} "
                                "(¿otro navegador, descargas bloqueadas o carpeta del perfil mal puesta?)", "ERROR")
         return "sin_archivos"
+    ficha = claude_cli.bloque_texto(salida, "FICHA")
+    if not nuevos and not (ficha or "").strip():
+        # «sin_adjuntos» pero tampoco trajo la ficha (04-12, 2335-607-COT26): no hay nada que analizar. Es la ficha
+        # que el sitio carga sin dibujar datos; se trata como no disponible y se reintenta más tarde.
+        horas = cfg.get("saltar_no_disponible_horas", 12)
+        saltar(carpetas, codigo, horas)
+        carpetas.liberar(carpetas.tomadas(equipo), codigo)
+        carpetas.anotar(quien, f"{codigo}: sin archivos ni texto de la ficha; se salta por {horas} h", "AVISO")
+        return "no_disponible"
     destino.mkdir(parents=True, exist_ok=True)
     for nombre in nuevos:
         mover_con_reintentos(descargas / nombre, destino / nombre)
-    ficha = claude_cli.bloque_texto(salida, "FICHA")
     if ficha:
         (destino / FICHA).write_text(ficha + "\n", encoding="utf-8")
     texto = extraer_carpeta(destino, cfg.get("pdftotext", "pdftotext"), cfg.get("ocrmypdf", "ocrmypdf"))
@@ -328,6 +353,14 @@ def bucle_descargador(carpetas: Carpetas, cfg: dict, equipo: str, n: int, vuelta
                 # El equipo apoyado está en pausa por bloqueo: no cuenta como cola vacía (no se apaga antes de tiempo).
                 carpetas.latir(quien, f"sin trabajo: {otro} en pausa", avance=False)
                 dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
+                continue
+            proxima = proxima_saltada(carpetas, tuple(e for e in (equipo, otro) if e))
+            if proxima:
+                # Quedan saltadas (fichas vacías, bloqueos aislados) que vuelven a la cola más tarde: no es cola
+                # vacía (04-12: 133 Compras Ágiles saltadas quedaban sin reintentar porque el descargador se apagaba).
+                espera_s = (proxima - ahora()).total_seconds() + 60
+                carpetas.latir(quien, f"sin trabajo: hay saltadas, reintenta a las {proxima:%H:%M}", avance=False)
+                dormir(min(max(espera_s, 60), cfg.get("espera_sin_trabajo_min", 5) * 60 * 6))
                 continue
             vacias += 1
             # Cola vacía dos veces seguidas (con 5 min entre medio): terminó; se desactiva (pedido del 04-12).
@@ -473,6 +506,14 @@ def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empres
         # van aparte y solo se leen si falta un dato clave (04-12, auditoría).
         principales = [p for p in escaneados if prioridad(p.name) != 3]
         secundarios = [p for p in escaneados if prioridad(p.name) == 3]
+        if len(texto.strip()) < cfg.get("min_caracteres_analisis", 10) and not escaneados:
+            # Sin bases ni ficha (04-12, 2335-607-COT26): no se gasta Claude. Si la carpeta no tiene archivos,
+            # se borra para que vuelva a la cola de descarga (la ficha se reintenta más tarde).
+            propios = {"listo", "resultado.json", "texto.txt", FICHA}
+            if not any(p.name not in propios for p in carpeta.iterdir()) and borrar_con_reintentos(carpeta):
+                carpetas.anotar(quien, f"{codigo}: sin texto ni archivos; vuelve a la cola de descarga", "AVISO")
+                return False
+            raise claude_cli.ErrorClaude("las bases no traen texto (revisar los archivos a mano)")
         aviso_escaneados = ""
         if escaneados:
             aviso_escaneados = (

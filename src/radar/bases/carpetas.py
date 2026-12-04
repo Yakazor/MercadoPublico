@@ -205,7 +205,7 @@ class Carpetas:
 # --- utilidades de archivos ---
 def leer_json(ruta: Path, defecto):
     try:
-        return json.loads(Path(ruta).read_text(encoding="utf-8"))
+        return json.loads(Path(ruta).read_text(encoding="utf-8-sig"))   # -sig: tolera el BOM de PowerShell 5.1
     except (OSError, ValueError):
         return defecto
 

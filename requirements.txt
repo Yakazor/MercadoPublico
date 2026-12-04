@@ -6,3 +6,5 @@ pandas>=2.0
 openpyxl>=3.1
 pytest>=8.0
 tzdata>=2024.1   # zona horaria de Chile en Windows
+pypdfium2>=4.30          # OCR de PDF escaneados (páginas a imagen para Tesseract), sin Ghostscript
+pillow>=10               # imágenes de pypdfium2 para el OCR

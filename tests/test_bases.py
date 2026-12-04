@@ -771,6 +771,19 @@ def test_descargador_termina_y_se_desactiva(carpetas, cfg):
     assert "descargador-licitaciones-1" in cierre.terminados(carpetas)
 
 
+def test_descargador_no_termina_si_quedan_saltadas(carpetas, cfg):
+    cfg = {**cfg, "desactivar_al_terminar": True, "vueltas_vacias_para_terminar": 2, "apoyo": {}}
+    _preparar_listado(carpetas, "1-1-COT26")
+    trabajadores.saltar(carpetas, "1-1-COT26", 12)                         # ficha vacía: vuelve en 12 h
+    assert trabajadores.proxima_saltada(carpetas, ("compras_agiles",)) is not None
+    apagados, esperas = [], []
+    res = trabajadores.bucle_descargador(carpetas, cfg, "compras_agiles", 1, vueltas=4, dormir=esperas.append,
+                                         ejecutar=lambda *a, **k: pytest.fail("está saltada"),
+                                         desactivar=apagados.append)
+    assert res is None and apagados == []                                    # sigue vivo, esperando
+    assert esperas and max(esperas) <= cfg.get("espera_sin_trabajo_min", 5) * 60 * 6
+
+
 def test_descargador_no_termina_si_el_apoyado_esta_en_pausa(carpetas, cfg):
     cfg = {**cfg, "desactivar_al_terminar": True, "vueltas_vacias_para_terminar": 2,
            "apoyo": {"licitaciones": "compras_agiles"}}
@@ -867,3 +880,19 @@ def test_ordenar_secciones_pone_bases_primero_y_recorta_formularios():
     orden = [l for l in res.splitlines() if l.startswith("=====")]
     assert orden[0] == "===== FICHA =====" and orden[1] == "===== BASES_ADMINISTRATIVAS.pdf ====="
     assert orden[2] == "===== OTRO.pdf =====" and "[Formulario recortado" in res and len(res) < 3000
+
+
+def test_sin_adjuntos_ni_ficha_es_no_disponible(carpetas, cfg):
+    _preparar_listado(carpetas, "1-1-COT26")
+    f = trabajadores.siguiente_libre(carpetas, "compras_agiles", "d1")
+    vacia = lambda *a, **k: 'RESULTADO: {"estado": "sin_adjuntos", "archivos": 0, "nota": ""}'
+    assert trabajadores.descargar_una(carpetas, cfg, "compras_agiles", 1, f, vacia) == "no_disponible"
+    assert "1-1-COT26" not in carpetas.listas("compras_agiles") and trabajadores.saltada(carpetas, "1-1-COT26")
+
+
+def test_analista_no_gasta_claude_sin_texto(carpetas, cfg):
+    c = _lista(carpetas, "compras_agiles", "4-4-COT26")
+    (c / "texto.txt").write_text("\n", encoding="utf-8")
+    ok = trabajadores.analizar_una(carpetas, cfg, "compras_agiles", "4-4-COT26", "E", "X", "jr",
+                                   lambda *a, **k: pytest.fail("no debe llamar a Claude"))
+    assert not ok and not c.exists()                                         # vuelve a la cola de descarga

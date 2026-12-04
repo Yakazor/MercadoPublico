@@ -31,9 +31,54 @@ def _pdf(ruta: Path, pdftotext: str) -> str:
     return salida.stdout.decode("utf-8", errors="replace")
 
 
+TESSERACT = [r"C:\Program Files\Tesseract-OCR\tesseract.exe", "tesseract"]
+TESSDATA = Path.home() / ".radar_ocr" / "tessdata"     # spa.traineddata (tessdata_fast)
+MAX_PAGINAS_OCR = 40
+
+
+def _tesseract() -> str | None:
+    return next((t for t in TESSERACT if Path(t).exists() or shutil.which(t)), None)
+
+
+def _ocr_tesseract(ruta: Path, max_paginas: int = MAX_PAGINAS_OCR) -> str | None:
+    """OCR sin Ghostscript (04-12): pypdfium2 pasa cada página a imagen y Tesseract (español) la lee."""
+    tesseract = _tesseract()
+    if not tesseract:
+        return None
+    try:
+        import pypdfium2
+    except ImportError:
+        return None
+    extra = ["--tessdata-dir", str(TESSDATA)] if (TESSDATA / "spa.traineddata").exists() else []
+    paginas = []
+    pdf = pypdfium2.PdfDocument(str(ruta))
+    try:
+        total = len(pdf)
+        with tempfile.TemporaryDirectory() as tmp:
+            for i in range(min(total, max_paginas)):
+                imagen = Path(tmp) / f"p{i}.png"
+                pdf[i].render(scale=200 / 72).to_pil().save(imagen)
+                # A un archivo, no a stdout: en la consola de Windows Tesseract no escribe en UTF-8 (acentos rotos).
+                base = Path(tmp) / f"p{i}"
+                subprocess.run([tesseract, str(imagen), str(base), "-l", "spa", *extra],
+                               capture_output=True, timeout=180)
+                salida = base.with_suffix(".txt")
+                if salida.exists():
+                    paginas.append(salida.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n"))
+    finally:
+        pdf.close()
+    texto = "\f".join(paginas)                     # salto de página, como pdftotext
+    if total > max_paginas:
+        texto += f"\n\n[OCR de las primeras {max_paginas} de {total} páginas]"
+    return texto
+
+
 def _ocr(ruta: Path, ocrmypdf: str, pdftotext: str) -> str | None:
     if not shutil.which(ocrmypdf):
-        return None
+        try:
+            return _ocr_tesseract(ruta)
+        except Exception:  # noqa: BLE001 — un PDF raro no debe frenar la extracción
+            return None
     with tempfile.TemporaryDirectory() as tmp:
         destino = Path(tmp) / "ocr.pdf"
         r = subprocess.run([ocrmypdf, "-l", "spa", "--skip-text", "-q", str(ruta), str(destino)],
@@ -156,7 +201,7 @@ _SECCION = re.compile(r"^===== (.+?) =====$", re.M)
 
 
 def prioridad(nombre: str) -> int:
-    nombre = re.sub(r"[_\-.]+", " ", nombre)          # «ACTA_COMISION.pdf»:  no corta en «_»
+    nombre = re.sub(r"[_\-.]+", " ", nombre)          # «ACTA_COMISION.pdf»: \b no corta en «_»
     for valor, patron in _PRIORIDAD:
         if patron.search(nombre):
             return valor
