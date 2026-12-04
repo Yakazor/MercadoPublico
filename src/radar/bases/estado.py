@@ -62,4 +62,9 @@ def escribir_estado(carpetas: Carpetas) -> str:
         (carpetas.raiz / "ESTADO.md").write_text(texto, encoding="utf-8")
     except PermissionError:  # OneDrive subiéndolo: se reescribe en la siguiente vuelta
         pass
+    try:                     # visualizador local (04-12); nunca debe frenar al bot
+        from .panel import escribir_panel
+        escribir_panel(carpetas, r)
+    except Exception as e:   # noqa: BLE001
+        carpetas.anotar("panel", f"no se pudo escribir PANEL.html: {e}"[:300], "AVISO")
     return texto

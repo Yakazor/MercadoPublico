@@ -356,14 +356,33 @@ def _fecha_pub(catalogo: dict, codigo: str) -> str:
     return str(catalogo.get(codigo, {}).get("fecha_publicacion") or "")
 
 
+MAX_FALLOS = 2
+
+
+def _ruta_fallos(carpetas: Carpetas):
+    return carpetas.raiz / "analisis" / "_fallos.json"
+
+
+def anotar_fallo(carpetas: Carpetas, clave: str) -> int:
+    ruta = _ruta_fallos(carpetas)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    with bloqueo(ruta):
+        fallos = leer_json(ruta, {})
+        fallos[clave] = fallos.get(clave, 0) + 1
+        escribir_json(ruta, fallos)
+    return fallos[clave]
+
+
 def candidatas(carpetas: Carpetas) -> dict[str, list[str]]:
     """Por equipo: carpetas «listo» sin análisis, o devueltas por el director; de la más nueva a la más antigua."""
     catalogo = leer_json(carpetas.catalogo, {})
     publicados = leer_json(carpetas.publicados, {})
+    # 04-12: lo que falló MAX_FALLOS veces (p. ej. bases vacías o solo escaneadas) se deja para revisar a mano.
+    fallos = leer_json(_ruta_fallos(carpetas), {})
     res = {}
     for equipo in EQUIPOS:
         cods = [c for c in carpetas.listas(equipo)
-                if not carpetas.analisis(equipo, c).exists()
+                if (not carpetas.analisis(equipo, c).exists() and fallos.get(f"{equipo}/{c}", 0) < MAX_FALLOS)
                 or publicados.get(f"{equipo}/{c}", {}).get("estado") == "devuelto"]
         res[equipo] = sorted(cods, key=lambda c: _fecha_pub(catalogo, c), reverse=True)
     return res
@@ -488,6 +507,9 @@ def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empres
         raise
     except (OSError, claude_cli.ErrorClaude, KeyError, TimeoutError) as e:
         carpetas.anotar(quien, f"{codigo}: no se pudo analizar — {e}"[:400], "ERROR")
+        if anotar_fallo(carpetas, clave) >= MAX_FALLOS:
+            carpetas.anotar(quien, f"{codigo}: falló {MAX_FALLOS} veces; se deja para revisar a mano "
+                                   f"(borrar su línea en analisis/_fallos.json para reintentar)", "AVISO")
         return False
     finally:
         carpetas.liberar(carpetas.analisis_tomadas, codigo)

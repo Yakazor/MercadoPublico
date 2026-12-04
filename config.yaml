@@ -1800,7 +1800,7 @@ bases:
   analistas: 1                               # 03-12 08:30: 1 (con 3, el límite de 5 h de Claude duró ~40 min)
   # Prioridad a las descargas: los analistas (Sonnet) y el director esperan a que Haiku termine la cola y parten
   # cuando quedan `analistas_esperan_hasta` o menos por bajar, o desde `analistas_libres_desde` (lo que pase antes).
-  analistas_esperan_descargas: true
+  analistas_esperan_descargas: false   # 04-12 18:35 (usuaria): Sonnet analiza ya; el director sigue esperando (director_espera_todo)
   analistas_esperan_hasta: 5
   analistas_libres_desde: null               # 04-12 09:30: prioridad a las descargas (usuaria); antes "2026-12-03 03:11"
   # Tras un bloqueo de Mercado Público (403, sitio saturado; no captcha), el reanudador quita DETENER desde esta

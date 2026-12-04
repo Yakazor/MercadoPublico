@@ -792,6 +792,23 @@ def test_analistas_no_esperan_si_los_descargadores_terminaron(carpetas, cfg, mon
     assert trabajadores.espera_por_descargas(carpetas, cfg) is None
 
 
+def test_analisis_que_falla_dos_veces_se_deja(carpetas):
+    _lista(carpetas, "compras_agiles", "9-9-COT26")
+    assert trabajadores.candidatas(carpetas)["compras_agiles"] == ["9-9-COT26"]
+    trabajadores.anotar_fallo(carpetas, "compras_agiles/9-9-COT26")
+    assert trabajadores.candidatas(carpetas)["compras_agiles"] == ["9-9-COT26"]
+    trabajadores.anotar_fallo(carpetas, "compras_agiles/9-9-COT26")
+    assert trabajadores.candidatas(carpetas)["compras_agiles"] == []
+
+
+def test_panel_se_genera(carpetas):
+    from radar.bases import estado
+    _lista(carpetas, "licitaciones", "1-1-LE26")
+    estado.escribir_estado(carpetas)
+    html = (carpetas.raiz / "PANEL.html").read_text(encoding="utf-8")
+    assert "Licitaciones" in html and "<svg" in html and 'http-equiv="refresh"' in html
+
+
 def test_analistas_terminan_en_orden(carpetas, cfg, tmp_path):
     from radar.bases import cierre
     (tmp_path / ".claude").mkdir()
