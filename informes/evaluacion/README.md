@@ -1,6 +1,6 @@
 # Evaluación comercial de licitaciones
 
-Actualizado: 2026-12-04. 562 oportunidades vigentes en el Excel, 13 con precios de mercado evaluadas: 0 GO, 0 GO con condiciones, 5 con falta de precio (menos del 80 % de las líneas) y 8 NO GO.
+Actualizado: 2026-12-04. 1046 oportunidades vigentes en el Excel, 14 con precios de mercado evaluadas: 0 GO, 0 GO con condiciones, 5 con falta de precio (menos del 80 % de las líneas) y 9 NO GO.
 
 - [Excel con todas las licitaciones, la evaluación y el Claude Log](Licitaciones_evaluadas.xlsx)
 
@@ -15,8 +15,8 @@ Actualizado: 2026-12-04. 562 oportunidades vigentes en el Excel, 13 con precios 
 | [2063-9-L126](https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=2063-9-L126) Artículos de oficina - SC242 | 2026-12-10 | $526.724 | $530.000 | -1 % | Medio | 45% | ⚪ FALTA PRECIO | [informe](licitaciones/2063-9-L126_informe.md) · [GO/NO GO](licitaciones/2063-9-L126_go_no_go.md) · [correos](licitaciones/2063-9-L126_correos.md) |
 | [2765-682-COT26](https://buscador.mercadopublico.cl/ficha?code=2765-682-COT26) MATERIALES ELÉCTRICOS | 2026-12-04 | $1.699.490 | $7.120.000 | 13 % | Alto | 50% | 🔴 NO GO | [informe](licitaciones/2765-682-COT26_informe.md) · [GO/NO GO](licitaciones/2765-682-COT26_go_no_go.md) · [correos](licitaciones/2765-682-COT26_correos.md) |
 | [1481-35-COT26](https://buscador.mercadopublico.cl/ficha?code=1481-35-COT26) Cotización Artículos de Librería y otros – Saat Colegio Alta | 2026-12-05 | $3.247.123 | $3.000.000 | 10 % | Alto | 5% | 🔴 NO GO | [informe](licitaciones/1481-35-COT26_informe.md) · [GO/NO GO](licitaciones/1481-35-COT26_go_no_go.md) · [correos](licitaciones/1481-35-COT26_correos.md) |
+| [1557-266-COT26](https://buscador.mercadopublico.cl/ficha?code=1557-266-COT26) COMPRA DE INSUMOS DE ASEO NO COTIZADOS EN C.A. ANTERIOR, HOS | 2026-12-07 | $1.761.480 | $1.600.000 | 9 % | Medio | 5% | 🔴 NO GO | [informe](licitaciones/1557-266-COT26_informe.md) · [GO/NO GO](licitaciones/1557-266-COT26_go_no_go.md) · [correos](licitaciones/1557-266-COT26_correos.md) |
 | [2785-964-COT26](https://buscador.mercadopublico.cl/ficha?code=2785-964-COT26) SDA 6690 UTILES DE ASEO Y PRESENTACIÓN PERSONAL CONVENIO COM | 2026-12-04 | $1.064.045 | $797.000 | 5 % | Alto | 5% | 🔴 NO GO | [informe](licitaciones/2785-964-COT26_informe.md) · [GO/NO GO](licitaciones/2785-964-COT26_go_no_go.md) · [correos](licitaciones/2785-964-COT26_correos.md) |
-| [1403-541-COT26](https://buscador.mercadopublico.cl/ficha?code=1403-541-COT26) COMPRA DE MATERIALES DE CONSTRUCCION PARA HABILITAR DEPENDEN | 2026-12-04 | $633.226 | $3.434.739 | -4 % | Alto | 50% | 🔴 NO GO | [informe](licitaciones/1403-541-COT26_informe.md) · [GO/NO GO](licitaciones/1403-541-COT26_go_no_go.md) · [correos](licitaciones/1403-541-COT26_correos.md) |
 | [3200-471-COT26](https://buscador.mercadopublico.cl/ficha?code=3200-471-COT26) ADQUISICIÓN DE INSUMOS DE ESCRITORIO, IMPRESORA Y TINTAS. | 2026-12-05 | $450.967 | $380.000 | -1 % | Alto | 5% | 🔴 NO GO | [informe](licitaciones/3200-471-COT26_informe.md) · [GO/NO GO](licitaciones/3200-471-COT26_go_no_go.md) · [correos](licitaciones/3200-471-COT26_correos.md) |
 
 ## Qué hacer ahora

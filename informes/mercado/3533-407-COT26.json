@@ -1,0 +1,39 @@
+{
+ "codigo": "3533-407-COT26",
+ "nombre": "Adquisición de pizarra para ser utilizada por el personal de la reserva del RC N° 3 Húsares",
+ "fecha_consulta": "2026-12-04",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Pizarra acrílica 90x120",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Pizarra 90x120 cm IGPP9-12EC blanco (iGPro)",
+     "url": "https://www.easy.cl/pizarra-90x120-cm-igpp9-12ec-blanco-1378281/p",
+     "precio": 49990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 42008.4,
+     "coincidencia": "aproximada",
+     "nota": "Más barata; confirmar que la superficie sea acrílica.",
+     "fecha_consulta": "2026-12-04"
+    },
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Pizarra acrílica 90x120 cm blanco (Bi-Silque)",
+     "url": "https://www.easy.cl/pizarra-acrilica-90x120-cm-blanco-1367344/p",
+     "precio": 69990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 58815.13,
+     "coincidencia": "exacta",
+     "nota": "Acrílica, medida exacta.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  }
+ ]
+}

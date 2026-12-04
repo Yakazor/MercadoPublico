@@ -1,0 +1,26 @@
+{
+ "codigo": "1557-266-COT26",
+ "nombre": "COMPRA DE INSUMOS DE ASEO NO COTIZADOS EN C.A. ANTERIOR, HOSPITAL DE HUASCO",
+ "fecha_consulta": "2026-12-04",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Rollo paños multiuso 40 un 25x27 amarillo",
+   "opciones": [
+    {
+     "tienda": "Paris (vendido por Easy)",
+     "producto_mercado": "Paño multiuso viscosa amarillo 25x27 cm 40 unidades",
+     "url": "https://www.paris.cl/pano-multiuso-viscosa-amarillo-25x27-cm-40-unidades-EAXCRP2T2T.html",
+     "precio": 6990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 5873.95,
+     "coincidencia": "exacta",
+     "nota": "Medida y cantidad exactas; confirmar stock de 200 rollos o pedir precio mayorista.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  }
+ ]
+}
