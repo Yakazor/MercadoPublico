@@ -15,6 +15,7 @@ Uso (desde la raíz del repositorio, con el Python del proyecto):
     python scripts/bot_bases.py vigilar                     # reinicia trabajadores pegados (cada 5 min)
     python scripts/bot_bases.py reanudar                    # quita DETENER si fue un bloqueo (cada 30 min)
     python scripts/bot_bases.py estado                      # reescribe y muestra ESTADO.md
+    python scripts/bot_bases.py ocr                         # OCR a los escaneados aún sin analizar
 """
 import argparse
 import json
@@ -46,7 +47,7 @@ def main(argv=None) -> int:
     a.add_argument("--una", action="store_true")
     e = sub.add_parser("extraer")
     e.add_argument("carpeta", type=Path)
-    for orden in ("dirigir", "publicar", "ordenar", "vigilar", "reanudar", "estado"):
+    for orden in ("dirigir", "publicar", "ordenar", "vigilar", "reanudar", "estado", "ocr"):
         sub.add_parser(orden)
     args = p.parse_args(argv)
 
@@ -142,6 +143,8 @@ def main(argv=None) -> int:
         print(vigilante.vigilar(carpetas, cfg))
     elif args.orden == "reanudar":
         print(reanudador.reanudar(carpetas, cfg))
+    elif args.orden == "ocr":
+        print(json.dumps(trabajadores.ocr_pendientes(carpetas, cfg), ensure_ascii=False))
     if args.orden != "crear":
         texto = escribir_estado(carpetas)
         if args.orden == "estado":

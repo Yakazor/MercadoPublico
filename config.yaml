@@ -1895,7 +1895,10 @@ bases:
     compras_agiles: ["~/OneDrive/Desktop/RadarBases/licitaciones/agente1/_descargas", "", ""]
   pdftotext: "C:/Program Files/Git/mingw64/bin/pdftotext.exe"
   ocrmypdf: "ocrmypdf"                       # opcional; si no está, el PDF escaneado queda anotado
-  max_caracteres_analisis: 120000            # texto que se le pasa al analista (se corta con aviso)
+  # Texto que se le pasa al analista (se corta con aviso). 04-12: 120000 → 60000, pero la ficha, las bases, EETT e
+  # itemizado (van primero) entran completas hasta `max_caracteres_bases`: lo cortado son anexos y trámite.
+  max_caracteres_analisis: 60000
+  max_caracteres_bases: 120000
   # Publicación: el único que sube a GitHub. Repositorio y rama aparte para no chocar con el trabajo a mano.
   # Copia de trabajo propia (git worktree) para que el publicador no choque con el trabajo a mano.
   repo_publicacion: "~/Proyectos/Radar-publicacion"

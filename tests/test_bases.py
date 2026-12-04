@@ -896,3 +896,28 @@ def test_analista_no_gasta_claude_sin_texto(carpetas, cfg):
     ok = trabajadores.analizar_una(carpetas, cfg, "compras_agiles", "4-4-COT26", "E", "X", "jr",
                                    lambda *a, **k: pytest.fail("no debe llamar a Claude"))
     assert not ok and not c.exists()                                         # vuelve a la cola de descarga
+
+
+def test_ocr_pendientes_solo_sin_analizar(carpetas, cfg, monkeypatch):
+    hechas = []
+
+    def falso(carpeta, *a):
+        hechas.append(carpeta.name)
+        return {"leidos": ["B.pdf"], "escaneados": [], "no_leidos": []}
+
+    monkeypatch.setattr(trabajadores, "extraer_carpeta", falso)
+    for cod in ("1-1-LE26", "2-2-LE26", "3-3-LE26"):
+        c = _lista(carpetas, "licitaciones", cod)
+        escribir_json(c / "resultado.json", {"extraccion": {"escaneados": ["B.pdf"] if cod != "3-3-LE26" else []}})
+    carpetas.analisis("licitaciones", "2-2-LE26").parent.mkdir(parents=True, exist_ok=True)
+    carpetas.analisis("licitaciones", "2-2-LE26").write_text("# ya", encoding="utf-8")
+    cuenta = trabajadores.ocr_pendientes(carpetas, cfg, avisar=lambda m: None)
+    assert hechas == ["1-1-LE26"] and cuenta["pdf_a_texto"] == 1
+    assert leer_json(carpetas.agente("licitaciones", 1) / "1-1-LE26" / "resultado.json", {})["extraccion"]["escaneados"] == []
+
+
+def test_tope_deja_completas_las_bases():
+    from radar.bases.extractor import fin_prioritarias
+    t = "===== FICHA =====\nf\n===== BASES.pdf =====\n" + "b" * 90 + "\n===== CDP.pdf =====\nc\n"
+    fin = fin_prioritarias(t)
+    assert t[:fin].endswith("b" * 90 + "\n") and "CDP" not in t[:fin]

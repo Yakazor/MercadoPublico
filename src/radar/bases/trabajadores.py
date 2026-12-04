@@ -15,7 +15,7 @@ from . import cierre, claude_cli
 from .carpetas import (EQUIPOS, Carpetas, ahora, bloqueo, borrar_con_reintentos, escribir_json, leer_json,
                        mover_con_reintentos)
 from .estado import escribir_estado
-from .extractor import FICHA, extraer_carpeta, ordenar_secciones, prioridad
+from .extractor import FICHA, extraer_carpeta, fin_prioritarias, ordenar_secciones, prioridad
 
 ESTADOS_OK = ("ok", "sin_adjuntos")
 
@@ -494,7 +494,10 @@ def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empres
     try:
         texto = (carpeta / "texto.txt").read_text(encoding="utf-8", errors="replace")
         texto = ordenar_secciones(texto)                 # bases primero, formularios recortados (04-12)
-        tope = cfg.get("max_caracteres_analisis", 120000)
+        # Tope (04-12): lo normal es `max_caracteres_analisis`, pero las bases/EETT/itemizado (que van primero)
+        # entran completas hasta `max_caracteres_bases`; lo que se corta son anexos y trámites.
+        tope = min(max(cfg.get("max_caracteres_analisis", 60000), fin_prioritarias(texto)),
+                   cfg.get("max_caracteres_bases", 120000))
         if len(texto) > tope:
             texto = texto[:tope] + f"\n\n[Texto cortado: tenía {len(texto)} caracteres; revisar el resto en los archivos]"
         datos = leer_json(carpetas.catalogo, {}).get(codigo, {"codigo": codigo})
@@ -561,6 +564,32 @@ def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empres
         return False
     finally:
         carpetas.liberar(carpetas.analisis_tomadas, codigo)
+
+
+def ocr_pendientes(carpetas: Carpetas, cfg: dict, avisar=print) -> dict:
+    """Rehace texto.txt (con OCR) de las carpetas sin analizar que tienen PDF escaneados (04-12, auditoría: el
+    analista los leía como imagen, ~1.500 tokens por página; con OCR van como texto). Cuenta lo que logró."""
+    cuenta = {"carpetas": 0, "pdf_a_texto": 0, "siguen_escaneados": 0}
+    for equipo in EQUIPOS:
+        for codigo, carpeta in carpetas.listas(equipo).items():
+            ruta = carpeta / "resultado.json"
+            resultado = leer_json(ruta, {})
+            antes = resultado.get("extraccion", {}).get("escaneados", [])
+            if not antes or carpetas.analisis(equipo, codigo).exists():
+                continue
+            if not carpetas.tomar(carpetas.analisis_tomadas, codigo, "ocr"):
+                continue                                  # la está analizando alguien
+            try:
+                extraccion = extraer_carpeta(carpeta, cfg.get("pdftotext", "pdftotext"), cfg.get("ocrmypdf", "ocrmypdf"))
+                escribir_json(ruta, {**resultado, "extraccion": extraccion})
+            finally:
+                carpetas.liberar(carpetas.analisis_tomadas, codigo)
+            cuenta["carpetas"] += 1
+            cuenta["pdf_a_texto"] += len(antes) - len(extraccion["escaneados"])
+            cuenta["siguen_escaneados"] += len(extraccion["escaneados"])
+            avisar(f"{equipo}/{codigo}: {len(antes) - len(extraccion['escaneados'])} de {len(antes)} con OCR")
+    carpetas.anotar("ocr", f"OCR de pendientes: {cuenta}")
+    return cuenta
 
 
 def pendientes_descarga(carpetas: Carpetas) -> int:

@@ -208,6 +208,16 @@ def prioridad(nombre: str) -> int:
     return 2
 
 
+def fin_prioritarias(texto: str) -> int:
+    """Dónde terminan, en un texto ya ordenado, las secciones de prioridad 1 (ficha, bases, EETT, itemizado)."""
+    marcas = list(_SECCION.finditer(texto))
+    fin = 0
+    for i, m in enumerate(marcas):
+        if prioridad(m.group(1)) <= 1:
+            fin = marcas[i + 1].start() if i + 1 < len(marcas) else len(texto)
+    return fin
+
+
 def ordenar_secciones(texto: str, recorte_formularios: int = 1500) -> str:
     """Reordena las secciones «===== archivo =====» de texto.txt por importancia y recorta los formularios."""
     marcas = list(_SECCION.finditer(texto))
