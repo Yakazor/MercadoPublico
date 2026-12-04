@@ -562,7 +562,9 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int | str, raiz_repo: Path,
                 toma.unlink(missing_ok=True)
         # Prioridad a las descargas (pedido de la usuaria, 03-12): mientras la cola de descargas sea grande, el
         # analista no gasta Sonnet; arranca cuando Haiku la termina (o baja de `analistas_esperan_hasta`).
-        pendientes = espera_por_descargas(carpetas, cfg)
+        # 04-12 18:20 (usuaria): el jr Haiku puede partir sin esperar (`analista_jr.sin_espera`).
+        sin_espera = n == "jr" and (cfg.get("analista_jr") or {}).get("sin_espera")
+        pendientes = None if sin_espera else espera_por_descargas(carpetas, cfg)
         if pendientes is not None:
             carpetas.latir(quien, f"sin trabajo: espera que terminen las descargas ({pendientes} pendientes)",
                            avance=False)

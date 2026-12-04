@@ -1867,6 +1867,7 @@ bases:
     activo: true
     modelo: "claude-haiku-5-5"
     equipos: ["compras_agiles"]
+    sin_espera: true          # 04-12 18:20 (usuaria): parte sin esperar las descargas
   modelos:
     descargador: "claude-haiku-5-5"
     analista: "claude-sonnet-5-5"
