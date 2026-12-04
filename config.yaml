@@ -1794,7 +1794,7 @@ bases:
     compras_agiles: 1
   # Partir con 1 + 1 y subir de a uno mirando registro.log; nunca más de 3 + 3 sin la usuaria.
   descargadores:
-    licitaciones: 2                          # 03-12 20:30: 2 (perfil «Bot licitaciones 2» reactivado a pedido de la usuaria)
+    licitaciones: 3                          # 03-12 22:45: 3 (perfil nuevo «Bot licitaciones 3», Profile 6)
     compras_agiles: 1
   maximo_por_equipo: 3
   analistas: 1                               # 03-12 08:30: 1 (con 3, el límite de 5 h de Claude duró ~40 min)
@@ -1875,7 +1875,8 @@ bases:
   # «Bot compras 1» (perfil 2, 83aa0e37…). Nunca el Chrome
   # personal (bbf4e140…) ni el de otro computador con la misma cuenta (17c40c39…): la extensión los marca «local» igual.
   navegadores:
-    licitaciones: ["ce96972b-a09a-4df0-a3e3-109ed8d7a45b", "e3abed7a-5901-42b0-a820-57771484a7f0", ""]
+    licitaciones: ["ce96972b-a09a-4df0-a3e3-109ed8d7a45b", "e3abed7a-5901-42b0-a820-57771484a7f0",
+                   "7dd5ead4-8418-49d1-a038-e6660b63c9bb"]
     compras_agiles: ["83aa0e37-9884-4c2a-9298-6ec2c6b60293", "", ""]
   # Carpeta de descargas de cada agente si no es la de su perfil (<equipo>/agenteN/_descargas). Vacío = esa.
   # Ej.: «~/Downloads» para usar un Chrome sin cambiarle la configuración (se mueve solo lo que bajó ese agente).
@@ -1883,7 +1884,8 @@ bases:
   # de un agente). Al sumar agentes, darle a cada uno su carpeta aquí para que no choque con estas.
   carpetas_descargas:
     licitaciones: ["~/OneDrive/Desktop/RadarBases/licitaciones/agente2/_descargas",
-                   "~/OneDrive/Desktop/RadarBases/licitaciones/agente3/_descargas", ""]
+                   "~/OneDrive/Desktop/RadarBases/licitaciones/agente3/_descargas",
+                   "~/OneDrive/Desktop/RadarBases/licitaciones/agente4/_descargas"]
     compras_agiles: ["~/OneDrive/Desktop/RadarBases/licitaciones/agente1/_descargas", "", ""]
   pdftotext: "C:/Program Files/Git/mingw64/bin/pdftotext.exe"
   ocrmypdf: "ocrmypdf"                       # opcional; si no está, el PDF escaneado queda anotado
