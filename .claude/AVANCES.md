@@ -139,6 +139,13 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-04 — Limpieza de ramas (pedido de la usuaria)
+
+- Auditoría del repositorio: rama principal sana (611 pruebas, workflows en verde, sin PR abiertos, sin datos personales ni claves en el código).
+- Se borraron 14 ramas ya unidas o reemplazadas: feature/plataforma, feature/ordenes-compra, feature/arreglo-ficha, feature/buscar-proveedores, feature/bitacora-pr9, feature/actualizacion-diaria, feature/diseno-wherex, feature/rubro-libros, feature/auditoria-datos (su arreglo ya estaba en la principal), fix/boton-1er-llamado y las cinco fix/compras-agiles-*.
+- La entrada de bitácora del 20-11 (skill compra-agil-cotizacion) que estaba solo en claude/funny-dirac-hd50ze se trajo aquí y esa rama se borró.
+- Se mantienen: datos, censo, bases, bot/informes-bases (datos) y feature/bot-bases, prueba/descargar-bases, feature/bases-pc (bot de bases, sin unir).
+
 ### 2026-12-04 17:20 — «Actualiza el radar» (pedido en el chat)
 
 - Radar al día (18:58 UTC); Compras Ágiles hasta 16:00 con HTTP 429 (corrida programada en curso). Lote: 929-225 (adjunto), 1271357-113 (marca específica), 1218393-364 3/19, 1057536-1575 6/20.
@@ -364,6 +371,18 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 - El radar programado no corrió en 12 h; se disparó con el archivo disparador y terminó bien. Compras Ágiles al día hasta 21-11 08:24.
 - Precios nuevos (Compras Ágiles de 2º llamado): 1057499-349-COT26 3/9 (NO GO: TV 50" ~$370 mil x5 + refrigerador ya pasan los $3 M), 2403-1020-COT26 1/10 (NO GO no concluyente), 2585-1578-COT26 1/19 y 4044-688-COT26 1/16 (falta precio). Precios de resultados de búsqueda, sin abrir las páginas.
 - Evaluación: 0 GO, 2 GO con condiciones (994-42-LE26, 4590-26-LE26), 8 falta precio, 10 NO GO. 340 Compras Ágiles abiertas de 2º llamado (28 en Los Lagos).
+
+### 2026-11-20 — Skill «compra-agil-cotizacion» (flujo para postular a Compras Ágiles)
+
+- Pedido: usar la primera postulación (Compra Ágil 5251-1408-COT26, UTEM) como base y dejar un flujo para las
+  siguientes, con más atención a los detalles. Se creó la skill personal `~/.claude/skills/compra-agil-cotizacion/SKILL.md`
+  con el texto exacto entregado por la usuaria (también está sincronizada en la cuenta como
+  `anthropic-skills:compra-agil-cotizacion`). No se copia al repo: es público y la skill trae nombres de personas.
+- Resumen del flujo: Paso 0 verificar cuenta/oferente, leer bases y contrastar specs (tolerancias, materiales,
+  normas) **al inicio**, con una sola lista de riesgos; Paso 1 formulario (valor unitario neto por ID de línea,
+  despacho, detalle ≤255 caracteres, vigencia, adjuntos); Paso 2 cotización detallada + fichas y anexos firmados
+  (fecha real de envío, datos consistentes, solo PDF); Paso 3 checklist y resumen final, enviar solo con «envía».
+- En sesiones en la nube `~/.claude` se borra al cerrar el contenedor; la copia que persiste es la de la cuenta.
 
 ### 2026-11-20 — Estilo de marketplace (WherEX) en la plataforma
 
