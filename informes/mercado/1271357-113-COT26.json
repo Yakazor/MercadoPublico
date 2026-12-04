@@ -51,5 +51,10 @@
    "opciones": [],
    "nota": "Implementos de malabarismo de marca específica (Cabeza de Martillo): cotizar con la tienda de la marca."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

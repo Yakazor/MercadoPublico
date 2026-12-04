@@ -48,7 +48,9 @@
      "precio_unitario_neto": 8394.96,
      "coincidencia": "equivalente",
      "nota": "",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -67,7 +69,11 @@
      "precio_unitario_neto": 4613.45,
      "coincidencia": "exacta",
      "nota": "En Lider aparece a $3.990 (vendedor Ansaldo Chile).",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-04",
+     "precio_pagina": 5490.0,
+     "verificacion_pagina": "2026-12-04: la página muestra $5.490."
     }
    ]
   },
@@ -86,7 +92,9 @@
      "precio_unitario_neto": 8394.96,
      "coincidencia": "exacta",
      "nota": "Vendido y despachado por Lider.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -105,7 +113,11 @@
      "precio_unitario_neto": 16798.32,
      "coincidencia": "equivalente",
      "nota": "Versión Harmonies (juego completo); confirmar si aceptan otra edición.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-04",
+     "precio_pagina": 19990.0,
+     "verificacion_pagina": "2026-12-04: la página muestra $19.990."
     }
    ]
   },
@@ -142,7 +154,9 @@
      "precio_unitario_neto": 50411.76,
      "coincidencia": "aproximada",
      "nota": "Caro: un ajedrez magnético de viaje debería costar bastante menos (por confirmar).",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -173,7 +187,9 @@
      "precio_unitario_neto": 10915.97,
      "coincidencia": "exacta",
      "nota": "",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -201,5 +217,10 @@
    "opciones": [],
    "nota": "Sin precio ligado a página de producto en esta búsqueda."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 6,
+  "verificadas": 2
+ }
 }

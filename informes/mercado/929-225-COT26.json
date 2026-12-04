@@ -51,5 +51,10 @@
    "opciones": [],
    "nota": "Las bases técnicas de los balones están en un adjunto: no se cotiza hasta leerlo."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

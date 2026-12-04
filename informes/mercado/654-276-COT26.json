@@ -18,9 +18,18 @@
      "precio_unitario_neto": 33605.04,
      "coincidencia": "exacta",
      "nota": "Vendedor marketplace. En Sodimac hay de 16\" desde $25.990 (por confirmar).",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-04",
+     "precio_pagina": 39990.0,
+     "verificacion_pagina": "2026-12-04: la página muestra $39.990."
     }
    ]
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 1,
+  "verificadas": 1
+ }
 }

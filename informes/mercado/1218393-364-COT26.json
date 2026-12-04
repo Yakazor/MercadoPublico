@@ -18,7 +18,11 @@
      "precio_unitario_neto": 191588.24,
      "coincidencia": "exacta",
      "nota": "En la misma categoría aparece Ubermann 14\" 2400 W a $199.990.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-04",
+     "precio_pagina": 227991.0,
+     "verificacion_pagina": "2026-12-04: la página muestra $227.991."
     }
    ]
   },
@@ -73,7 +77,10 @@
      "precio_unitario_neto": 52344.54,
      "coincidencia": "exacta",
      "nota": "Marketplace con vendedor validado; en Lider $79.490.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "precio_pagina": 157188.0,
+     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $157.188, no $62.290: puede haber cambiado."
     }
    ]
   },
@@ -128,7 +135,9 @@
      "precio_unitario_neto": 46210.08,
      "coincidencia": "equivalente",
      "nota": "Confirmar que sea de 2 líneas.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -156,5 +165,10 @@
    "opciones": [],
    "nota": "Sin precio ligado a página de producto en esta búsqueda."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 3,
+  "verificadas": 1
+ }
 }

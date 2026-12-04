@@ -18,7 +18,9 @@
      "precio_unitario_neto": 12596.64,
      "coincidencia": "exacta",
      "nota": "",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -43,7 +45,11 @@
      "precio_unitario_neto": 11504.2,
      "coincidencia": "equivalente",
      "nota": "Soft touch N°5.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-04",
+     "precio_pagina": 13490.0,
+     "verificacion_pagina": "2026-12-04: la página muestra $13.490."
     }
    ]
   },
@@ -68,7 +74,11 @@
      "precio_unitario_neto": 11504.2,
      "coincidencia": "equivalente",
      "nota": "Soft touch N°5.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-04",
+     "precio_pagina": 13490.0,
+     "verificacion_pagina": "2026-12-04: la página muestra $13.490."
     }
    ]
   },
@@ -84,5 +94,10 @@
    "opciones": [],
    "nota": "Sin precio ligado a página de producto en esta búsqueda."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 3,
+  "verificadas": 2
+ }
 }

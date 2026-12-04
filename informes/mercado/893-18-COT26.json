@@ -18,9 +18,18 @@
      "precio_unitario_neto": 210.0,
      "coincidencia": "equivalente",
      "nota": "Piden colores surtidos: confirmar packs de otros colores al mismo precio.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-04",
+     "precio_pagina": 24990.0,
+     "verificacion_pagina": "2026-12-04: la página muestra $24.990."
     }
    ]
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 1,
+  "verificadas": 1
+ }
 }
