@@ -856,3 +856,14 @@ def test_apoyo_se_apaga_al_final(carpetas, cfg):
     escribir_json(carpetas.publicados, {"licitaciones/1-1-LE26": {"estado": "publicado"}})
     assert cierre.cerrar_apoyo(carpetas, cfg, apagados.append)
     assert apagados == list(cierre.APOYO)
+
+
+def test_ordenar_secciones_pone_bases_primero_y_recorta_formularios():
+    from radar.bases.extractor import ordenar_secciones
+    texto = ("===== FICHA =====\nficha\n\n===== ACTA_COMISION.pdf =====\nacta\n\n"
+             "===== ANEXO_1_DECLARACION_JURADA.docx =====\n" + "x" * 5000 + "\n\n"
+             "===== BASES_ADMINISTRATIVAS.pdf =====\nbases\n\n===== OTRO.pdf =====\notro\n")
+    res = ordenar_secciones(texto)
+    orden = [l for l in res.splitlines() if l.startswith("=====")]
+    assert orden[0] == "===== FICHA =====" and orden[1] == "===== BASES_ADMINISTRATIVAS.pdf ====="
+    assert orden[2] == "===== OTRO.pdf =====" and "[Formulario recortado" in res and len(res) < 3000

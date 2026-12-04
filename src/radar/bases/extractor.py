@@ -137,3 +137,43 @@ def extraer_carpeta(carpeta: Path, pdftotext: str = "pdftotext", ocrmypdf: str =
         partes.append(f"===== {archivo.name} =====\n{texto}")
     (carpeta / TEXTO).write_text(limpiar("\n\n".join(partes)), encoding="utf-8")
     return res
+
+
+# ---------------------------------------------------------------- orden para el analista (04-12, auditoría)
+# texto.txt se arma en orden alfabético y el analista recibe solo los primeros `max_caracteres_analisis`:
+# «ACTA…» y «ANEXO…» quedaban antes que «BASES…» y en las licitaciones largas las bases se cortaban. Ahora van
+# primero la ficha y las bases/especificaciones, y los formularios (declaraciones juradas, identificación del
+# oferente…) se recortan: no traen requisitos y gastan tokens.
+_PRIORIDAD = [
+    (0, re.compile(r"FICHA", re.I)),
+    (1, re.compile(r"bases|t[ée]rminos? de referencia|\btdr\b|especificaci|\beett\b|requerimiento|aprueba|"
+                   r"itemizado|oferta econ[oó]mica|cotizaci", re.I)),
+    (3, re.compile(r"declaraci[oó]n|identificaci[oó]n|integridad|\bcdp\b|certificado|decreto|\bacta\b|"
+                   r"informe jur[ií]dico|pacto|garant[ií]a", re.I)),
+]
+_FORMULARIO = re.compile(r"declaraci[oó]n|identificaci[oó]n|integridad|pacto", re.I)
+_SECCION = re.compile(r"^===== (.+?) =====$", re.M)
+
+
+def prioridad(nombre: str) -> int:
+    nombre = re.sub(r"[_\-.]+", " ", nombre)          # «ACTA_COMISION.pdf»:  no corta en «_»
+    for valor, patron in _PRIORIDAD:
+        if patron.search(nombre):
+            return valor
+    return 2
+
+
+def ordenar_secciones(texto: str, recorte_formularios: int = 1500) -> str:
+    """Reordena las secciones «===== archivo =====» de texto.txt por importancia y recorta los formularios."""
+    marcas = list(_SECCION.finditer(texto))
+    if not marcas:
+        return texto
+    inicio = texto[:marcas[0].start()]
+    secciones = []
+    for i, m in enumerate(marcas):
+        fin = marcas[i + 1].start() if i + 1 < len(marcas) else len(texto)
+        nombre, cuerpo = m.group(1), texto[m.end():fin]
+        if _FORMULARIO.search(nombre) and prioridad(nombre) != 1 and len(cuerpo) > recorte_formularios:
+            cuerpo = cuerpo[:recorte_formularios] + f"\n[Formulario recortado: {len(cuerpo)} caracteres]\n"
+        secciones.append((prioridad(nombre), i, m.group(0) + cuerpo.rstrip() + "\n\n"))
+    return inicio + "".join(s for _, _, s in sorted(secciones))

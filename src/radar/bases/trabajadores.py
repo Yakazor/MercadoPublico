@@ -15,7 +15,7 @@ from . import cierre, claude_cli
 from .carpetas import (EQUIPOS, Carpetas, ahora, bloqueo, borrar_con_reintentos, escribir_json, leer_json,
                        mover_con_reintentos)
 from .estado import escribir_estado
-from .extractor import FICHA, extraer_carpeta
+from .extractor import FICHA, extraer_carpeta, ordenar_secciones, prioridad
 
 ESTADOS_OK = ("ok", "sin_adjuntos")
 
@@ -460,22 +460,29 @@ def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empres
     clave = f"{equipo}/{codigo}"
     try:
         texto = (carpeta / "texto.txt").read_text(encoding="utf-8", errors="replace")
+        texto = ordenar_secciones(texto)                 # bases primero, formularios recortados (04-12)
         tope = cfg.get("max_caracteres_analisis", 120000)
         if len(texto) > tope:
             texto = texto[:tope] + f"\n\n[Texto cortado: tenía {len(texto)} caracteres; revisar el resto en los archivos]"
         datos = leer_json(carpetas.catalogo, {}).get(codigo, {"codigo": codigo})
         nota = leer_json(carpetas.publicados, {}).get(clave, {}).get("nota", "")
         # PDF escaneados sin OCR: el analista los lee como imagen (solo lectura y solo esa carpeta).
-        escaneados = [carpeta / f for f in leer_json(carpeta / "resultado.json", {}).get("extraccion", {}).get("escaneados", [])
-                      if (carpeta / f).exists()]
+        escaneados = sorted((carpeta / f for f in leer_json(carpeta / "resultado.json", {}).get("extraccion", {})
+                             .get("escaneados", []) if (carpeta / f).exists()), key=lambda p: prioridad(p.name))
+        # Leer un PDF como imagen cuesta ~1.500 tokens por página: certificados, CDP, decretos y declaraciones
+        # van aparte y solo se leen si falta un dato clave (04-12, auditoría).
+        principales = [p for p in escaneados if prioridad(p.name) != 3]
+        secundarios = [p for p in escaneados if prioridad(p.name) == 3]
         aviso_escaneados = ""
         if escaneados:
             aviso_escaneados = (
                 "## Archivos escaneados (sin texto)\n"
                 "Estos PDF no traen texto, así que no aparecen en <bases>. **Léelos tú con la herramienta Read** "
-                "(como imagen; de a 20 páginas con el parámetro `pages`). Suelen ser las bases o resoluciones: "
-                "son lo más importante. Si no puedes leer alguno, dilo en «Archivos leídos».\n"
-                + "\n".join(f"- {p}" for p in escaneados))
+                "(como imagen; de a 20 páginas con el parámetro `pages`). Cada página cuesta: lee solo lo que "
+                "necesites (requisitos, plazos, montos, garantías). Si no puedes leer alguno, dilo en «Archivos leídos».\n"
+                + "\n".join(f"- {p}" for p in principales)
+                + ("\n\nDe trámite (certificados, CDP, decretos, declaraciones): **no los leas** salvo que falte un "
+                   "dato clave:\n" + "\n".join(f"- {p}" for p in secundarios) if secundarios else ""))
         prompt = claude_cli.plantilla(
             "analista", codigo=codigo,
             tipo="Compra Ágil" if equipo == "compras_agiles" else "licitación",
