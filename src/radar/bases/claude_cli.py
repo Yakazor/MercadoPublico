@@ -68,16 +68,30 @@ def plantilla(nombre: str, **valores) -> str:
     return Template(texto).safe_substitute({k: str(v) for k, v in valores.items()})
 
 
+def carpeta_neutra() -> Path:
+    """Carpeta vacía desde donde se lanza el CLI (sin CLAUDE.md ni memoria de proyecto)."""
+    ruta = Path.home() / ".radar_cli"
+    ruta.mkdir(exist_ok=True)
+    return ruta
+
+
 def ejecutar(cli: str, prompt: str, modelo: str, *, chrome: bool = False, herramientas: list[str] | None = None,
              dirs: list[Path] | None = None, timeout_s: int = 1800, correr=subprocess.run) -> str:
     cmd = [cli, "-p", "--model", modelo, "--output-format", "text"]
     cmd.append("--chrome" if chrome else "--no-chrome")
     if herramientas:
         cmd += ["--allowedTools", *herramientas]
+    # Modo liviano (04-12, auditoría de tokens): solo las herramientas propias que se piden (ni Bash, ni Agent, ni
+    # ToolSearch…), sin otros servidores MCP ni skills, y desde una carpeta vacía para no cargar el CLAUDE.md ni la
+    # memoria del repositorio. El contexto fijo de cada turno baja de ~31 mil a ~16 mil tokens y las herramientas de
+    # Chrome quedan cargadas desde el inicio (sin el turno de ToolSearch).
+    propias = [h for h in herramientas or [] if not h.startswith("mcp__")]
+    cmd += ["--tools", ",".join(propias), "--strict-mcp-config", "--disable-slash-commands"]
     for d in dirs or []:
         cmd += ["--add-dir", str(d)]
     try:
-        r = correr(cmd, input=prompt.encode("utf-8"), capture_output=True, timeout=timeout_s, env=entorno_limpio())
+        r = correr(cmd, input=prompt.encode("utf-8"), capture_output=True, timeout=timeout_s, env=entorno_limpio(),
+                   cwd=str(carpeta_neutra()))
     except FileNotFoundError as e:
         raise ErrorClaude(f"No se encontró el CLI de Claude ({cli}). Instálalo: ver bot/OPERACION.md") from e
     except subprocess.TimeoutExpired as e:
