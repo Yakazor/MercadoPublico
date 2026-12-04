@@ -13,6 +13,11 @@ $detener = Join-Path $raiz "DETENER"
 $registro = Join-Path $raiz "registro.log"
 
 function Cerrar-Procesos {
+    # Primero los lanzadores (trabajador.ps1 relanza Python al minuto si muere: si quedan vivos, cada
+    # trabajador termina corriendo dos veces y las descargas se mezclan; pasó el 03-12 22:14).
+    Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" |
+        Where-Object { $_.CommandLine -like "*trabajador.ps1*" } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
     Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
         Where-Object { $_.CommandLine -like "*bot_bases.py*" } |
         ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
