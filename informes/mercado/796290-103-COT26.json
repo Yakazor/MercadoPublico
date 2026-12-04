@@ -20,9 +20,9 @@
      "nota": "Sobremesa, genérico, vendedor de marketplace: solo si los TDR aceptan sobremesa.",
      "fecha_consulta": "2026-12-03",
      "verificado": true,
-     "verificado_en": "2026-12-03",
+     "verificado_en": "2026-12-04",
      "precio_pagina": 22099.0,
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-04: la página muestra $22.099."
     },
     {
      "tienda": "Easy",
@@ -38,7 +38,7 @@
      "fecha_consulta": "2026-12-03",
      "verificado": false,
      "precio_pagina": 109990.0,
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $109.990, no $97.990: puede haber cambiado."
     },
     {
      "tienda": "Paris",
@@ -53,9 +53,9 @@
      "nota": "Antes $199.990.",
      "fecha_consulta": "2026-12-03",
      "verificado": true,
-     "verificado_en": "2026-12-03",
+     "verificado_en": "2026-12-04",
      "precio_pagina": 109990.0,
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-04: la página muestra $109.990."
     }
    ]
   }

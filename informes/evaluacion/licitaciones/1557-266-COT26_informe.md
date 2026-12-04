@@ -28,7 +28,7 @@
 | Punto de equilibrio (oferta mínima con IVA) | $1.600.539 |
 | Oferta sugerida con IVA y despacho | $1.761.480 |
 
-**Riesgos financieros:** La mayoría de los precios no está verificada en la página de la tienda.; La oferta ($1.761.480) supera el monto estimado ($1.600.000): para entrar habría que comprar un 9% más barato (pide precio de distribuidor)..
+**Riesgos financieros:** La oferta ($1.761.480) supera el monto estimado ($1.600.000): para entrar habría que comprar un 9% más barato (pide precio de distribuidor)..
 
 ## Análisis operacional
 
@@ -45,7 +45,6 @@
 
 ## Riesgos detectados
 
-- La mayoría de los precios no está verificada en la página de la tienda.
 - Cierra en 3 día(s): poco tiempo para cotizar con proveedores.
 - Entrega en Región de Atacama: despacho caro y lento desde Santiago.
 - La oferta ($1.761.480) supera el monto estimado ($1.600.000): para entrar habría que comprar un 9% más barato (pide precio de distribuidor).

@@ -82,9 +82,9 @@
      "nota": "Pack 7 pares; talla por confirmar.",
      "fecha_consulta": "2026-12-04",
      "verificado": true,
-     "verificado_en": "2026-12-03",
+     "verificado_en": "2026-12-04",
      "precio_pagina": 9020.0,
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-04: la página muestra $9.020."
     },
     {
      "tienda": "Easy",
@@ -98,10 +98,10 @@
      "coincidencia": "equivalente",
      "nota": "Látex natural pigmento negro; la ficha no indica tallas S/M/L: confirmar stock por talla.",
      "fecha_consulta": "2026-12-04",
-     "verificado": true,
+     "verificado": false,
      "verificado_en": "2026-12-03",
-     "precio_pagina": 1430.0,
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
+     "precio_pagina": 1290.0,
+     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $1.290, no $1.430: puede haber cambiado."
     }
    ]
   },
@@ -122,9 +122,9 @@
      "nota": "Pack 7 pares; talla por confirmar.",
      "fecha_consulta": "2026-12-04",
      "verificado": true,
-     "verificado_en": "2026-12-03",
+     "verificado_en": "2026-12-04",
      "precio_pagina": 9020.0,
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-04: la página muestra $9.020."
     },
     {
      "tienda": "Easy",
@@ -138,10 +138,10 @@
      "coincidencia": "equivalente",
      "nota": "Látex natural pigmento negro; la ficha no indica tallas S/M/L: confirmar stock por talla.",
      "fecha_consulta": "2026-12-04",
-     "verificado": true,
+     "verificado": false,
      "verificado_en": "2026-12-03",
-     "precio_pagina": 1430.0,
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
+     "precio_pagina": 1290.0,
+     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $1.290, no $1.430: puede haber cambiado."
     }
    ]
   },
@@ -162,9 +162,9 @@
      "nota": "Pack 7 pares; talla por confirmar.",
      "fecha_consulta": "2026-12-04",
      "verificado": true,
-     "verificado_en": "2026-12-03",
+     "verificado_en": "2026-12-04",
      "precio_pagina": 9020.0,
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-04: la página muestra $9.020."
     },
     {
      "tienda": "Easy",
@@ -178,10 +178,10 @@
      "coincidencia": "equivalente",
      "nota": "Látex natural pigmento negro; la ficha no indica tallas S/M/L: confirmar stock por talla.",
      "fecha_consulta": "2026-12-04",
-     "verificado": true,
+     "verificado": false,
      "verificado_en": "2026-12-03",
-     "precio_pagina": 1430.0,
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
+     "precio_pagina": 1290.0,
+     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $1.290, no $1.430: puede haber cambiado."
     }
    ]
   }
@@ -189,6 +189,6 @@
  "verificacion_paginas": {
   "fecha": "2026-12-04",
   "opciones": 9,
-  "verificadas": 8
+  "verificadas": 5
  }
 }

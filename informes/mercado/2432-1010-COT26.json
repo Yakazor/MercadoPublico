@@ -105,9 +105,9 @@
      "nota": "",
      "fecha_consulta": "2026-12-03",
      "verificado": true,
-     "verificado_en": "2026-12-03",
+     "verificado_en": "2026-12-04",
      "precio_pagina": 89990.0,
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403.",
+     "verificacion_pagina": "2026-12-04: la página muestra $89.990.",
      "descartado": true,
      "motivo_descarte": "Adjunto «Solicitud de compra»: estante alto 2 puertas, laminado alta presión, 80x40x180 cm, cerezo-negro, con llaves. Este no cumple (color, llave o medidas)."
     }

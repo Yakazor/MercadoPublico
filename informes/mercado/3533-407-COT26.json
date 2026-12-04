@@ -18,7 +18,8 @@
      "precio_unitario_neto": 42008.4,
      "coincidencia": "aproximada",
      "nota": "Más barata; confirmar que la superficie sea acrílica.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 404."
     },
     {
      "tienda": "Easy",
@@ -31,9 +32,15 @@
      "precio_unitario_neto": 58815.13,
      "coincidencia": "exacta",
      "nota": "Acrílica, medida exacta.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 404."
     }
    ]
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 2,
+  "verificadas": 0
+ }
 }

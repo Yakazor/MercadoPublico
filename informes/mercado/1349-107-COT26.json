@@ -9,5 +9,10 @@
    "nota": "La línea agrupa 5 ventiladores + 5 enfriadores (cantidad 5): el precio por unidad pedida es 1 ventilador + 1 enfriador. Opciones de enfriador: Airolite EVT-2301 Slim 5 L a $89.990 en Lider (precio del listado, por confirmar).",
    "opciones": []
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }
