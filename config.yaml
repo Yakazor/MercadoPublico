@@ -1838,6 +1838,12 @@ bases:
   timeout_descargador_s: 720
   timeout_analista_s: 840
   borrar_vencidas_dias: 30
+  # Analista jr (03-12 21:20, pedido de la usuaria): Haiku analiza las Compras Ágiles, que son cortas, y así
+  # Sonnet queda solo para las licitaciones. Tarea «analista-jr» (orden `analizar --jr`).
+  analista_jr:
+    activo: true
+    modelo: "claude-haiku-5-5"
+    equipos: ["compras_agiles"]
   modelos:
     descargador: "claude-haiku-5-5"
     analista: "claude-sonnet-5-5"

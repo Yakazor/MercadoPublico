@@ -639,3 +639,23 @@ def test_compra_agil_no_disponible_se_salta_sin_detener(carpetas, cfg):
     trabajadores.descargar_una(carpetas, cfg, "compras_agiles", 1, g, vacia)
     assert not carpetas.detenido() and not carpetas.detenido_equipo("compras_agiles")
     assert trabajadores.saltada(carpetas, f["codigo"]) and trabajadores.saltada(carpetas, g["codigo"])
+
+
+def test_analista_jr_haiku_solo_compras_agiles(carpetas, cfg):
+    cfg = {**cfg, "analista_jr": {"activo": True, "modelo": "haiku-x", "equipos": ["compras_agiles"]}}
+    elector.elegir([fila("1-1-LE26"), fila("4-4-COT26")], carpetas, {}, AHORA)
+    _lista(carpetas, "licitaciones", "1-1-LE26")
+    _lista(carpetas, "compras_agiles", "4-4-COT26")
+    assert trabajadores.perfil_analista(cfg, "jr") == ("haiku-x", ("compras_agiles",))
+    modelo, equipos = trabajadores.perfil_analista(cfg, 1)
+    assert modelo == cfg["modelos"]["analista"] and equipos == ("licitaciones",)
+    assert trabajadores.siguiente_analisis(carpetas, "analista-1", "licitaciones", equipos) == ("licitaciones", "1-1-LE26")
+    assert trabajadores.siguiente_analisis(carpetas, "analista-jr", None, ("compras_agiles",)) == ("compras_agiles", "4-4-COT26")
+    usados = []
+    carpetas.liberar(carpetas.analisis_tomadas, "4-4-COT26")
+    assert trabajadores.analizar_una(carpetas, cfg, "compras_agiles", "4-4-COT26", "E", "X", "jr",
+                                     lambda cli, p, m, **kw: usados.append(m) or "# 4-4-COT26")
+    assert usados == ["haiku-x"]
+    assert leer_json(carpetas.publicados, {})["compras_agiles/4-4-COT26"]["analista"] == "analista-jr"
+    # sin jr activo, Sonnet hace los dos equipos
+    assert trabajadores.perfil_analista({**cfg, "analista_jr": {"activo": False}}, 1)[1] == ("licitaciones", "compras_agiles")

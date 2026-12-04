@@ -7,6 +7,7 @@ Uso (desde la raíz del repositorio, con el Python del proyecto):
     python scripts/bot_bases.py descargar --equipo compras_agiles --agente 1 --codigo 3659-255-COT26 --una
     python scripts/bot_bases.py analizar --agente 1 --retraso 15            # sin parar
     python scripts/bot_bases.py analizar --agente 1 --una
+    python scripts/bot_bases.py analizar --jr                               # analista jr (Haiku, Compras Ágiles)
     python scripts/bot_bases.py extraer <carpeta>           # rehace texto.txt de una carpeta
     python scripts/bot_bases.py dirigir                     # director Opus (cada 1–2 h)
     python scripts/bot_bases.py publicar                    # sube lo aprobado (cada 30 min)
@@ -40,6 +41,7 @@ def main(argv=None) -> int:
     d.add_argument("--descargas", help="carpeta donde Chrome deja las descargas (si no, la de config.yaml)")
     a = sub.add_parser("analizar")
     a.add_argument("--agente", type=int, default=1)
+    a.add_argument("--jr", action="store_true", help="analista jr (Haiku, solo Compras Ágiles)")
     a.add_argument("--retraso", type=float, default=0, help="minutos de espera antes de partir")
     a.add_argument("--una", action="store_true")
     e = sub.add_parser("extraer")
@@ -103,10 +105,13 @@ def main(argv=None) -> int:
         else:
             trabajadores.bucle_descargador(carpetas, cfg, args.equipo, args.agente)
     elif args.orden == "analizar":
-        if args.agente > cfg.get("analistas", 1):
+        if args.jr and not (cfg.get("analista_jr") or {}).get("activo"):
+            print("El analista jr no está habilitado (bases.analista_jr.activo).")
+            return 3
+        if not args.jr and args.agente > cfg.get("analistas", 1):
             print(f"El analista {args.agente} no está habilitado (bases.analistas = {cfg.get('analistas', 1)}).")
             return 3
-        trabajadores.bucle_analista(carpetas, cfg, args.agente, RAIZ, retraso_min=0 if args.una else args.retraso,
+        trabajadores.bucle_analista(carpetas, cfg, "jr" if args.jr else args.agente, RAIZ, retraso_min=0 if args.una else args.retraso,
                                     vueltas=1 if args.una else None)
     elif args.orden == "extraer":
         print(json.dumps(extractor.extraer_carpeta(args.carpeta, cfg.get("pdftotext", "pdftotext"),

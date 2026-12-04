@@ -19,7 +19,7 @@ from .extractor import FICHA, extraer_carpeta
 ESTADOS_OK = ("ok", "sin_adjuntos")
 
 
-def _nombre(rol: str, equipo: str | None, n: int) -> str:
+def _nombre(rol: str, equipo: str | None, n: int | str) -> str:
     return f"{rol}-{equipo}-{n}" if equipo else f"{rol}-{n}"
 
 
@@ -298,10 +298,22 @@ def candidatas(carpetas: Carpetas) -> dict[str, list[str]]:
     return res
 
 
-def siguiente_analisis(carpetas: Carpetas, quien: str, ultimo_equipo: str | None) -> tuple[str, str] | None:
-    """Alterna entre licitaciones y Compras Ágiles para que ninguna se atrase."""
+def perfil_analista(cfg: dict, n: int | str) -> tuple[str, tuple[str, ...]]:
+    """Modelo y equipos de cada analista. El analista «jr» (Haiku) hace los equipos de `analista_jr.equipos`
+    (Compras Ágiles); mientras esté activo, los analistas numerados (Sonnet) solo hacen el resto."""
+    jr = cfg.get("analista_jr") or {}
+    equipos_jr = tuple(jr.get("equipos", ["compras_agiles"]))
+    if n == "jr":
+        return jr.get("modelo", cfg["modelos"]["descargador"]), equipos_jr
+    equipos = tuple(e for e in EQUIPOS if not (jr.get("activo") and e in equipos_jr))
+    return cfg["modelos"]["analista"], equipos
+
+
+def siguiente_analisis(carpetas: Carpetas, quien: str, ultimo_equipo: str | None,
+                       equipos: tuple[str, ...] = EQUIPOS) -> tuple[str, str] | None:
+    """Alterna entre licitaciones y Compras Ágiles (las de `equipos`) para que ninguna se atrase."""
     cands = candidatas(carpetas)
-    orden = list(EQUIPOS)
+    orden = [e for e in EQUIPOS if e in equipos]
     if ultimo_equipo in orden:
         orden.remove(ultimo_equipo)
         orden.append(ultimo_equipo)
@@ -313,8 +325,9 @@ def siguiente_analisis(carpetas: Carpetas, quien: str, ultimo_equipo: str | None
 
 
 def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empresa: str, ejemplo: str,
-                 n: int = 1, ejecutar=claude_cli.ejecutar) -> bool:
+                 n: int | str = 1, ejecutar=claude_cli.ejecutar) -> bool:
     quien = _nombre("analista", None, n)
+    modelo, _ = perfil_analista(cfg, n)
     carpeta = carpetas.listas(equipo)[codigo]
     clave = f"{equipo}/{codigo}"
     try:
@@ -343,7 +356,7 @@ def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empres
             nota_director=f"El director devolvió el análisis anterior con esta nota: {nota}" if nota else "",
             escaneados=aviso_escaneados,
         ) + f"\n\n<bases>\n{texto}\n</bases>\n"
-        salida = ejecutar(cfg.get("claude_cli", "claude"), prompt, cfg["modelos"]["analista"],
+        salida = ejecutar(cfg.get("claude_cli", "claude"), prompt, modelo,
                           herramientas=["Read"] if escaneados else None, dirs=[carpeta] if escaneados else None,
                           timeout_s=cfg.get("timeout_analista_s", 840))
         analisis = claude_cli.bloque_texto(salida, "ANALISIS") or salida.strip()
@@ -354,7 +367,8 @@ def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empres
         destino.write_text(analisis.strip() + "\n", encoding="utf-8")
         with bloqueo(carpetas.publicados):
             pub = leer_json(carpetas.publicados, {})
-            pub[clave] = {"estado": "por_revisar", "analista": quien, "fecha": ahora().isoformat(), "nota": ""}
+            pub[clave] = {"estado": "por_revisar", "analista": quien, "modelo": modelo, "fecha": ahora().isoformat(),
+                          "nota": ""}
             escribir_json(carpetas.publicados, pub)
         carpetas.anotar(quien, f"{codigo}: análisis listo ({len(analisis)} caracteres)")
         return True
@@ -395,9 +409,10 @@ def espera_por_descargas(carpetas: Carpetas, cfg: dict, momento=None) -> int | N
     return pendientes if pendientes > cfg.get("analistas_esperan_hasta", 5) else None
 
 
-def bucle_analista(carpetas: Carpetas, cfg: dict, n: int, raiz_repo: Path, retraso_min: float = 0,
+def bucle_analista(carpetas: Carpetas, cfg: dict, n: int | str, raiz_repo: Path, retraso_min: float = 0,
                    vueltas: int | None = None, ejecutar=claude_cli.ejecutar, dormir=time.sleep) -> None:
     quien = _nombre("analista", None, n)
+    _, equipos = perfil_analista(cfg, n)
     empresa = (raiz_repo / ".claude" / "EMPRESA.md").read_text(encoding="utf-8")
     ejemplo = (raiz_repo / "bot" / "ejemplo_1072229-51-L126.md").read_text(encoding="utf-8")
     carpetas.anotar(quien, f"inicio (parte en {retraso_min} min)")
@@ -421,7 +436,7 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int, raiz_repo: Path, retra
                            avance=False)
             dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
             continue
-        elegida = siguiente_analisis(carpetas, quien, ultimo)
+        elegida = siguiente_analisis(carpetas, quien, ultimo, equipos)
         if not elegida:
             carpetas.latir(quien, "sin carpetas por analizar", avance=False)
             dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)

@@ -17,8 +17,8 @@ if ($Quitar) { Write-Host "Tareas del bot quitadas."; exit 0 }
 # Cuántos trabajadores habilitar (de config.yaml)
 $python = Join-Path $repo ".venv\Scripts\python.exe"
 if (-not (Test-Path $python)) { $python = "python" }
-$cuentas = & $python -c "import yaml;b=yaml.safe_load(open(r'$repo\config.yaml',encoding='utf-8'))['bases'];print(b['descargadores']['licitaciones'],b['descargadores']['compras_agiles'],b.get('analistas',1))"
-$lic, $ca, $ana = $cuentas -split " " | ForEach-Object { [int]$_ }
+$cuentas = & $python -c "import yaml;b=yaml.safe_load(open(r'$repo\config.yaml',encoding='utf-8'))['bases'];print(b['descargadores']['licitaciones'],b['descargadores']['compras_agiles'],b.get('analistas',1),int(bool((b.get('analista_jr') or {}).get('activo'))))"
+$lic, $ca, $ana, $jr = $cuentas -split " " | ForEach-Object { [int]$_ }
 if ($lic -gt 3 -or $ca -gt 3) { throw "Más de 3 descargadores por equipo: no permitido sin revisarlo antes." }
 
 $usuario = "$env:USERDOMAIN\$env:USERNAME"
@@ -56,6 +56,7 @@ for ($n = 1; $n -le $ca; $n++) {
 for ($n = 1; $n -le $ana; $n++) {
     Nueva-Tarea "analista-$n" "analizar" @("--agente", "$n", "--retraso", "$(14 + $n * 2)") $alIniciar -SinParar
 }
+if ($jr) { Nueva-Tarea "analista-jr" "analizar" @("--jr", "--retraso", "5") $alIniciar -SinParar }
 Nueva-Tarea "elector" "elegir" @() (Cada 30)
 Nueva-Tarea "publicador" "publicar" @() (Cada 30 15)
 Nueva-Tarea "vigilante" "vigilar" @() (Cada 5 2)
