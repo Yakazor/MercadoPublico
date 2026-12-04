@@ -324,6 +324,20 @@ def siguiente_analisis(carpetas: Carpetas, quien: str, ultimo_equipo: str | None
     return None
 
 
+def extraer_analisis(salida: str) -> str | None:
+    """El análisis desde su título. Acepta el bloque <<<ANALISIS … ANALISIS>>>, un bloque sin cerrar (respuesta
+    cortada) o texto suelto con algo antes del título (Haiku a veces saluda primero)."""
+    texto = claude_cli.bloque_texto(salida, "ANALISIS")
+    if texto is None:
+        texto = salida.split("<<<ANALISIS", 1)[1] if "<<<ANALISIS" in salida else salida
+        texto = texto.replace("ANALISIS>>>", "")
+    lineas = texto.strip().splitlines()
+    for i, linea in enumerate(lineas):
+        if linea.startswith("# "):
+            return "\n".join(lineas[i:]).strip()
+    return None
+
+
 def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empresa: str, ejemplo: str,
                  n: int | str = 1, ejecutar=claude_cli.ejecutar) -> bool:
     quien = _nombre("analista", None, n)
@@ -359,9 +373,12 @@ def analizar_una(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str, empres
         salida = ejecutar(cfg.get("claude_cli", "claude"), prompt, modelo,
                           herramientas=["Read"] if escaneados else None, dirs=[carpeta] if escaneados else None,
                           timeout_s=cfg.get("timeout_analista_s", 840))
-        analisis = claude_cli.bloque_texto(salida, "ANALISIS") or salida.strip()
-        if not analisis.lstrip().startswith("#"):
-            raise claude_cli.ErrorClaude("el análisis no tiene el formato esperado (no parte con un título)")
+        analisis = extraer_analisis(salida)
+        if not analisis:
+            fallido = carpetas.raiz / "analisis" / "_fallidos" / f"{codigo}.txt"
+            fallido.parent.mkdir(parents=True, exist_ok=True)
+            fallido.write_text(salida, encoding="utf-8")
+            raise claude_cli.ErrorClaude(f"el análisis no tiene el formato esperado (respuesta en {fallido.name})")
         destino = carpetas.analisis(equipo, codigo)
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(analisis.strip() + "\n", encoding="utf-8")

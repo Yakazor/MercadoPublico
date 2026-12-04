@@ -659,3 +659,11 @@ def test_analista_jr_haiku_solo_compras_agiles(carpetas, cfg):
     assert leer_json(carpetas.publicados, {})["compras_agiles/4-4-COT26"]["analista"] == "analista-jr"
     # sin jr activo, Sonnet hace los dos equipos
     assert trabajadores.perfil_analista({**cfg, "analista_jr": {"activo": False}}, 1)[1] == ("licitaciones", "compras_agiles")
+
+
+def test_extraer_analisis_tolerante():
+    ex = trabajadores.extraer_analisis
+    assert ex("<<<ANALISIS\n# T\nx\nANALISIS>>>") == "# T\nx"
+    assert ex("Aquí va el análisis:\n\n# T\n## S\nx") == "# T\n## S\nx"
+    assert ex("<<<ANALISIS\nprevio\n# T\nx (cortado") == "# T\nx (cortado"
+    assert ex("no hay título") is None
