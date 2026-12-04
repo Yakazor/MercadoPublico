@@ -5,7 +5,9 @@ librerías externas, que se recarga solo cada minuto. Queda en la carpeta RadarB
 from __future__ import annotations
 
 import html
+import os
 import re
+import time
 from collections import Counter
 from datetime import datetime, timedelta
 
@@ -204,13 +206,17 @@ def generar_panel(carpetas: Carpetas, r: dict, momento: datetime | None = None) 
   .chip {{ display:inline-block; font-size:11px; font-weight:600; padding:1px 7px; border-radius:10px; color:#fff; }}
   .verde {{ background:var(--verde); }} .amarillo {{ background:var(--amarillo); }}
   .rojo {{ background:var(--rojo); }} .gris {{ background:var(--gris); }}
+  button {{ margin-left:8px; font:inherit; font-size:13px; padding:4px 12px; border-radius:8px; cursor:pointer;
+            border:1px solid var(--borde); background:var(--tarjeta); color:var(--texto); }}
+  button:hover {{ border-color:var(--s1); }}
   ul {{ list-style:none; padding:0; margin:0; font-size:13px; }} li {{ padding:6px 0; border-top:1px solid var(--borde); }}
 </style>
 </head>
 <body><main>
   <header>
     <h1>Radar de bases — avance</h1>
-    <div class="sub">{estado_general} · actualizado {momento.strftime('%d-%m-%Y %H:%M')} · se recarga cada minuto</div>
+    <div class="sub">{estado_general} · actualizado {momento.strftime('%d-%m-%Y %H:%M')} <span id="hace"></span> · se recarga cada minuto
+      <button onclick="location.reload()">⟳ Actualizar</button></div>
   </header>
   <div class="grilla">{''.join(tarjetas)}
   </div>
@@ -232,13 +238,26 @@ def generar_panel(carpetas: Carpetas, r: dict, momento: datetime | None = None) 
     <h2>Últimos avisos y errores</h2>
     <ul>{''.join(avisos) or '<li>Sin avisos.</li>'}</ul>
   </section>
-</main></body>
+</main>
+<script>
+  const generado = new Date("{momento.isoformat()}");
+  const min = Math.round((Date.now() - generado) / 60000);
+  if (min >= 5) document.getElementById("hace").textContent = "(hace " + min + " min: ningún bot lo ha actualizado)";
+</script>
+</body>
 </html>
 """
 
 
 def escribir_panel(carpetas: Carpetas, r: dict) -> None:
-    try:
-        (carpetas.raiz / "PANEL.html").write_text(generar_panel(carpetas, r), encoding="utf-8")
-    except PermissionError:  # OneDrive subiéndolo: se reescribe en la siguiente vuelta
-        pass
+    """Se escribe en un temporal y se reemplaza de una vez: el navegador nunca lee una página a medias."""
+    destino = carpetas.raiz / "PANEL.html"
+    temporal = destino.with_name(f"PANEL.{os.getpid()}.tmp")
+    temporal.write_text(generar_panel(carpetas, r), encoding="utf-8")
+    for _ in range(5):
+        try:
+            os.replace(temporal, destino)
+            return
+        except PermissionError:  # abierto o subiéndose a OneDrive: reintenta un momento
+            time.sleep(0.3)
+    temporal.unlink(missing_ok=True)
