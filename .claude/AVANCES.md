@@ -142,8 +142,8 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 ### 2026-12-04 — Limpieza de ramas (pedido de la usuaria)
 
 - Auditoría del repositorio: rama principal sana (611 pruebas, workflows en verde, sin PR abiertos, sin datos personales ni claves en el código).
-- Se borraron 14 ramas ya unidas o reemplazadas: feature/plataforma, feature/ordenes-compra, feature/arreglo-ficha, feature/buscar-proveedores, feature/bitacora-pr9, feature/actualizacion-diaria, feature/diseno-wherex, feature/rubro-libros, feature/auditoria-datos (su arreglo ya estaba en la principal), fix/boton-1er-llamado y las cinco fix/compras-agiles-*.
-- La entrada de bitácora del 20-11 (skill compra-agil-cotizacion) que estaba solo en claude/funny-dirac-hd50ze se trajo aquí y esa rama se borró.
+- Se intentó borrar (el proxy de la sesión en la nube no permite borrar ramas: HTTP 403; quedan para borrarlas a mano en GitHub → Branches) las ramas ya unidas o reemplazadas: feature/plataforma, feature/ordenes-compra, feature/arreglo-ficha, feature/buscar-proveedores, feature/bitacora-pr9, feature/actualizacion-diaria, feature/diseno-wherex, feature/rubro-libros, feature/auditoria-datos (su arreglo ya estaba en la principal), fix/boton-1er-llamado y las cinco fix/compras-agiles-*.
+- La entrada de bitácora del 20-11 (skill compra-agil-cotizacion) que estaba solo en claude/funny-dirac-hd50ze se trajo aquí; esa rama también queda para borrar a mano.
 - Se mantienen: datos, censo, bases, bot/informes-bases (datos) y feature/bot-bases, prueba/descargar-bases, feature/bases-pc (bot de bases, sin unir).
 
 ### 2026-12-04 17:20 — «Actualiza el radar» (pedido en el chat)
