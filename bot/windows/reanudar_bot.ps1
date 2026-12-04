@@ -56,6 +56,10 @@ Liberar-Tomas
 # Las tareas se rehacen según config.yaml (descargadores, analistas): las que sobran desaparecen.
 & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "instalar_tareas.ps1") | Out-Null
 Remove-Item $detener -ErrorAction SilentlyContinue
+# Los que se desactivaron solos al terminar (cierre.py) vuelven a trabajar.
+Remove-Item (Join-Path $raiz "terminados.json") -ErrorAction SilentlyContinue
+# Los que se desactivaron solos al terminar (cierre.py) vuelven a trabajar.
+Remove-Item (Join-Path $raiz "terminados.json") -ErrorAction SilentlyContinue
 Add-Content -Encoding utf8 $registro "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') | revision | INFO | Bot reanudado"
 Get-ScheduledTask -TaskPath $carpetaTareas |
     Where-Object { $_.TaskName -like "descargador-*" -or $_.TaskName -like "analista-*" } |

@@ -11,7 +11,7 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from . import claude_cli
+from . import cierre, claude_cli
 from .carpetas import (EQUIPOS, Carpetas, ahora, bloqueo, borrar_con_reintentos, escribir_json, leer_json,
                        mover_con_reintentos)
 from .estado import escribir_estado
@@ -291,10 +291,11 @@ def esperar_creditos(carpetas: Carpetas, cfg: dict, quien: str, dormir=time.slee
 
 
 def bucle_descargador(carpetas: Carpetas, cfg: dict, equipo: str, n: int, vueltas: int | None = None,
-                      ejecutar=claude_cli.ejecutar, dormir=time.sleep) -> None:
+                      ejecutar=claude_cli.ejecutar, dormir=time.sleep, desactivar=cierre.desactivar_windows) -> str | None:
     quien = _nombre("descargador", equipo, n)
     carpetas.anotar(quien, "inicio")
     hechas = 0
+    vacias = 0                                       # vueltas seguidas sin nada que bajar
     while vueltas is None or hechas < vueltas:
         hechas += 1
         if carpetas.detenido() or carpetas.detenido_equipo(equipo):
@@ -322,9 +323,15 @@ def bucle_descargador(carpetas: Carpetas, cfg: dict, equipo: str, n: int, vuelta
                         carpetas.anotar(quien, f"sin {equipo} por bajar: apoya a {otro}")
                     APOYANDO[quien] = otro
         if not fila:
+            vacias += 1
+            # Cola vacía dos veces seguidas (con 5 min entre medio): terminó; se desactiva (pedido del 04-12).
+            if cfg.get("desactivar_al_terminar") and vacias >= cfg.get("vueltas_vacias_para_terminar", 2):
+                cierre.terminar(carpetas, quien, f"sin {equipo} por bajar", desactivar)
+                return "terminado"
             carpetas.latir(quien, "sin trabajo", avance=False)
             dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
             continue
+        vacias = 0
         if perfil is None and APOYANDO.pop(quien, None):
             carpetas.anotar(quien, f"vuelve a {equipo}")
         carpetas.latir(quien, f"bajando {fila['codigo']}" + (f" (apoyo {eq_fila})" if perfil else ""))
@@ -487,7 +494,7 @@ def pendientes_descarga(carpetas: Carpetas) -> int:
         bajadas = carpetas.carpetas_de(equipo)
         tomadas = {p.name for p in carpetas.tomadas(equipo).glob("*")} if carpetas.tomadas(equipo).exists() else set()
         total += sum(1 for f in leer_json(carpetas.listado(equipo), {}).get("pendientes", [])
-                     if f["codigo"] not in bajadas and f["codigo"] not in tomadas)
+                     if f["codigo"] not in bajadas and f["codigo"] not in tomadas and not saltada(carpetas, f["codigo"]))
     return total
 
 
@@ -508,8 +515,26 @@ def espera_por_descargas(carpetas: Carpetas, cfg: dict, momento=None) -> int | N
     return pendientes if pendientes > cfg.get("analistas_esperan_hasta", 5) else None
 
 
+def analista_termino(carpetas: Carpetas, cfg: dict, n: int | str) -> str | None:
+    """Motivo para que el analista termine, o None. El jr, cuando sus equipos ya se bajaron; Sonnet, además,
+    cuando el director terminó (si no, podría devolverle análisis para corregir)."""
+    if not cfg.get("desactivar_al_terminar"):
+        return None
+    _, equipos = perfil_analista(cfg, n)
+    extra, _ = devueltos_de_analista(cfg, n)
+    todos = tuple(dict.fromkeys(equipos + extra))
+    if not cierre.descargas_terminadas(carpetas, cfg, todos) or any(cierre.bajando(carpetas, e) for e in todos):
+        return None
+    if any(candidatas(carpetas)[e] for e in todos):
+        return None
+    if n != "jr" and cfg.get("director_activo", True) and "director" not in cierre.terminados(carpetas):
+        return None
+    return "todo lo bajado está analizado" + ("" if n == "jr" else " y el director terminó")
+
+
 def bucle_analista(carpetas: Carpetas, cfg: dict, n: int | str, raiz_repo: Path, retraso_min: float = 0,
-                   vueltas: int | None = None, ejecutar=claude_cli.ejecutar, dormir=time.sleep) -> None:
+                   vueltas: int | None = None, ejecutar=claude_cli.ejecutar, dormir=time.sleep,
+                   desactivar=cierre.desactivar_windows) -> str | None:
     quien = _nombre("analista", None, n)
     _, equipos = perfil_analista(cfg, n)
     empresa = (raiz_repo / ".claude" / "EMPRESA.md").read_text(encoding="utf-8")
@@ -538,6 +563,10 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int | str, raiz_repo: Path,
         extra, sin_dev = devueltos_de_analista(cfg, n)
         elegida = siguiente_analisis(carpetas, quien, ultimo, equipos, extra, sin_dev)
         if not elegida:
+            motivo = analista_termino(carpetas, cfg, n)
+            if motivo:
+                cierre.terminar(carpetas, quien, motivo, desactivar)
+                return "terminado"
             carpetas.latir(quien, "sin carpetas por analizar", avance=False)
             dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
             continue

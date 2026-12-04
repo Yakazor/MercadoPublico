@@ -757,3 +757,64 @@ def test_descargador_de_compras_agiles_apoya_a_licitaciones(carpetas, cfg):
     trabajadores.APOYANDO.clear()
     trabajadores.bucle_descargador(carpetas, {**cfg, "apoyo": {}}, "compras_agiles", 1, vueltas=1,
                                    ejecutar=lambda *a, **k: pytest.fail("no debía bajar"), dormir=lambda s: None)
+
+
+# ------------------------------------------------------------ cierre (04-12)
+def test_descargador_termina_y_se_desactiva(carpetas, cfg):
+    from radar.bases import cierre
+    cfg = {**cfg, "desactivar_al_terminar": True, "vueltas_vacias_para_terminar": 2, "apoyo": {}}
+    apagados = []
+    res = trabajadores.bucle_descargador(carpetas, cfg, "licitaciones", 1, vueltas=5, dormir=lambda s: None,
+                                         ejecutar=lambda *a, **k: pytest.fail("no hay nada que bajar"),
+                                         desactivar=apagados.append)
+    assert res == "terminado" and apagados == ["descargador-licitaciones-1"]
+    assert "descargador-licitaciones-1" in cierre.terminados(carpetas)
+
+
+def test_analistas_terminan_en_orden(carpetas, cfg, tmp_path):
+    from radar.bases import cierre
+    (tmp_path / ".claude").mkdir()
+    (tmp_path / ".claude" / "EMPRESA.md").write_text("E", encoding="utf-8")
+    (tmp_path / "bot").mkdir()
+    (tmp_path / "bot" / "ejemplo_1072229-51-L126.md").write_text("X", encoding="utf-8")
+    cfg = {**cfg, "desactivar_al_terminar": True, "analistas_esperan_descargas": False, "director_activo": True,
+           "devueltos_a_sonnet": True, "descargadores": {"licitaciones": 1, "compras_agiles": 1},
+           "analista_jr": {"activo": True, "modelo": "h", "equipos": ["compras_agiles"]}}
+    apagados = []
+    correr = lambda n: trabajadores.bucle_analista(carpetas, cfg, n, tmp_path, vueltas=1, dormir=lambda s: None,
+                                                   desactivar=apagados.append)
+    assert correr("jr") is None                                   # Compras Ágiles todavía bajando
+    cierre.terminar(carpetas, "descargador-compras_agiles-1", "prueba", lambda n: None)
+    assert correr("jr") == "terminado"
+    cierre.terminar(carpetas, "descargador-licitaciones-1", "prueba", lambda n: None)
+    assert correr(1) is None                                      # espera al director
+    escribir_json(carpetas.publicados, {})
+    res = director.dirigir(carpetas, {**cfg, "director_espera_todo": True}, lambda *a, **k: pytest.fail("nada"),
+                           desactivar=apagados.append)
+    assert res.get("terminado")
+    assert correr(1) == "terminado"
+    assert apagados == ["analista-jr", "director", "analista-1"]
+
+
+def test_director_no_termina_con_devueltos(carpetas, cfg):
+    from radar.bases import cierre
+    cfg = {**cfg, "desactivar_al_terminar": True, "analistas_esperan_descargas": False,
+           "descargadores": {"licitaciones": 0, "compras_agiles": 0}}
+    escribir_json(carpetas.publicados, {"licitaciones/1-1-LE26": {"estado": "devuelto"}})
+    assert not director.dirigir(carpetas, cfg, lambda *a, **k: pytest.fail("nada"), desactivar=pytest.fail).get("terminado")
+    assert "director" not in cierre.terminados(carpetas)
+
+
+def test_apoyo_se_apaga_al_final(carpetas, cfg):
+    from radar.bases import cierre
+    cfg = {**cfg, "desactivar_al_terminar": True, "analistas": 1, "director_activo": True,
+           "descargadores": {"licitaciones": 1, "compras_agiles": 0}, "analista_jr": {"activo": False}}
+    apagados = []
+    assert not cierre.cerrar_apoyo(carpetas, cfg, apagados.append)
+    for q in ("descargador-licitaciones-1", "analista-1", "director"):
+        cierre.terminar(carpetas, q, "prueba", lambda n: None)
+    escribir_json(carpetas.publicados, {"licitaciones/1-1-LE26": {"estado": "aprobado"}})
+    assert not cierre.cerrar_apoyo(carpetas, cfg, apagados.append)          # falta subir el aprobado
+    escribir_json(carpetas.publicados, {"licitaciones/1-1-LE26": {"estado": "publicado"}})
+    assert cierre.cerrar_apoyo(carpetas, cfg, apagados.append)
+    assert apagados == list(cierre.APOYO)

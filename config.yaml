@@ -1802,7 +1802,7 @@ bases:
   # cuando quedan `analistas_esperan_hasta` o menos por bajar, o desde `analistas_libres_desde` (lo que pase antes).
   analistas_esperan_descargas: true
   analistas_esperan_hasta: 5
-  analistas_libres_desde: "2026-12-03 03:11"
+  analistas_libres_desde: null               # 04-12 09:30: prioridad a las descargas (usuaria); antes "2026-12-03 03:11"
   # Tras un bloqueo de Mercado Público (403, sitio saturado; no captcha), el reanudador quita DETENER desde esta
   # hora y luego cada 30 min mientras siga bloqueado. Un captcha real siempre espera a la usuaria.
   reanudar_bloqueos_desde: "2026-12-03 03:11"
@@ -1839,6 +1839,10 @@ bases:
   # (quedan en <equipo>/agente9). Ej.: {compras_agiles: "licitaciones"}. 03-12 22:35: apagado; la usuaria prefiere
   # un perfil de Chrome nuevo para un 3.er descargador de licitaciones.
   apoyo: {}
+  # 04-12 (pedido de la usuaria): cada bot se desactiva solo al terminar (ver src/radar/bases/cierre.py). Para
+  # volver a encenderlos: bot\windows\reanudar_bot.ps1 (borra terminados.json).
+  desactivar_al_terminar: true
+  vueltas_vacias_para_terminar: 2
   apoyo_agente: 9
   pausas:
     licitaciones:

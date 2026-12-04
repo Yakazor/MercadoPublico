@@ -103,7 +103,9 @@ def main(argv=None) -> int:
                     return 0
             print(trabajadores.descargar_una(carpetas, cfg, args.equipo, args.agente, fila))
         else:
-            trabajadores.bucle_descargador(carpetas, cfg, args.equipo, args.agente)
+            if trabajadores.bucle_descargador(carpetas, cfg, args.equipo, args.agente) == "terminado":
+                escribir_estado(carpetas)
+                return 3                              # terminó y quedó desactivado: el lanzador no lo relanza
     elif args.orden == "analizar":
         if args.jr and not (cfg.get("analista_jr") or {}).get("activo"):
             print("El analista jr no está habilitado (bases.analista_jr.activo).")
@@ -111,8 +113,11 @@ def main(argv=None) -> int:
         if not args.jr and args.agente > cfg.get("analistas", 1):
             print(f"El analista {args.agente} no está habilitado (bases.analistas = {cfg.get('analistas', 1)}).")
             return 3
-        trabajadores.bucle_analista(carpetas, cfg, "jr" if args.jr else args.agente, RAIZ, retraso_min=0 if args.una else args.retraso,
-                                    vueltas=1 if args.una else None)
+        if trabajadores.bucle_analista(carpetas, cfg, "jr" if args.jr else args.agente, RAIZ,
+                                       retraso_min=0 if args.una else args.retraso,
+                                       vueltas=1 if args.una else None) == "terminado":
+            escribir_estado(carpetas)
+            return 3
     elif args.orden == "extraer":
         print(json.dumps(extractor.extraer_carpeta(args.carpeta, cfg.get("pdftotext", "pdftotext"),
                                                    cfg.get("ocrmypdf", "ocrmypdf")), ensure_ascii=False))

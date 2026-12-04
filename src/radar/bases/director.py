@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 
-from . import claude_cli
+from . import cierre, claude_cli
 from .carpetas import Carpetas, ahora, bloqueo, escribir_json, leer_json
 from .estado import escribir_estado, resumen, ultimas_lineas
 
@@ -42,7 +42,7 @@ def falta_para_director(carpetas: Carpetas, cfg: dict) -> str | None:
         return None
     from .trabajadores import candidatas, pendientes_descarga
     hasta = cfg.get("director_espera_hasta", 5)
-    pendientes = pendientes_descarga(carpetas)
+    pendientes = 0 if cierre.descargas_terminadas(carpetas, cfg) else pendientes_descarga(carpetas)
     if pendientes > hasta:
         return f"{pendientes} descargas pendientes"
     por_analizar = sum(len(v) for v in candidatas(carpetas).values())
@@ -68,7 +68,16 @@ def _esperando_creditos(carpetas: Carpetas) -> str | None:
     return hasta.strftime("%d-%m %H:%M") if ahora() < hasta else None
 
 
-def dirigir(carpetas: Carpetas, cfg: dict, ejecutar=claude_cli.ejecutar) -> dict:
+def _quizas_terminar(carpetas: Carpetas, cfg: dict, desactivar) -> bool:
+    """Sin nada por revisar ni por corregir y con las descargas terminadas: el director termina (04-12)."""
+    if (cfg.get("desactivar_al_terminar") and cierre.descargas_terminadas(carpetas, cfg)
+            and falta_para_director(carpetas, cfg) is None and cierre.revision_pendiente(carpetas) == 0):
+        cierre.terminar(carpetas, "director", "nada por revisar ni por corregir", desactivar)
+        return True
+    return False
+
+
+def dirigir(carpetas: Carpetas, cfg: dict, ejecutar=claude_cli.ejecutar, desactivar=cierre.desactivar_windows) -> dict:
     """Revisa de a `director_max_por_vuelta` hasta que no quede nada «por revisar» (o `director_max_tandas`).
     Lo devuelto lo corrige el analista Sonnet; cuando lo entrega, el director vuelve a entrar a revisarlo."""
     escribir_estado(carpetas)
@@ -102,8 +111,13 @@ def dirigir(carpetas: Carpetas, cfg: dict, ejecutar=claude_cli.ejecutar) -> dict
     if not vistos:
         # Sin análisis nuevos no hay nada que aprobar: no se gasta Opus.
         carpetas.anotar("director", "nada por revisar: no se llama a Claude")
-        return {"aprobados": 0, "devueltos": 0, "por_revisar": 0}
+        res = {"aprobados": 0, "devueltos": 0, "por_revisar": 0}
+        if _quizas_terminar(carpetas, cfg, desactivar):
+            res["terminado"] = True
+        return res
     escribir_estado(carpetas)
+    if _quizas_terminar(carpetas, cfg, desactivar):
+        total["terminado"] = True
     return total
 
 

@@ -120,4 +120,6 @@ def publicar(carpetas: Carpetas, cfg: dict, correr=subprocess.run) -> dict:
             return {"publicados": len(nuevos), "rechazados": len(rechazados), "error": "push"}
     if nuevos or rechazados:
         carpetas.anotar(quien, f"{len(nuevos)} publicados, {len(rechazados)} rechazados por datos sensibles")
+    from .cierre import cerrar_apoyo
+    cerrar_apoyo(carpetas, cfg)
     return {"publicados": len(nuevos), "rechazados": len(rechazados)}
