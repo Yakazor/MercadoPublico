@@ -30,7 +30,11 @@
      "precio_unitario_neto": 1588.24,
      "coincidencia": "equivalente",
      "nota": "Precio del listado de Falabella (texto desordenado): confirmar en la ficha.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-04",
+     "precio_pagina": 1890.0,
+     "verificacion_pagina": "2026-12-04: la página muestra $1.890."
     }
    ]
   },
@@ -103,7 +107,11 @@
      "precio_unitario_neto": 5033.61,
      "coincidencia": "aproximada",
      "nota": "Confirmar que sea hermética con borde de silicona.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-04",
+     "precio_pagina": 5990.0,
+     "verificacion_pagina": "2026-12-04: la página muestra $5.990."
     }
    ]
   },
@@ -131,5 +139,10 @@
    "opciones": [],
    "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 2,
+  "verificadas": 2
+ }
 }

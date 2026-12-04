@@ -123,5 +123,10 @@
    "opciones": [],
    "nota": "No cotizable en tiendas: apósitos e insumos clínicos con especificación en adjunto (Solicitud N°411); exige ficha técnica y patente comercial."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

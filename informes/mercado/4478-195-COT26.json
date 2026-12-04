@@ -18,7 +18,9 @@
      "precio_unitario_neto": 6126.05,
      "coincidencia": "exacta",
      "nota": "Precio de tienda; por caja mayorista es más barato (por confirmar).",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -37,7 +39,10 @@
      "precio_unitario_neto": 3475.63,
      "coincidencia": "equivalente",
      "nota": "Precio del buscador de Falabella; confirmar gramaje y stock de 140.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "precio_pagina": 4940.0,
+     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $4.940, no $4.136: puede haber cambiado."
     },
     {
      "tienda": "Lider",
@@ -50,7 +55,9 @@
      "precio_unitario_neto": 6630.25,
      "coincidencia": "exacta",
      "nota": "Precio de tienda.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -93,7 +100,11 @@
      "precio_unitario_neto": 20159.66,
      "coincidencia": "exacta",
      "nota": "En otra página de la tienda figura a $24.990.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-04",
+     "precio_pagina": 23990.0,
+     "verificacion_pagina": "2026-12-04: la página muestra $23.990."
     }
    ]
   },
@@ -169,5 +180,10 @@
    "opciones": [],
    "nota": "Sin precio ligado a página de producto en esta búsqueda."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 4,
+  "verificadas": 1
+ }
 }

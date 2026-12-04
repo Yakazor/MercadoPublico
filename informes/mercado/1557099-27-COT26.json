@@ -81,5 +81,10 @@
    "opciones": [],
    "nota": "Las especificaciones técnicas están en un adjunto: no se cotiza hasta leerlo (regla del 03-12)."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }
