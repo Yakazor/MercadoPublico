@@ -39,7 +39,7 @@
 
 ## Análisis de plazos
 
-- **Días para el cierre:** 4
+- **Días para el cierre:** 3
 - **Viabilidad:** Media.
 - **Mitigación:** pedir cotización hoy (correos abajo), confirmar stock por escrito y tener un segundo proveedor.
 
@@ -47,7 +47,7 @@
 
 - 12 de 14 ítems sin precio de mercado: el costo real es mayor.
 - La mayoría de los precios no está verificada en la página de la tienda.
-- Cierra en 4 día(s): poco tiempo para cotizar con proveedores.
+- Cierra en 3 día(s): poco tiempo para cotizar con proveedores.
 - Entrega en Región de Tarapacá: despacho caro y lento desde Santiago.
 - Sin monto estimado publicado: no hay una referencia precisa de OC con qué comparar la oferta; el tipo LE admite hasta 1.000 UTM ($72.151.000).
 
@@ -55,7 +55,8 @@
 
 | # | Proveedor | Especialidad | Correo | Sitio web | Contacto | Respuesta / entrega | Costo referencial |
 |---:|---|---|---|---|---|---|---|
-| 1 | Easy | Precio publicado para 2 línea(s) | por confirmar | [web](https://www.easy.cl/esmalte-sintetico-1-galon-pajarito-blanco-brillante-soquina-103493/p) | — | por confirmar | — |
+| 1 | Sherwin-Williams Chile (sucursal Antofagasta) | Pinturas y anticorrosivos (esmaltes SW) | por confirmar | — | Eleuterio Ramírez 351, Antofagasta; (56-55) 2227719 / 2494452 (directorio, puede estar desactualizado) | por confirmar | — |
+| 2 | Pinturas Soquina (sucursal Antofagasta) | Esmaltes sintéticos y al agua Soquina | por confirmar | [web](https://www.soquina.cl) | Cobija 318, Antofagasta (directorio) | por confirmar | — |
 
 Prioridad: los que cubren más líneas primero. Riesgo: precios al detalle; pedir precio por volumen.
 

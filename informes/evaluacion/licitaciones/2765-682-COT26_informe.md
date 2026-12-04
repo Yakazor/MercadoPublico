@@ -1,6 +1,6 @@
 # Informe ejecutivo: MATERIALES ELÉCTRICOS
 
-**⚪ SIN DECISIÓN: FALTAN PRECIOS** · ⚪ FALTA PRECIO
+**🔴 NO RECOMENDADA** · 🔴 NO GO
 
 ## Resumen general
 
@@ -39,7 +39,7 @@
 
 ## Análisis de plazos
 
-- **Días para el cierre:** 1 · **plazo de entrega:** 3 días
+- **Días para el cierre:** 0 · **plazo de entrega:** 3 días
 - **Viabilidad:** Baja.
 - **Mitigación:** pedir cotización hoy (correos abajo), confirmar stock por escrito y tener un segundo proveedor.
 
@@ -48,7 +48,7 @@
 - 7 de 10 ítems sin precio de mercado: el costo real es mayor.
 - La mayoría de los precios no está verificada en la página de la tienda.
 - 1 de 3 precios son de productos aproximados (otra medida, marca o modelo).
-- Cierra en 1 día(s): poco tiempo para cotizar con proveedores.
+- Cierra en 0 día(s): poco tiempo para cotizar con proveedores.
 
 ## Proveedores recomendados
 
@@ -60,10 +60,7 @@ Prioridad: los que cubren más líneas primero. Riesgo: precios al detalle; pedi
 
 ## Conclusión ejecutiva
 
-**⚪ SIN DECISIÓN: FALTAN PRECIOS.** Hay precio para 30% de las líneas (mínimo 80%): todavía no se puede decidir.
-
-Condiciones:
-- Conseguir precio de las 7 líneas que faltan: con 3 de 10 el margen sale de una parte del pedido.
+**🔴 NO RECOMENDADA.** Cierra hoy o ya cerró: no hay tiempo para cotizar. Calculado con precio para 3 de 10 líneas: con todas, el costo y la oferta serían mayores.
 
 ## Supuestos
 

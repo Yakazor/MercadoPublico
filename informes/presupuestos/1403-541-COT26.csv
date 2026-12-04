@@ -3,13 +3,13 @@
 1403-541-COT26;2;Extractores;equipo estanco 2x16wled;;8,0;EA;extractores;45376,0;24111,0;53308,0;5,0;1,0;;;;;;;False;;;;;;;;;;;
 1403-541-COT26;3;Armazones de madera;terciado ranurado t1 12 mm 122x244;;16,0;PL;;;;;;;Easy;Terciado ranurado clásico 12x1220x2440 mm Arauco;https://www.easy.cl/terciado-ranurado-clasico-12x1220x2440-mm-488148/p;2026-12-03;equivalente;False;False;21000,0;21000,0;;;;26460,0;352800,0;423360,0;;;
 1403-541-COT26;4;Armazones de madera;osb estructural 15mm 122x244;;2,0;PL;;;;;;;;;;;;;False;;;;;;;;;;;
-1403-541-COT26;5;Cemento;hormigón de 25 kg;;10,0;SA;cemento;4557,0;3782,0;23747,0;141,0;1,0;Easy;Hormigón 25 kg H20;https://www.easy.cl/hormigon-25-kg-h20-1258407/p;2026-12-03;exacta;False;False;2353,0;2352,94;;;;2965,0;24706,0;29647,0;True;False;0,844
-1403-541-COT26;6;Cemento;estuco exterior 25k;;20,0;SA;cemento;4557,0;3782,0;23747,0;141,0;1,0;Easy;Estuco con hidrófugo 25 kg;https://www.easy.cl/estuco-con-hidrofugo-25-kg-1258405/p;2026-12-03;exacta;False;False;2134,0;2134,45;;;;2689,0;44823,0;53788,0;True;False;1,033
+1403-541-COT26;5;Cemento;hormigón de 25 kg;;10,0;SA;cemento;4557,0;3782,0;27995,0;145,0;1,0;Easy;Hormigón 25 kg H20;https://www.easy.cl/hormigon-25-kg-h20-1258407/p;2026-12-03;exacta;False;False;2353,0;2352,94;;;;2965,0;24706,0;29647,0;True;False;0,844
+1403-541-COT26;6;Cemento;estuco exterior 25k;;20,0;SA;cemento;4557,0;3782,0;27995,0;145,0;1,0;Easy;Estuco con hidrófugo 25 kg;https://www.easy.cl/estuco-con-hidrofugo-25-kg-1258405/p;2026-12-03;exacta;False;False;2134,0;2134,45;;;;2689,0;44823,0;53788,0;True;False;1,033
 1403-541-COT26;7;Extrusiones de perfiles de acero;fierro redondo 16mm;;8,0;SR;;;;;;;;;;;;;False;;;;;;;;;;;
-1403-541-COT26;8;Tornillos para metales;tornillo yeso carton pbz 6x11/4 caja de 1000 unidades;;1,0;BX;tornillos para metales;2410,0;88,0;5474,0;35,0;1,0;;;;;;;False;;;;;;;;;;;
-1403-541-COT26;9;Pernos de anclaje;perno anclaje 3/8x5 4un;;10,0;EA;pernos de anclaje;1904,0;662,0;7076,0;51,0;1,0;;;;;;;False;;;;;;;;;;;
-1403-541-COT26;10;Perfiles de montaje;perfil cuadrado 40x40x1.5mm;;20,0;SR;perfiles de montaje;6068,0;2500,0;16990,0;73,0;1,0;;;;;;;False;;;;;;;;;;;
-1403-541-COT26;11;Perfiles de montaje;perfil rectangular 40x20x2mm;;45,0;SR;perfiles de montaje;6068,0;2500,0;16990,0;73,0;1,0;;;;;;;False;;;;;;;;;;;
+1403-541-COT26;8;Tornillos para metales;tornillo yeso carton pbz 6x11/4 caja de 1000 unidades;;1,0;BX;tornillos para metales;2274,0;58,0;5346,0;36,0;1,0;;;;;;;False;;;;;;;;;;;
+1403-541-COT26;9;Pernos de anclaje;perno anclaje 3/8x5 4un;;10,0;EA;pernos de anclaje;1807,0;633,0;7000,0;52,0;1,0;;;;;;;False;;;;;;;;;;;
+1403-541-COT26;10;Perfiles de montaje;perfil cuadrado 40x40x1.5mm;;20,0;SR;perfiles de montaje;6107,0;2500,0;16990,0;74,0;1,0;;;;;;;False;;;;;;;;;;;
+1403-541-COT26;11;Perfiles de montaje;perfil rectangular 40x20x2mm;;45,0;SR;perfiles de montaje;6107,0;2500,0;16990,0;74,0;1,0;;;;;;;False;;;;;;;;;;;
 1403-541-COT26;12;Discos abrasivos;disco corte universal 4 1/2;;40,0;EA;;;;;;;;;;;;;False;;;;;;;;;;;
 1403-541-COT26;13;Planchas de esmeril;acero laminada frio 1mm;;6,0;PL;planchas de esmeril;32500,0;24250,0;40750,0;1,0;1,0;;;;;;;False;;;;;;;;;;;
 1403-541-COT26;14;Pintura secante;oleo profesional semi blanco;;5,0;A76;pintura secante;31000,0;16443,0;44250,0;13,0;1,0;;;;;;;False;;;;;;;;;;;

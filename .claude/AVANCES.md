@@ -139,6 +139,13 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-04 — Rutina 7:59 y 1497-224-COT26 (pedido de la usuaria)
+
+- Radar disparado a las 11:00 UTC (el último era de las 19:28 UTC del 03-12); publicó a las 11:54. Compras Ágiles siguen con HTTP 429: listado al 03-12 17:00 (corrida programada en curso desde 10:20 UTC y la lanzada por la rutina en cola).
+- Lote: 1274285-179-COT26 (repuesto con número de parte) y 5188-487-COT26 (etiquetas 57x25) sin precio en tiendas; 2063-9-L126 4/19 líneas; 1057501-605-LE26 1/13. Todas ⚪ FALTA PRECIO o sin cotización. Proveedores para 3145-9-LE26 y 2467-135-LE26.
+- **1497-224-COT26** (plumavit, creolina, guantes; Valdivia; $280.000): 5/5 líneas con precio, costo neto ~$143.700. La evaluación da NO GO porque oferta solo 20 % sobre el costo y carga 8,25 h propias a $6.000 + logística 9 %. Ofertando $259.000–$280.000 quedan ~$58.000–$76.000 de caja (~$9.000–$27.000 después de pagar las horas). Depende de confirmar el plumavit a $2.400 (Aislantes y Envases, la página no abrió) y la creolina a $6.490.
+- Limitación detectada (no se cambió código): la evaluación compara con una oferta de costo +20 %, no con ofertar cerca del monto estimado de la Compra Ágil.
+
 ### 2026-12-03 — 2432-1010-COT26 (mobiliario): el GO no se sostiene con los adjuntos
 
 - La usuaria mandó los 3 adjuntos: «Solicitud de compra muebles», «Términos administrativos» y «Anexo N°1». Con ellos, el GO de la mañana (calculado solo con la descripción corta de la ficha) **no se sostiene**:

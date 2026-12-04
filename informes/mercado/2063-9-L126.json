@@ -1,0 +1,173 @@
+{
+ "codigo": "2063-9-L126",
+ "nombre": "Artículos de oficina - SC242",
+ "fecha_consulta": "2026-12-04",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Libros o cuadernos de registro",
+   "opciones": [
+    {
+     "tienda": "Jumbo",
+     "producto_mercado": "Cuaderno college Torre liso caligrafía horizontal 100 hojas",
+     "url": "https://www.jumbo.cl/cuaderno-college-torre-liso-caligrafia-horizontal-100-hojas/p",
+     "precio": 1490,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 1252.1,
+     "coincidencia": "equivalente",
+     "nota": "La ficha no dice tipo de hoja; en Lider los college de 100 hojas van de $1.390 a $1.490.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 2,
+   "producto": "Fundas de etiquetas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 3,
+   "producto": "Papel lustre",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 4,
+   "producto": "Pistola de resina",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 5,
+   "producto": "Cartulina",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 6,
+   "producto": "Papel kraft",
+   "opciones": [
+    {
+     "tienda": "Falabella",
+     "producto_mercado": "Papel kraft 100x77 cm, pack 10 pliegos",
+     "url": "https://www.falabella.com/falabella-cl/shop/pliego-de-papel-kraft",
+     "precio": 4190,
+     "iva_incluido": true,
+     "contenido": "10 pliegos",
+     "unidades_equivalentes": 10,
+     "precio_unitario_neto": 352.1,
+     "coincidencia": "equivalente",
+     "nota": "Precio del buscador de Falabella; confirmar medida pedida.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 7,
+   "producto": "Hoja de fibra y goma",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 8,
+   "producto": "Sobres estándar",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 9,
+   "producto": "Artículos de papelería",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 10,
+   "producto": "Papel multiuso",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Cartulina opalina 180 g lisa extra blanca carta, 100 hojas",
+     "url": "https://www.lider.cl/ip/articulos-escolares/cartulina-opalina-180-gr-lisa-extra-blanca-carta-100-hojas/00342862786298",
+     "precio": 5415,
+     "iva_incluido": true,
+     "contenido": "100 hojas",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 4550.42,
+     "coincidencia": "aproximada",
+     "nota": "Piden opalina TEXTURADA; esta es lisa. Una caja = paquete de 100 hojas (por confirmar).",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 11,
+   "producto": "Lámina para plastificar",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 12,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 13,
+   "producto": "Cartulina",
+   "opciones": [
+    {
+     "tienda": "Falabella",
+     "producto_mercado": "Pliego cartulina metálica 50x70 cm dorado",
+     "url": "https://www.falabella.com/falabella-cl/product/146059108/Pliego-Cartulina-Metalica-50x70-Cm-Manualidades-Dorado",
+     "precio": 9990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 8394.96,
+     "coincidencia": "aproximada",
+     "nota": "Precio de un pliego suelto de marketplace; en librería mayorista debería ser mucho menor: por confirmar.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 14,
+   "producto": "Cartulina",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 15,
+   "producto": "Cartulina",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 16,
+   "producto": "Clips para carpetas o abrazaderas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 17,
+   "producto": "Marcadores",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 18,
+   "producto": "Marcadores",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 19,
+   "producto": "Marcadores",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Informe ejecutivo: COMPRA DE MATERIALES DE CONSTRUCCION PARA HABILITAR DEPENDENCIA DEL CCP DE COYHAIQUE, GENDARMERIA DE CHILE, REGION DE AYSEN.-
 
-**⚪ SIN DECISIÓN: FALTAN PRECIOS** · ⚪ FALTA PRECIO
+**🔴 NO RECOMENDADA** · 🔴 NO GO
 
 ## Resumen general
 
@@ -39,7 +39,7 @@
 
 ## Análisis de plazos
 
-- **Días para el cierre:** 1 · **plazo de entrega:** 1 días
+- **Días para el cierre:** 0 · **plazo de entrega:** 1 días
 - **Viabilidad:** Baja.
 - **Mitigación:** pedir cotización hoy (correos abajo), confirmar stock por escrito y tener un segundo proveedor.
 
@@ -47,7 +47,7 @@
 
 - 15 de 19 ítems sin precio de mercado: el costo real es mayor.
 - La mayoría de los precios no está verificada en la página de la tienda.
-- Cierra en 1 día(s): poco tiempo para cotizar con proveedores.
+- Cierra en 0 día(s): poco tiempo para cotizar con proveedores.
 - Plazo de entrega de 1 día(s): exige stock inmediato.
 - Entrega en Región Aysén del General Carlos Ibáñez del Campo: despacho caro y lento desde Santiago.
 
@@ -61,10 +61,7 @@ Prioridad: los que cubren más líneas primero. Riesgo: precios al detalle; pedi
 
 ## Conclusión ejecutiva
 
-**⚪ SIN DECISIÓN: FALTAN PRECIOS.** Hay precio para 21% de las líneas (mínimo 80%): todavía no se puede decidir.
-
-Condiciones:
-- Conseguir precio de las 15 líneas que faltan: con 4 de 19 el margen sale de una parte del pedido.
+**🔴 NO RECOMENDADA.** Cierra hoy o ya cerró: no hay tiempo para cotizar. Calculado con precio para 4 de 19 líneas: con todas, el costo y la oferta serían mayores.
 
 ## Supuestos
 

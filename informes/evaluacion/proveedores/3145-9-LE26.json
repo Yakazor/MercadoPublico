@@ -1,0 +1,24 @@
+[
+ {
+  "nombre": "Sherwin-Williams Chile (sucursal Antofagasta)",
+  "correo": null,
+  "web": null,
+  "contacto": "Eleuterio Ramírez 351, Antofagasta; (56-55) 2227719 / 2494452 (directorio, puede estar desactualizado)",
+  "especialidad": "Pinturas y anticorrosivos (esmaltes SW)",
+  "respuesta": null,
+  "entrega": null,
+  "costo_referencial": null,
+  "fuente": "https://mercantil.com/pinturas/1355"
+ },
+ {
+  "nombre": "Pinturas Soquina (sucursal Antofagasta)",
+  "correo": null,
+  "web": "https://www.soquina.cl",
+  "contacto": "Cobija 318, Antofagasta (directorio)",
+  "especialidad": "Esmaltes sintéticos y al agua Soquina",
+  "respuesta": null,
+  "entrega": null,
+  "costo_referencial": null,
+  "fuente": "https://mercantil.com/empresa/pinturas-soquina/antofagasta/300246936/esp"
+ }
+]
