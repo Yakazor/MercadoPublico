@@ -502,14 +502,15 @@ def test_sin_creditos_libera_y_espera_30_min(carpetas, cfg):
         llamadas.append(1)
         raise claude_cli.ErrorLimite("sin créditos o límite de uso: You've hit your limit")
 
-    trabajadores.bucle_descargador(carpetas, {**cfg, "espera_sin_creditos_min": 30}, "licitaciones", 1, vueltas=1,
-                                   ejecutar=ejecutar, dormir=esperas.append)
-    assert esperas[-1] == 30 * 60 and len(llamadas) == 1
+    trabajadores.bucle_descargador(carpetas, {**cfg, "espera_sin_creditos_min": 30, "reinicio_creditos": None},
+                                   "licitaciones", 1, vueltas=1, ejecutar=ejecutar, dormir=esperas.append)
+    assert abs(esperas[-1] - 30 * 60) <= 60 and len(llamadas) == 1
     assert not (carpetas.tomadas("licitaciones") / "1-1-LE26").exists()       # vuelve a la cola
     assert not (carpetas.agente("licitaciones", 1) / "1-1-LE26").exists()
-    assert leer_json(carpetas.latidos / "descargador-licitaciones-1.json", {})["estado"].startswith("sin créditos")
-    # el vigilante no lo reinicia mientras espera sus 30 min
-    assert vigilante.plazo_min("sin créditos, reintenta a las 23:59", cfg) == ("latido", 30 + cfg["vigilante_sin_avance_min"])
+    estado = leer_json(carpetas.latidos / "descargador-licitaciones-1.json", {})["estado"]
+    assert "sin créditos" in estado
+    # el vigilante no lo reinicia mientras espera
+    assert vigilante.plazo_min(estado, cfg)[1] >= 29 + cfg["vigilante_sin_avance_min"]
 
 
 def test_analista_espera_que_terminen_las_descargas(carpetas, cfg, tmp_path):
@@ -604,7 +605,7 @@ def test_limite_de_claude_informado_como_bloqueo_no_detiene(carpetas, cfg):
 
 
 def test_director_revisa_a_lo_mas_10_por_vuelta(carpetas, cfg):
-    cfg = {**cfg, "director_max_por_vuelta": 10, "analistas_esperan_descargas": False}
+    cfg = {**cfg, "director_max_por_vuelta": 10, "director_max_tandas": 1, "analistas_esperan_descargas": False}
     escribir_json(carpetas.publicados, {f"licitaciones/{i}-1-LE26": {"estado": "por_revisar",
                                                                      "fecha": f"2026-12-03T0{i % 10}:{i:02d}"}
                                         for i in range(1, 16)})
@@ -667,3 +668,71 @@ def test_extraer_analisis_tolerante():
     assert ex("Aquí va el análisis:\n\n# T\n## S\nx") == "# T\n## S\nx"
     assert ex("<<<ANALISIS\nprevio\n# T\nx (cortado") == "# T\nx (cortado"
     assert ex("no hay título") is None
+
+
+# ------------------------------------------------------------ pedido del 03-12 22:15
+def test_proximo_reintento_usa_aviso_o_patron():
+    cfg = {"reinicio_creditos": {"desde": "2026-12-04 03:00", "cada_horas": 5}, "margen_reinicio_min": 3,
+           "espera_sin_creditos_min": 60}
+    t = datetime(2026, 12, 3, 22, 5)
+    assert trabajadores.proximo_reintento(cfg, "You've hit your 5-hour limit · resets 11:10pm", t) == datetime(2026, 12, 3, 23, 13)
+    assert trabajadores.proximo_reintento(cfg, "resets 3am (America/Santiago)", t) == datetime(2026, 12, 4, 3, 3)
+    assert trabajadores.proximo_reintento(cfg, "hit your limit", t) == datetime(2026, 12, 4, 3, 3)
+    assert trabajadores.proximo_reintento(cfg, "", datetime(2026, 12, 4, 9, 0)) == datetime(2026, 12, 4, 13, 3)
+    assert trabajadores.proximo_reintento(cfg, "", datetime(2026, 12, 4, 8, 0)) == datetime(2026, 12, 4, 13, 3)
+    sin = {"espera_sin_creditos_min": 60}
+    assert trabajadores.proximo_reintento(sin, "", t) == datetime(2026, 12, 3, 23, 5)
+
+
+def test_devueltos_los_corrige_sonnet(carpetas, cfg):
+    cfg = {**cfg, "devueltos_a_sonnet": True,
+           "analista_jr": {"activo": True, "modelo": "haiku-x", "equipos": ["compras_agiles"]}}
+    for c in ("4-4-COT26", "5-5-COT26"):
+        _lista(carpetas, "compras_agiles", c)
+        carpetas.analisis("compras_agiles", c).write_text("# viejo", encoding="utf-8")
+    escribir_json(carpetas.publicados, {"compras_agiles/4-4-COT26": {"estado": "devuelto", "nota": "x"},
+                                        "compras_agiles/5-5-COT26": {"estado": "por_revisar"}})
+    extra, sin = trabajadores.devueltos_de_analista(cfg, "jr")
+    assert sin and trabajadores.siguiente_analisis(carpetas, "analista-jr", None, ("compras_agiles",), extra, sin) is None
+    _, equipos = trabajadores.perfil_analista(cfg, 1)
+    extra, sin = trabajadores.devueltos_de_analista(cfg, 1)
+    assert trabajadores.siguiente_analisis(carpetas, "analista-1", None, equipos, extra, sin) == ("compras_agiles", "4-4-COT26")
+
+
+def test_director_entra_solo_con_todo_listo_y_revisa_todo(carpetas, cfg):
+    cfg = {**cfg, "director_espera_todo": True, "director_espera_hasta": 0, "analistas_esperan_descargas": False,
+           "director_max_por_vuelta": 10}
+    _lista(carpetas, "licitaciones", "1-1-LE26")                            # bajada, sin análisis
+    escribir_json(carpetas.publicados, {f"licitaciones/{i}-2-LE26": {"estado": "por_revisar"} for i in range(25)})
+    no = lambda *a, **k: pytest.fail("no debía llamar a Opus")
+    assert "análisis" in director.dirigir(carpetas, cfg, no)["espera"]
+    carpetas.analisis("licitaciones", "1-1-LE26").parent.mkdir(parents=True, exist_ok=True)
+    carpetas.analisis("licitaciones", "1-1-LE26").write_text("# listo", encoding="utf-8")
+    tandas = []
+
+    def ejecutar(cli, prompt, modelo, **kw):
+        claves = re.findall(r"licitaciones/\d+-2-LE26", prompt)
+        tandas.append(len(set(claves)))
+        return "DECISIONES: " + json.dumps({"aprobados": claves[1:], "devueltos": [{"id": claves[0], "nota": "n"}]})
+
+    res = director.dirigir(carpetas, cfg, ejecutar)
+    assert tandas == [10, 10, 5] and res == {"aprobados": 22, "devueltos": 3}
+
+
+def test_director_con_limite_espera_el_reinicio(carpetas, cfg):
+    cfg = {**cfg, "director_espera_todo": True, "analistas_esperan_descargas": False}
+    escribir_json(carpetas.publicados, {"licitaciones/1-2-LE26": {"estado": "por_revisar"}})
+
+    def limite(*a, **k):
+        raise claude_cli.ErrorLimite("You've hit your limit · resets 11:59pm")
+
+    assert director.dirigir(carpetas, cfg, limite)["error"] == "sin_creditos"
+    if trabajadores.ahora().hour < 23:
+        assert "espera_creditos" in director.dirigir(carpetas, cfg, lambda *a, **k: pytest.fail("antes del reinicio"))
+
+
+def test_estado_publico_sin_errores(carpetas):
+    (carpetas.raiz / "ESTADO.md").write_text("# Estado\n\n| a | 1 |\n\n## Últimos errores y avisos\n\n- C:\\Users\\x",
+                                             encoding="utf-8")
+    texto = publicador.estado_publico(carpetas)
+    assert "Últimos errores" not in texto and "Users" not in texto and "| a | 1 |" in texto

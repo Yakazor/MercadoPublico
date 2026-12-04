@@ -1,4 +1,4 @@
-"""Director Opus (cada 1 a 2 horas): revisa avance, orden, duplicados, calidad y seguridad.
+"""Director Opus (entra cuando todo está bajado y analizado): revisa avance, orden, duplicados, calidad y seguridad.
 
 Solo lee (Read, Glob, Grep sobre RadarBases). No descarga, no navega, no sube a GitHub y no cambia las
 reglas. Devuelve sus decisiones en un bloque DECISIONES: {...}; Python las aplica a publicados.json y
@@ -35,35 +35,95 @@ def aplicar_decisiones(carpetas: Carpetas, decisiones: dict, permitidos: set[str
     return {"aprobados": aprobados, "devueltos": devueltos}
 
 
+def falta_para_director(carpetas: Carpetas, cfg: dict) -> str | None:
+    """Por qué el director todavía no debe entrar, o None si ya está todo listo (pedido de la usuaria, 03-12):
+    descargas terminadas (salvo `director_espera_hasta` recién llegadas) y ningún análisis ni corrección pendiente."""
+    if not cfg.get("director_espera_todo"):
+        return None
+    from .trabajadores import candidatas, pendientes_descarga
+    hasta = cfg.get("director_espera_hasta", 5)
+    pendientes = pendientes_descarga(carpetas)
+    if pendientes > hasta:
+        return f"{pendientes} descargas pendientes"
+    por_analizar = sum(len(v) for v in candidatas(carpetas).values())
+    if por_analizar:
+        return f"{por_analizar} análisis o correcciones pendientes"
+    return None
+
+
+def _proxima_vuelta(carpetas: Carpetas, cfg: dict, mensaje: str) -> str:
+    """Anota hasta cuándo esperar (el próximo reinicio de los créditos) para no reintentar antes."""
+    from .trabajadores import proximo_reintento
+    hasta = proximo_reintento(cfg, mensaje)
+    escribir_json(carpetas.raiz / "director_espera.json", {"hasta": hasta.isoformat()})
+    return hasta.strftime("%d-%m %H:%M")
+
+
+def _esperando_creditos(carpetas: Carpetas) -> str | None:
+    from datetime import datetime
+    try:
+        hasta = datetime.fromisoformat(leer_json(carpetas.raiz / "director_espera.json", {})["hasta"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return hasta.strftime("%d-%m %H:%M") if ahora() < hasta else None
+
+
 def dirigir(carpetas: Carpetas, cfg: dict, ejecutar=claude_cli.ejecutar) -> dict:
+    """Revisa de a `director_max_por_vuelta` hasta que no quede nada «por revisar» (o `director_max_tandas`).
+    Lo devuelto lo corrige el analista Sonnet; cuando lo entrega, el director vuelve a entrar a revisarlo."""
     escribir_estado(carpetas)
-    pub = leer_json(carpetas.publicados, {})
-    # Los más nuevos primero, y a lo más `director_max_por_vuelta` por vuelta (acota el gasto de Opus).
-    pendientes_rev = sorted((k for k, v in pub.items() if v.get("estado") == "por_revisar"),
-                            key=lambda k: pub[k].get("fecha", ""), reverse=True)
-    por_revisar = pendientes_rev[:cfg.get("director_max_por_vuelta", 10)]
     from .trabajadores import espera_por_descargas
     pendientes = espera_por_descargas(carpetas, cfg)
     if pendientes is not None:
-        # Parte junto con los analistas: mientras Haiku tenga cola, no se gasta Opus.
         carpetas.anotar("director", f"espera que terminen las descargas ({pendientes} pendientes)")
         return {"aprobados": 0, "devueltos": 0, "espera_descargas": pendientes}
-    if not por_revisar:
-        # Sin análisis nuevos no hay nada que aprobar: no se gasta Opus (así parte junto con los analistas).
+    espera = _esperando_creditos(carpetas)
+    if espera:
+        return {"aprobados": 0, "devueltos": 0, "espera_creditos": espera}
+    falta = falta_para_director(carpetas, cfg)
+    if falta:
+        carpetas.anotar("director", f"todavía no entra: {falta}")
+        return {"aprobados": 0, "devueltos": 0, "espera": falta}
+    total = {"aprobados": 0, "devueltos": 0}
+    vistos: set[str] = set()
+    for _ in range(cfg.get("director_max_tandas", 30)):
+        pub = leer_json(carpetas.publicados, {})
+        pendientes_rev = sorted((k for k, v in pub.items() if v.get("estado") == "por_revisar" and k not in vistos),
+                                key=lambda k: pub[k].get("fecha", ""), reverse=True)
+        por_revisar = pendientes_rev[:cfg.get("director_max_por_vuelta", 10)]
+        if not por_revisar:
+            break
+        vistos.update(por_revisar)
+        res = _una_tanda(carpetas, cfg, ejecutar, por_revisar, len(pendientes_rev))
+        if "error" in res:
+            return {**total, **res}
+        total["aprobados"] += res["aprobados"]
+        total["devueltos"] += res["devueltos"]
+    if not vistos:
+        # Sin análisis nuevos no hay nada que aprobar: no se gasta Opus.
         carpetas.anotar("director", "nada por revisar: no se llama a Claude")
         return {"aprobados": 0, "devueltos": 0, "por_revisar": 0}
+    escribir_estado(carpetas)
+    return total
+
+
+def _una_tanda(carpetas: Carpetas, cfg: dict, ejecutar, por_revisar: list[str], quedan: int) -> dict:
     prompt = claude_cli.plantilla(
         "director",
         raiz=carpetas.raiz,
         resumen=json.dumps(resumen(carpetas), ensure_ascii=False, indent=1),
         estado=(carpetas.raiz / "ESTADO.md").read_text(encoding="utf-8"),
         registro="".join(ultimas_lineas(carpetas, 150)),
-        por_revisar="\n".join(f"- {k}" for k in por_revisar) or "(ninguno)",
+        por_revisar="\n".join(f"- {k}" for k in por_revisar),
         detenido=carpetas.detenido() or "no",
     )
     try:
         salida = ejecutar(cfg.get("claude_cli", "claude"), prompt, cfg["modelos"]["director"],
                           herramientas=["Read", "Glob", "Grep"], dirs=[carpetas.raiz], timeout_s=2400)
+    except claude_cli.ErrorLimite as e:
+        carpetas.anotar("director", f"límite de uso de Claude: reintenta a las {_proxima_vuelta(carpetas, cfg, str(e))}",
+                        "AVISO")
+        return {"error": "sin_creditos", "mensaje": str(e)}
     except claude_cli.ErrorClaude as e:
         carpetas.anotar("director", f"no pudo correr: {e}"[:400], "ERROR")
         return {"error": str(e)}
@@ -73,5 +133,5 @@ def dirigir(carpetas: Carpetas, cfg: dict, ejecutar=claude_cli.ejecutar) -> dict
         return {"error": "sin DECISIONES"}
     res = aplicar_decisiones(carpetas, decisiones, set(por_revisar))
     carpetas.anotar("director", f"{res['aprobados']} aprobados, {res['devueltos']} devueltos de {len(por_revisar)} revisados "
-                                f"({len(pendientes_rev) - len(por_revisar)} quedan para las vueltas siguientes)")
+                                f"({quedan - len(por_revisar)} quedan por revisar)")
     return res

@@ -58,10 +58,10 @@ for ($n = 1; $n -le $ana; $n++) {
 }
 if ($jr) { Nueva-Tarea "analista-jr" "analizar" @("--jr", "--retraso", "5") $alIniciar -SinParar }
 Nueva-Tarea "elector" "elegir" @() (Cada 30)
-Nueva-Tarea "publicador" "publicar" @() (Cada 30 15)
+Nueva-Tarea "publicador" "publicar" @() (Cada 60 15)
 Nueva-Tarea "vigilante" "vigilar" @() (Cada 5 2)
 Nueva-Tarea "reanudador" "reanudar" @() (Cada 30 4)
-Nueva-Tarea "director" "dirigir" @() (Cada 120 45)
+Nueva-Tarea "director" "dirigir" @() (Cada 60 45)
 Nueva-Tarea "ordenador" "ordenar" @() (New-ScheduledTaskTrigger -Daily -At "06:30")
 
 Write-Host ""

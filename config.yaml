@@ -1812,7 +1812,20 @@ bases:
   bloqueo_ventana_min: 15
   director_activo: true                      # solo llama a Opus si hay análisis «por revisar»
   director_max_por_vuelta: 10                # 03-12: acota el gasto de Opus (los más nuevos primero)
-  espera_sin_creditos_min: 30                # sin créditos o límite del plan: reintentar cada 30 min
+  # 03-12 22:15 (pedido de la usuaria): el director entra solo cuando todo está bajado y analizado; revisa de a
+  # 10 hasta terminar; lo que devuelve lo corrige Sonnet (también las Compras Ágiles) y vuelve a revisarlo.
+  director_espera_todo: true
+  director_espera_hasta: 5                   # descargas recién llegadas que no lo hacen esperar
+  director_max_tandas: 30                    # tope de tandas de 10 por vuelta
+  devueltos_a_sonnet: true
+  publicar_estado: true                      # el publicador sube también el avance (informes/bases/ESTADO.md)
+  espera_sin_creditos_min: 60                # sin créditos y sin hora conocida de reinicio: reintentar cada 1 h
+  # Límite de Claude: se reintenta a la hora del aviso («resets 11:10pm») o, si no la trae, en el siguiente
+  # reinicio de este patrón (03-12, usuaria: «se me reinician el viernes a las 3 am, luego a las 8 am, etc»).
+  reinicio_creditos:
+    desde: "2026-12-04 03:00"
+    cada_horas: 5
+  margen_reinicio_min: 3
   # 03-12: se acortaron a [1, 4] y [5, 15] y a los ~35 min (3 descargadores) Mercado Público respondió 403
   # (acceso denegado). Vueltas a los valores originales.
   pausa_archivos_s: [1, 10]                  # entre cada «Ver» / adjunto (la aplica el agente en Chrome)

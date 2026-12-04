@@ -34,6 +34,16 @@ def _git(repo: Path, *args, correr=subprocess.run) -> subprocess.CompletedProces
     return correr(["git", "-C", str(repo), *args], capture_output=True, text=True, encoding="utf-8")
 
 
+def estado_publico(carpetas: Carpetas) -> str | None:
+    """ESTADO.md sin la sección de errores (trae rutas del PC y mensajes largos): conteos y trabajadores.
+    None si no existe o si aun así tiene algo sensible."""
+    ruta = carpetas.raiz / "ESTADO.md"
+    if not ruta.exists():
+        return None
+    texto = ruta.read_text(encoding="utf-8").split("## Últimos errores", 1)[0].rstrip() + "\n"
+    return None if hallazgos_sensibles(texto) else texto
+
+
 def publicar(carpetas: Carpetas, cfg: dict, correr=subprocess.run) -> dict:
     quien = "publicador"
     repo = Path(cfg["repo_publicacion"]).expanduser()
@@ -63,9 +73,19 @@ def publicar(carpetas: Carpetas, cfg: dict, correr=subprocess.run) -> dict:
             destino.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(origen, destino)
             nuevos.append((clave, destino))
-        if nuevos:
-            _git(repo, "add", *[str(p) for _, p in nuevos], correr=correr)
-            msg = f"Bases: {len(nuevos)} análisis nuevos [skip actions]"
+        # Avance del bot (pedido de la usuaria, 03-12: «sube los avances cada cierto tiempo»).
+        archivos = [p for _, p in nuevos]
+        estado = estado_publico(carpetas) if cfg.get("publicar_estado", True) else None
+        if estado:
+            ruta_estado = repo / cfg.get("carpeta_informes", "informes/bases") / "ESTADO.md"
+            ruta_estado.parent.mkdir(parents=True, exist_ok=True)
+            if not ruta_estado.exists() or ruta_estado.read_text(encoding="utf-8") != estado:
+                ruta_estado.write_text(estado, encoding="utf-8")
+                archivos.append(ruta_estado)
+        if archivos:
+            _git(repo, "add", *[str(p) for p in archivos], correr=correr)
+            msg = (f"Bases: {len(nuevos)} análisis nuevos [skip actions]" if nuevos
+                   else "Bases: avance del bot [skip actions]")
             r = _git(repo, "commit", "-m", msg, correr=correr)
             if r.returncode != 0 and "nothing to commit" not in (r.stdout + r.stderr):
                 carpetas.anotar(quien, f"commit falló: {r.stderr.strip()[:300]}", "ERROR")
@@ -79,7 +99,7 @@ def publicar(carpetas: Carpetas, cfg: dict, correr=subprocess.run) -> dict:
     existe = _git(repo, "fetch", "-q", "origin", rama, correr=correr).returncode == 0
     if not existe:
         # La rama aún no está en GitHub: el primer push la crea (solo si hay algo que subir).
-        if not nuevos:
+        if not archivos:
             return {"publicados": 0, "rechazados": len(rechazados)}
         r = _git(repo, "push", "-q", "-u", "origin", rama, correr=correr)
         if r.returncode != 0:

@@ -10,8 +10,8 @@ Etapa 1 (descargar y analizar) construida según `bot/PROMPT_CONSTRUCCION.md`. L
 | Descargadores (equipos de licitaciones y de Compras Ágiles, máx. 3 + 3) | Python + Claude Haiku en Chrome | sin parar | `trabajadores.py`, `bot/agentes/descargador_*.md` |
 | Extractor: `texto.txt` (pdftotext, Word, Excel, OCR opcional, sin repetidos) | Python | al terminar cada descarga | `extractor.py` |
 | Analistas | Python + Claude Sonnet (sin Chrome) | sin parar, parten 15–20 min después | `trabajadores.py`, `bot/agentes/analista.md` |
-| Director: aprueba o devuelve análisis, escribe `DIRECTOR.md` | Claude Opus, solo lectura | cada 2 h | `director.py`, `bot/agentes/director.md` |
-| Publicador: único que sube a GitHub, revisa datos sensibles | Python | cada 30 min | `publicador.py` |
+| Director: aprueba o devuelve análisis, escribe `DIRECTOR.md`. Entra solo cuando todo está bajado y analizado (`director_espera_todo`) y revisa de a 10 hasta terminar; lo devuelto lo corrige Sonnet (`devueltos_a_sonnet`) | Claude Opus, solo lectura | revisa cada 1 h si ya puede entrar | `director.py`, `bot/agentes/director.md` |
+| Publicador: único que sube a GitHub, revisa datos sensibles; sube también el avance (`informes/bases/ESTADO.md`, sin la sección de errores) | Python | cada 1 h | `publicador.py` |
 | Ordenador: cerradas → postuladas / ganadas / perdidas / vencidas | Python (+ API para adjudicación) | diario 6:30 | `ordenador.py` |
 | Vigilante: reinicia al que no avanza en 15 min | Python | cada 5 min | `vigilante.py` |
 
@@ -73,3 +73,9 @@ correr el instalador).
 - Que `claude -p --chrome` lance Claude en Chrome desde el Programador de tareas (sesión interactiva).
 - Que con varios navegadores conectados, el descargador use el suyo (`select_browser`).
 - Que la API v1 traiga `Items.Listado[].Adjudicacion.RutProveedor` en las adjudicadas (ordenador).
+
+## Límite de uso de Claude
+
+Con el límite del plan, cada trabajador (y el director) duerme hasta el reinicio: la hora que trae el aviso del CLI
+(«resets 11:10pm») o, si no la trae, el siguiente reinicio de `bases.reinicio_creditos` (cada 5 h desde el viernes
+04-12 a las 3:00: 3, 8, 13, 18, 23 h), más `margen_reinicio_min`. Sin ninguna de las dos, cada `espera_sin_creditos_min` (60).

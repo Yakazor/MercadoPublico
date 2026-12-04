@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import os
 import random
+import re
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -147,6 +148,7 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
     except claude_cli.ErrorLimite as e:
         carpetas.liberar(carpetas.tomadas(equipo), codigo)
         carpetas.anotar(quien, f"{codigo}: {e}"[:300], "AVISO")
+        ULTIMO_LIMITE[quien] = str(e)
         return "sin_creditos"
     except claude_cli.ErrorClaude as e:
         salida, resultado = "", {"estado": "error", "nota": str(e)}
@@ -160,6 +162,7 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
         # El 429 / «hit your limit» es de Claude (límite del plan), no de Mercado Público: no se detiene a todos.
         carpetas.liberar(carpetas.tomadas(equipo), codigo)
         carpetas.anotar(quien, f"{codigo}: límite de uso de Claude ({resultado.get('nota', '')[:150]})", "AVISO")
+        ULTIMO_LIMITE[quien] = str(resultado.get("nota", ""))
         return "sin_creditos"
     if estado == "no_disponible":
         # Ficha vacía sin error tras recargar: la Compra Ágil ya no se ve (cerrada o cancelada). No es bloqueo.
@@ -240,12 +243,45 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
     return estado
 
 
-def esperar_creditos(carpetas: Carpetas, cfg: dict, quien: str, dormir=time.sleep) -> None:
-    """Sin créditos o con el límite del plan: esperar y volver a intentar (por defecto cada 30 min)."""
-    minutos = cfg.get("espera_sin_creditos_min", 30)
-    hasta = (ahora() + timedelta(minutes=minutos)).strftime("%H:%M")
-    carpetas.anotar(quien, f"sin créditos o límite de uso: vuelve a intentar a las {hasta}", "AVISO")
-    carpetas.latir(quien, f"sin créditos, reintenta a las {hasta}", avance=False)
+# Último aviso de límite de cada descargador: trae la hora de reinicio («resets 11:10pm»).
+ULTIMO_LIMITE: dict[str, str] = {}
+RESETEA = re.compile(r"resets\s+(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\b", re.I)
+
+
+def proximo_reintento(cfg: dict, mensaje: str = "", momento: datetime | None = None) -> datetime:
+    """Cuándo volver a intentar tras el límite de Claude (pedido de la usuaria, 03-12):
+    1) la hora que trae el aviso del CLI («resets 11:10pm»); 2) si no la trae, el siguiente reinicio del patrón
+    `reinicio_creditos` (cada 5 h desde el viernes 3:00: 3, 8, 13, 18, 23…); 3) si no, `espera_sin_creditos_min`.
+    Se suman `margen_reinicio_min` minutos para no llegar antes de tiempo."""
+    momento = momento or ahora()
+    margen = timedelta(minutes=cfg.get("margen_reinicio_min", 3))
+    m = RESETEA.search(mensaje or "")
+    if m:
+        hora = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "p" else 0)
+        t = momento.replace(hour=hora, minute=int(m.group(2) or 0), second=0, microsecond=0)
+        if t + margen <= momento:
+            t += timedelta(days=1)
+        return t + margen
+    patron = cfg.get("reinicio_creditos") or {}
+    if patron.get("desde") and patron.get("cada_horas"):
+        base = datetime.fromisoformat(str(patron["desde"]))
+        paso = timedelta(hours=float(patron["cada_horas"]))
+        t = base
+        if momento >= base:
+            t = base + paso * (int((momento - base) / paso) + 1)
+        return t + margen
+    return momento + timedelta(minutes=cfg.get("espera_sin_creditos_min", 30))
+
+
+def esperar_creditos(carpetas: Carpetas, cfg: dict, quien: str, dormir=time.sleep, mensaje: str = "") -> None:
+    """Sin créditos o con el límite del plan: dormir hasta el próximo reinicio de los créditos."""
+    momento = ahora()
+    hasta = proximo_reintento(cfg, mensaje, momento)
+    minutos = max(1.0, (hasta - momento).total_seconds() / 60)
+    texto = hasta.strftime("%H:%M") if hasta.date() == momento.date() else hasta.strftime("%d-%m %H:%M")
+    carpetas.anotar(quien, f"sin créditos o límite de uso: vuelve a intentar a las {texto}", "AVISO")
+    # «esperando N min» le dice al vigilante cuánto puede durar la espera (si no, lo reiniciaría).
+    carpetas.latir(quien, f"esperando {minutos:.0f} min: sin créditos, reintenta a las {texto}", avance=False)
     dormir(minutos * 60)
 
 
@@ -272,7 +308,7 @@ def bucle_descargador(carpetas: Carpetas, cfg: dict, equipo: str, n: int, vuelta
         carpetas.latir(quien, f"bajando {fila['codigo']}")
         estado = descargar_una(carpetas, cfg, equipo, n, fila, ejecutar, dormir)
         if estado == "sin_creditos":
-            esperar_creditos(carpetas, cfg, quien, dormir)
+            esperar_creditos(carpetas, cfg, quien, dormir, ULTIMO_LIMITE.pop(quien, ""))
             continue
         carpetas.latir(quien, f"{fila['codigo']}: {estado}")
         escribir_estado(carpetas)
@@ -309,16 +345,40 @@ def perfil_analista(cfg: dict, n: int | str) -> tuple[str, tuple[str, ...]]:
     return cfg["modelos"]["analista"], equipos
 
 
+def devueltos_de_analista(cfg: dict, n: int | str) -> tuple[tuple[str, ...], bool]:
+    """Quién corrige lo que devuelve el director (pedido de la usuaria, 03-12): con `devueltos_a_sonnet`, el
+    analista Sonnet corrige también los devueltos de los equipos del jr, y el jr (Haiku) no toma devueltos.
+    Devuelve (equipos extra cuyos devueltos toma, si debe saltarse los devueltos)."""
+    jr = cfg.get("analista_jr") or {}
+    if not (cfg.get("devueltos_a_sonnet") and jr.get("activo")):
+        return (), False
+    if n == "jr":
+        return (), True
+    return tuple(jr.get("equipos", ["compras_agiles"])), False
+
+
 def siguiente_analisis(carpetas: Carpetas, quien: str, ultimo_equipo: str | None,
-                       equipos: tuple[str, ...] = EQUIPOS) -> tuple[str, str] | None:
-    """Alterna entre licitaciones y Compras Ágiles (las de `equipos`) para que ninguna se atrase."""
+                       equipos: tuple[str, ...] = EQUIPOS, devueltos_de: tuple[str, ...] = (),
+                       sin_devueltos: bool = False) -> tuple[str, str] | None:
+    """Primero las correcciones que pidió el director; después alterna entre licitaciones y Compras Ágiles
+    (las de `equipos`) para que ninguna se atrase."""
     cands = candidatas(carpetas)
+    pub = leer_json(carpetas.publicados, {})
+    es_devuelto = lambda e, c: pub.get(f"{e}/{c}", {}).get("estado") == "devuelto"
+    if not sin_devueltos:
+        for equipo in EQUIPOS:
+            if equipo in equipos or equipo in devueltos_de:
+                for codigo in cands[equipo]:
+                    if es_devuelto(equipo, codigo) and carpetas.tomar(carpetas.analisis_tomadas, codigo, quien):
+                        return equipo, codigo
     orden = [e for e in EQUIPOS if e in equipos]
     if ultimo_equipo in orden:
         orden.remove(ultimo_equipo)
         orden.append(ultimo_equipo)
     for equipo in orden:
         for codigo in cands[equipo]:
+            if sin_devueltos and es_devuelto(equipo, codigo):
+                continue
             if carpetas.tomar(carpetas.analisis_tomadas, codigo, quien):
                 return equipo, codigo
     return None
@@ -453,7 +513,8 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int | str, raiz_repo: Path,
                            avance=False)
             dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
             continue
-        elegida = siguiente_analisis(carpetas, quien, ultimo, equipos)
+        extra, sin_dev = devueltos_de_analista(cfg, n)
+        elegida = siguiente_analisis(carpetas, quien, ultimo, equipos, extra, sin_dev)
         if not elegida:
             carpetas.latir(quien, "sin carpetas por analizar", avance=False)
             dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
@@ -462,8 +523,8 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int | str, raiz_repo: Path,
         carpetas.latir(quien, f"analizando {codigo}")
         try:
             ok = analizar_una(carpetas, cfg, ultimo, codigo, empresa, ejemplo, n, ejecutar)
-        except claude_cli.ErrorLimite:
-            esperar_creditos(carpetas, cfg, quien, dormir)
+        except claude_cli.ErrorLimite as e:
+            esperar_creditos(carpetas, cfg, quien, dormir, str(e))
             continue
         carpetas.latir(quien, f"{codigo}: {'listo' if ok else 'error'}")
         escribir_estado(carpetas)
