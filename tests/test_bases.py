@@ -782,6 +782,16 @@ def test_descargador_no_termina_si_el_apoyado_esta_en_pausa(carpetas, cfg):
     assert res is None and apagados == []
 
 
+def test_analistas_no_esperan_si_los_descargadores_terminaron(carpetas, cfg, monkeypatch):
+    from radar.bases import cierre
+    cfg = {**cfg, "analistas_esperan_descargas": True, "analistas_esperan_hasta": 5, "analistas_libres_desde": None}
+    monkeypatch.setattr(trabajadores, "pendientes_descarga", lambda c: 39)
+    assert trabajadores.espera_por_descargas(carpetas, cfg) == 39
+    for d in cierre.descargadores_de(cfg, ("licitaciones", "compras_agiles")):
+        cierre.terminar(carpetas, d, "prueba", lambda n: None)
+    assert trabajadores.espera_por_descargas(carpetas, cfg) is None
+
+
 def test_analistas_terminan_en_orden(carpetas, cfg, tmp_path):
     from radar.bases import cierre
     (tmp_path / ".claude").mkdir()

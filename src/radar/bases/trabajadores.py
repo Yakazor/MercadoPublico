@@ -517,6 +517,8 @@ def espera_por_descargas(carpetas: Carpetas, cfg: dict, momento=None) -> int | N
                 return None
         except ValueError:
             pass
+    if cierre.descargadores_de(cfg, EQUIPOS) and cierre.descargas_terminadas(carpetas, cfg):
+        return None                                  # 04-12: nadie más va a bajar (lo que llegue después espera)
     pendientes = pendientes_descarga(carpetas)
     return pendientes if pendientes > cfg.get("analistas_esperan_hasta", 5) else None
 
