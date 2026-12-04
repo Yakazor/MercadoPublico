@@ -1,0 +1,135 @@
+{
+ "codigo": "520149-143-COT26",
+ "nombre": "COTIZACIÓN POR ELEMENTOS DE PROTECCIÓN PERSONAL",
+ "fecha_consulta": "2026-12-04",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Herramientas de soldadura",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 2,
+   "producto": "Delimitadores o conos de tráfico",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 3,
+   "producto": "Guantes protectores",
+   "opciones": [
+    {
+     "tienda": "Falabella (vendido por Sodimac)",
+     "producto_mercado": "Guante cabritilla cuero blanco talla L",
+     "url": "https://www.falabella.com/falabella-cl/shop/guantes-de-seguridad",
+     "precio": 1890,
+     "iva_incluido": true,
+     "contenido": "1 par",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 1588.24,
+     "coincidencia": "equivalente",
+     "nota": "Precio del listado de Falabella (texto desordenado): confirmar en la ficha.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 4,
+   "producto": "Guantes protectores",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 5,
+   "producto": "Guantes protectores",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 6,
+   "producto": "Guantes protectores",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 7,
+   "producto": "Guantes protectores",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 8,
+   "producto": "Guantes protectores",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 9,
+   "producto": "Chalecos de protección",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 10,
+   "producto": "Cascos de protección",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 11,
+   "producto": "Lentes de protección",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 12,
+   "producto": "Lentes de protección",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 13,
+   "producto": "Lentes de protección",
+   "opciones": [
+    {
+     "tienda": "Sodimac",
+     "producto_mercado": "Antiparra Steelpro New Win",
+     "url": "https://www.sodimac.cl/sodimac-cl/lista/CATG10973/Lentes-de-Seguridad-y-Antiparras?brn=HAGALO+UD.+MISMO",
+     "precio": 5990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 5033.61,
+     "coincidencia": "aproximada",
+     "nota": "Confirmar que sea hermética con borde de silicona.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 14,
+   "producto": "Orejeras de protección",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 15,
+   "producto": "Máscaras o accesorios",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 16,
+   "producto": "Máscaras o filtros de respirador o accesorios",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  },
+  {
+   "linea": 17,
+   "producto": "Cuerdas salvavidas o equipos para cuerdas salvavidas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda (EPP: cotizar con distribuidor industrial)."
+  }
+ ]
+}

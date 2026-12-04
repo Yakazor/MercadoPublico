@@ -1,0 +1,173 @@
+{
+ "codigo": "4478-195-COT26",
+ "nombre": "COTIZACION DE MATERIALES DE OFICINA PARA CECOSF ELICURA DEPTO DE SALUD CONTULMO",
+ "fecha_consulta": "2026-12-04",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Papel para fotocopiadora o impresora",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Resma papel carta Chamex 500 hojas 75 g",
+     "url": "https://www.lider.cl/ip/articulos-de-oficina-y-papeleria/resma-papel-tipo-carta-chamex-500-hojas-75-gr/00789117302288",
+     "precio": 7290,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 6126.05,
+     "coincidencia": "exacta",
+     "nota": "Precio de tienda; por caja mayorista es más barato (por confirmar).",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 2,
+   "producto": "Papel para fotocopiadora o impresora",
+   "opciones": [
+    {
+     "tienda": "Falabella",
+     "producto_mercado": "Resma oficio Cursor 500 hojas",
+     "url": "https://www.falabella.com/falabella-cl/shop/resma-oficio",
+     "precio": 4136,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 3475.63,
+     "coincidencia": "equivalente",
+     "nota": "Precio del buscador de Falabella; confirmar gramaje y stock de 140.",
+     "fecha_consulta": "2026-12-04"
+    },
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Resma papel oficio Chamex 500 hojas 75 g",
+     "url": "https://www.lider.cl/ip/articulos-de-oficina-y-papeleria/resma-papel-tipo-oficio-chamex-500-hojas-75gr/00789117302490",
+     "precio": 7890,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 6630.25,
+     "coincidencia": "exacta",
+     "nota": "Precio de tienda.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 3,
+   "producto": "Papel para fotocopiadora o impresora",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 4,
+   "producto": "Libros o cuadernos de registro",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 5,
+   "producto": "Formularios o libros del personal",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 6,
+   "producto": "Papel fotográfico",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 7,
+   "producto": "Papel fotográfico",
+   "opciones": [
+    {
+     "tienda": "Notebookstore",
+     "producto_mercado": "Brother DK-2251 negro/rojo sobre blanco 62 mm x 15,2 m",
+     "url": "https://notebookstore.cl/impresion/consumibles-y-media/cintas",
+     "precio": 23990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 20159.66,
+     "coincidencia": "exacta",
+     "nota": "En otra página de la tienda figura a $24.990.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 8,
+   "producto": "Separadores de cartón",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 9,
+   "producto": "Pilas alcalinas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 10,
+   "producto": "Pilas alcalinas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 11,
+   "producto": "Cinta Transparente",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 12,
+   "producto": "Cinta Transparente",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 13,
+   "producto": "Cinta Transparente",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 14,
+   "producto": "Enchufes eléctricos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 15,
+   "producto": "Archivadores de fichas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 16,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 17,
+   "producto": "Carpetas colgantes o accesorios",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 18,
+   "producto": "Tarjetas en blanco",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 19,
+   "producto": "Tinta para timbres",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  }
+ ]
+}

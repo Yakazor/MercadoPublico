@@ -1,0 +1,35 @@
+[
+ {
+  "nombre": "Dalver Ltda. (Distribuidora de artículos de laboratorio y escritorio)",
+  "correo": null,
+  "web": null,
+  "contacto": "Concepción (directorio, sin contacto)",
+  "especialidad": "Artículos de escritorio",
+  "respuesta": null,
+  "entrega": null,
+  "costo_referencial": null,
+  "fuente": "https://mercantil.com/articulos-para-oficinas/biobio/2473"
+ },
+ {
+  "nombre": "Distribuidora Luster y Cía. Ltda.",
+  "correo": null,
+  "web": null,
+  "contacto": "Concepción (directorio, sin contacto)",
+  "especialidad": "Artículos de escritorio",
+  "respuesta": null,
+  "entrega": null,
+  "costo_referencial": null,
+  "fuente": "https://mercantil.com/articulos-de-escritorio/biobio/6145"
+ },
+ {
+  "nombre": "Lider (resmas Chamex)",
+  "correo": null,
+  "web": "https://www.lider.cl/ip/articulos-de-oficina-y-papeleria/resma-papel-tipo-carta-chamex-500-hojas-75-gr/00789117302288",
+  "contacto": null,
+  "especialidad": "Resmas carta y oficio",
+  "respuesta": null,
+  "entrega": null,
+  "costo_referencial": null,
+  "fuente": "https://www.lider.cl/ip/articulos-de-oficina-y-papeleria/resma-papel-tipo-carta-chamex-500-hojas-75-gr/00789117302288"
+ }
+]

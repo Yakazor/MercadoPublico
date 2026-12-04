@@ -139,6 +139,13 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-04 — Rutina 15:59 y barrido de Compras Ágiles (pedido de la usuaria)
+
+- Barrido del mediodía (con las 637 Compras Ágiles publicadas a las 09:01): mejores para postular 1349-107-COT26 (5 ventiladores + 5 enfriadores, Biobío, $850.000, ~24–32 % antes de flete), 3533-407-COT26 (pizarra acrílica 90x120, Araucanía, $108.454, ~35 %) y 1497-224-COT26. Descartadas por margen: 1557-266 (paños, equilibrio = monto), 1618-95 y 1039673-11 (resmas bajo costo), 1057552-729, 450-345, 2759-876.
+- Rutina PM: el radar programado corrió a las 18:58 UTC (publicó 19:07). Compras Ágiles siguen con HTTP 429 (listado hasta 09:01); se lanzó compra-agil.yml a las 19:00 UTC.
+- Lote: 520149-143 (EPP) 2/17, 4478-195 (oficina, Contulmo) 3/19, 1557099-27 sin cotizar (especificaciones en adjunto), 2694-286 no cotizable en tiendas. 0 GO. Proveedores de 4478-195 (directorio, sin contacto confirmado).
+- Observación para la usuaria: la evaluación carga ~7 h propias a $6.000 por compra; en compras chicas con despacho directo de la tienda eso las deja en NO GO aunque dejen caja. No se cambió la configuración (pendiente su OK).
+
 ### 2026-12-04 — Rutina 7:59 y 1497-224-COT26 (pedido de la usuaria)
 
 - Radar disparado a las 11:00 UTC (el último era de las 19:28 UTC del 03-12); publicó a las 11:54. Compras Ágiles siguen con HTTP 429: listado al 03-12 17:00 (corrida programada en curso desde 10:20 UTC y la lanzada por la rutina en cola).
