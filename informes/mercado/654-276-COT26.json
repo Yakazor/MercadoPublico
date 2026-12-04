@@ -1,0 +1,26 @@
+{
+ "codigo": "654-276-COT26",
+ "nombre": "Ventiladores de pedestal",
+ "fecha_consulta": "2026-12-04",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Ventilador de pedestal",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Ventilador pedestal 16\" Kendal KFX-16P blanco",
+     "url": "https://www.easy.cl/ventilador-pedestal-16-pulgadas-kendal-kfx-16p-blanco-mkc4qtq8dp/p",
+     "precio": 39990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 33605.04,
+     "coincidencia": "exacta",
+     "nota": "Vendedor marketplace. En Sodimac hay de 16\" desde $25.990 (por confirmar).",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  }
+ ]
+}

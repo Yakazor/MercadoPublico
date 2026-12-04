@@ -1,0 +1,88 @@
+{
+ "codigo": "2306-1220-COT26",
+ "nombre": "ADQUISICION MATERIALES DEPORTIVOS ESC.MONSEÑOR FRANC.F",
+ "fecha_consulta": "2026-12-04",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Balón fútbol N°5",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Balón de fútbol Juventus N°5",
+     "url": "https://www.lider.cl/ip/disciplinas/balon-de-futbol-juventus-n-5-2-00-55-talla-0/00046968120605",
+     "precio": 14990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 12596.64,
+     "coincidencia": "exacta",
+     "nota": "",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 2,
+   "producto": "Balón fútbol N°4",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 3,
+   "producto": "Balón vóleibol",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Balón voleibol DRB Soft Touch 3.0 Italy N°5",
+     "url": "https://www.paris.cl/balon-voleibol-drb-soft-touch-30-italy-n5-MKEQRG8HON.html",
+     "precio": 13690,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 11504.2,
+     "coincidencia": "equivalente",
+     "nota": "Soft touch N°5.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 4,
+   "producto": "Balón de espuma N°8",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 5,
+   "producto": "Balón vóleibol Muuk Soft Touch N°5 o equivalente",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Balón voleibol DRB Soft Touch 3.0 Italy N°5",
+     "url": "https://www.paris.cl/balon-voleibol-drb-soft-touch-30-italy-n5-MKEQRG8HON.html",
+     "precio": 13690,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 11504.2,
+     "coincidencia": "equivalente",
+     "nota": "Soft touch N°5.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 6,
+   "producto": "Set paletas tenis de mesa + 3 pelotas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 7,
+   "producto": "Bandas de suspensión TRX",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  }
+ ]
+}

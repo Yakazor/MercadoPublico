@@ -1,0 +1,21 @@
+﻿codigo;linea;producto;descripcion;categoria;cantidad;unidad;ref_producto;ref_mediana;ref_p25;ref_p75;ref_n_ordenes;ref_similitud;tienda;producto_mercado;url;fecha_consulta;coincidencia;verificado;unidad_global;costo_unitario_neto;precio_tienda_neto;unidades_por_pack;packs;aproximada_mas_barata;oferta_unitaria_neta;subtotal_costo;subtotal_oferta;referencia_comparable;referencia_confiable;margen_vs_referencia
+1057536-1575-COT26;1;Juegos de mesa;Juego Conector asocio y aprendo;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;2;Juegos de mesa;Puzzle que quiero ser;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;3;Juegos de mesa;Memorice de sonidos;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;4;Juegos de mesa;Cuatro en linea;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;5;Juegos de mesa;Puzzle de asociación;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;6;Juegos de mesa;Juego de secuencias;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;Lider;Juego didáctico de encaje y secuencias con formas y colores;https://www.lider.cl/ip/juegos-de-mesa/juego-didactico-de-encaje-y-secuencias-con-formas-y-colores/00046739012851;2026-12-04;equivalente;False;False;8395,0;8394,96;;;;10578,0;26444,0;31733,0;True;False;0,248
+1057536-1575-COT26;7;Juegos de mesa;Cartas uno;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;Paris;Juego de cartas Uno (Mattel);https://www.paris.cl/juego-de-cartas-uno-289361999.html;2026-12-04;exacta;False;False;4613,0;4613,45;;;;5813,0;14532,0;17439,0;True;False;1,271
+1057536-1575-COT26;8;Juegos de mesa;Cartas Dobble;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;Lider;Dobble Clásico;https://www.lider.cl/ip/juguetes-por-edad/juegos-dobble-clasico/00355838000676;2026-12-04;exacta;False;False;8395,0;8394,96;;;;10578,0;26444,0;31733,0;True;False;0,248
+1057536-1575-COT26;9;Juegos de mesa;Juego de mesa Dixit;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;Falabella;Dixit Harmonies;https://www.falabella.com/falabella-cl/shop/dixit;2026-12-04;equivalente;False;False;16798,0;16798,32;;;;21166,0;52915,0;63498,0;True;False;-0,376
+1057536-1575-COT26;10;Juegos de mesa;Juego de mesa simón;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;11;Juegos de mesa;Juego de mesa ludo;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;12;Juegos de mesa;Juego de mesa damas;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;13;Juegos de mesa;Tablero magnético de ajedrez;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;Lider;Ajedrez magnético de madera Amerous 38 cm;https://www.lider.cl/ip/juegos-de-mesa/juego-de-ajedrez-amerous-magnetico-de-madera-de-38-cm-con-2-reinas-adicionales/00075624422975;2026-12-04;aproximada;False;False;50412,0;50411,76;;;;63519,0;158797,0;190556,0;True;False;-0,792
+1057536-1575-COT26;14;Juegos de mesa;Naipe ingles;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;15;Juegos de mesa;Naipe español;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;16;Juegos de mesa;Jenga;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;Lider;Jenga Clásico Hasbro;https://www.lider.cl/ip/juguetes-por-edad/juegos-de-mesa-juego-de-mesa-hasbro-games-jenga-clasico/00065356983399;2026-12-04;exacta;False;False;10916,0;10915,97;;;;13754,0;34385,0;41262,0;True;False;-0,04
+1057536-1575-COT26;17;Juegos de mesa;Dominó animales de la granja;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;18;Juegos de mesa;Juego pesca milagrosa;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;19;Juegos de mesa;Puzle en capa;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;
+1057536-1575-COT26;20;Juegos de mesa;Juego señor cara de papa;;3,0;EA;juegos de mesa;11000,0;5301,0;19310,0;93;1,0;;;;;;;False;;;;;;;;;;;

@@ -1,0 +1,160 @@
+{
+ "codigo": "1218393-364-COT26",
+ "nombre": "Artículos de ferretería para CESFAM Externo Valdivia",
+ "fecha_consulta": "2026-12-04",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Cortadoras",
+   "opciones": [
+    {
+     "tienda": "Sodimac",
+     "producto_mercado": "Tronzadora Bosch GCO 14-24 2400 W",
+     "url": "https://www.sodimac.cl/sodimac-cl/product/3599779/tronzadora-gco-14-24-2400-w-bosch",
+     "precio": 227990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 191588.24,
+     "coincidencia": "exacta",
+     "nota": "En la misma categoría aparece Ubermann 14\" 2400 W a $199.990.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 2,
+   "producto": "Taladro de mano o empuje",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 3,
+   "producto": "Brocas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 4,
+   "producto": "Brocas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 5,
+   "producto": "Brocas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 6,
+   "producto": "Conjuntos generales de herramientas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 7,
+   "producto": "Conjuntos generales de herramientas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 8,
+   "producto": "Conjuntos generales de herramientas",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Lijadora orbital 125 mm 240 W Makita M9204B",
+     "url": "https://www.easy.cl/lijadora-orbital-125mm-240w-m9204b-makita-mkk441eo3w/p",
+     "precio": 62290,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 52344.54,
+     "coincidencia": "exacta",
+     "nota": "Marketplace con vendedor validado; en Lider $79.490.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 9,
+   "producto": "Conjuntos generales de herramientas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 10,
+   "producto": "Conjuntos generales de herramientas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 11,
+   "producto": "Conjuntos generales de herramientas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 12,
+   "producto": "Conjuntos generales de herramientas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 13,
+   "producto": "Conjuntos generales de herramientas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 14,
+   "producto": "Conjuntos generales de herramientas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 15,
+   "producto": "Conjuntos generales de herramientas",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Nivel láser Huepar M-9011G verde autonivelante",
+     "url": "https://www.lider.cl/ip/herramientas/nivel-laser-huepar-m-9011g-100-pies-autonivelante-verde/00065043416093",
+     "precio": 54990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 46210.08,
+     "coincidencia": "equivalente",
+     "nota": "Confirmar que sea de 2 líneas.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 16,
+   "producto": "Conjuntos generales de herramientas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 17,
+   "producto": "Puntas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 18,
+   "producto": "Amperímetros",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 19,
+   "producto": "Comprobadores de resistencia de tierra",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  }
+ ]
+}

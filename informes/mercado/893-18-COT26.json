@@ -1,0 +1,26 @@
+{
+ "codigo": "893-18-COT26",
+ "nombre": "Adquisición de materiales de oficina",
+ "fecha_consulta": "2026-12-04",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Carpeta cartulina oficio",
+   "opciones": [
+    {
+     "tienda": "Falabella (vendedor Ofishop)",
+     "producto_mercado": "Pack 100 carpetas cartulina oficio verde sin bolsillo (Rhein)",
+     "url": "https://www.falabella.com/falabella-cl/shop/carpetas-de-cartulina",
+     "precio": 24990,
+     "iva_incluido": true,
+     "contenido": "100 carpetas",
+     "unidades_equivalentes": 100,
+     "precio_unitario_neto": 210.0,
+     "coincidencia": "equivalente",
+     "nota": "Piden colores surtidos: confirmar packs de otros colores al mismo precio.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  }
+ ]
+}

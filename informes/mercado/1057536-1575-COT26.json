@@ -1,0 +1,205 @@
+{
+ "codigo": "1057536-1575-COT26",
+ "nombre": "EL SSDR REQUIERE LA COMPRA DE ARTICULOS DE JUEGOS DIDACTICOS",
+ "fecha_consulta": "2026-12-04",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 2,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 3,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 4,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 5,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 6,
+   "producto": "Juegos de mesa",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Juego didáctico de encaje y secuencias con formas y colores",
+     "url": "https://www.lider.cl/ip/juegos-de-mesa/juego-didactico-de-encaje-y-secuencias-con-formas-y-colores/00046739012851",
+     "precio": 9990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 8394.96,
+     "coincidencia": "equivalente",
+     "nota": "",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 7,
+   "producto": "Juegos de mesa",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Juego de cartas Uno (Mattel)",
+     "url": "https://www.paris.cl/juego-de-cartas-uno-289361999.html",
+     "precio": 5490,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 4613.45,
+     "coincidencia": "exacta",
+     "nota": "En Lider aparece a $3.990 (vendedor Ansaldo Chile).",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 8,
+   "producto": "Juegos de mesa",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Dobble Clásico",
+     "url": "https://www.lider.cl/ip/juguetes-por-edad/juegos-dobble-clasico/00355838000676",
+     "precio": 9990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 8394.96,
+     "coincidencia": "exacta",
+     "nota": "Vendido y despachado por Lider.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 9,
+   "producto": "Juegos de mesa",
+   "opciones": [
+    {
+     "tienda": "Falabella",
+     "producto_mercado": "Dixit Harmonies",
+     "url": "https://www.falabella.com/falabella-cl/shop/dixit",
+     "precio": 19990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 16798.32,
+     "coincidencia": "equivalente",
+     "nota": "Versión Harmonies (juego completo); confirmar si aceptan otra edición.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 10,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 11,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 12,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 13,
+   "producto": "Juegos de mesa",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Ajedrez magnético de madera Amerous 38 cm",
+     "url": "https://www.lider.cl/ip/juegos-de-mesa/juego-de-ajedrez-amerous-magnetico-de-madera-de-38-cm-con-2-reinas-adicionales/00075624422975",
+     "precio": 59990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 50411.76,
+     "coincidencia": "aproximada",
+     "nota": "Caro: un ajedrez magnético de viaje debería costar bastante menos (por confirmar).",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 14,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 15,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 16,
+   "producto": "Juegos de mesa",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Jenga Clásico Hasbro",
+     "url": "https://www.lider.cl/ip/juguetes-por-edad/juegos-de-mesa-juego-de-mesa-hasbro-games-jenga-clasico/00065356983399",
+     "precio": 12990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 10915.97,
+     "coincidencia": "exacta",
+     "nota": "",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 17,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 18,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 19,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 20,
+   "producto": "Juegos de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  }
+ ]
+}

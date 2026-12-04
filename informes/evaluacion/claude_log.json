@@ -821,10 +821,19 @@
  {
   "fecha": "2026-12-04",
   "autor": "Sistema (script)",
-  "licitaciones_procesadas": "913 vigentes; 14 evaluadas; informes de 10",
-  "resultado": "0 GO, 0 con condiciones, 7 falta precio, 7 NO GO",
-  "riesgos": "1 de 1 precios son de productos aproximados (otra medida, marca o modelo).; 1 de 2 precios son de productos aproximados (otra medida, marca o modelo).; 1 de 5 precios son de productos aproximados (otra medida, marca o modelo).; 12 de 14 ítems sin precio de mercado; 15 de 17 ítems sin precio de mercado; 15 de 19 ítems sin precio de mercado; 16 de 17 ítems sin precio de mercado; 16 de 19 ítems sin precio de mercado; 17 de 20 ítems sin precio de mercado; 2 de 3 ítems sin precio de mercado; 2 de 4 p",
-  "decisiones": "4478-195-COT26: FALTA PRECIO; 3145-9-LE26: FALTA PRECIO; 2432-1010-COT26: FALTA PRECIO; 520149-143-COT26: FALTA PRECIO; 2467-135-LE26: FALTA PRECIO; 1376-23-LE26: FALTA PRECIO; 2063-9-L126: FALTA PRECIO; 1481-35-COT26: NO GO; 1557-266-COT26: NO GO; 3200-471-COT26: NO GO",
-  "recomendaciones": "- **4478-195-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 16 líneas que faltan: con 3 de 19 el margen sale de una parte del pedido. - **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido. - **2432-1010-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 2 líneas que faltan: con 1 de 3 el margen sale de una parte del pedido. - **520149-143-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 15 líneas que faltan: con 2 de 17 el margen sale de una parte del pedido. - **2467-135-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 16 líneas que faltan: con 1 de 17 el margen sale de una parte del pedido."
+  "licitaciones_procesadas": "886 vigentes; 19 evaluadas; informes de 10",
+  "resultado": "0 GO, 0 con condiciones, 10 falta precio, 9 NO GO",
+  "riesgos": "1 de 1 precios son de productos aproximados (otra medida, marca o modelo).; 1 de 2 precios son de productos aproximados (otra medida, marca o modelo).; 1 de 6 precios son de productos aproximados (otra medida, marca o modelo).; 12 de 14 ítems sin precio de mercado; 14 de 20 ítems sin precio de mercado; 15 de 17 ítems sin precio de mercado; 15 de 19 ítems sin precio de mercado; 16 de 17 ítems sin precio de mercado; 16 de 19 ítems sin precio de mercado; 17 de 20 ítems sin precio de mercado; 2 de 3",
+  "decisiones": "4478-195-COT26: FALTA PRECIO; 3145-9-LE26: FALTA PRECIO; 1218393-364-COT26: FALTA PRECIO; 2432-1010-COT26: FALTA PRECIO; 1057536-1575-COT26: FALTA PRECIO; 2306-1220-COT26: FALTA PRECIO; 520149-143-COT26: FALTA PRECIO; 2467-135-LE26: FALTA PRECIO; 1376-23-LE26: FALTA PRECIO; 2063-9-L126: FALTA PRECIO",
+  "recomendaciones": "- **4478-195-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 16 líneas que faltan: con 3 de 19 el margen sale de una parte del pedido. - **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido. - **1218393-364-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 16 líneas que faltan: con 3 de 19 el margen sale de una parte del pedido. - **2432-1010-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 2 líneas que faltan: con 1 de 3 el margen sale de una parte del pedido. - **1057536-1575-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 14 líneas que faltan: con 6 de 20 el margen sale de una parte del pedido."
+ },
+ {
+  "fecha": "2026-12-04",
+  "autor": "Claude",
+  "licitaciones_procesadas": "Actualización manual 04-12 17:20: lote 929-225, 1271357-113, 1218393-364, 1057536-1575 y barrido de Compras Ágiles nuevas (893-18, 2306-1220, 654-276).",
+  "resultado": "0 GO automáticos. 1057536-1575 (juegos didácticos, Los Lagos, $1.136.628) 6/20 líneas: presupuesto holgado (~$19.000 por juego vs $5.000-$20.000 en tiendas). 893-18 (500 carpetas, Puerto Montt, $250.000): pack 100 a $24.990 => costo ~$125.000, margen ~50%. 2306-1220 (balones, Osorno) 3/7. 654-276 (3 ventiladores, Concepción) ~20-48%.",
+  "riesgos": "Compras Ágiles con HTTP 429 (listado hasta 16:00). 893-18 entrega en 2 días y pide colores surtidos. 1218393-364 cierra 05-12 09:53.",
+  "decisiones": "Recomendadas para postular: 893-18-COT26 (Puerto Montt), 1349-107-COT26, 3533-407-COT26, 1497-224-COT26; revisar 1057536-1575 y 2306-1220 completando precios.",
+  "recomendaciones": "Confirmar colores de las carpetas Rhein y ofertar 893-18 antes del 07-12 12:00. Completar precios de 1057536-1575 (cierra 07-12 10:00). Factura electrónica lista antes de ofertar."
  }
 ]

@@ -139,6 +139,11 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-04 17:20 — «Actualiza el radar» (pedido en el chat)
+
+- Radar al día (18:58 UTC); Compras Ágiles hasta 16:00 con HTTP 429 (corrida programada en curso). Lote: 929-225 (adjunto), 1271357-113 (marca específica), 1218393-364 3/19, 1057536-1575 6/20.
+- Barrido de Compras Ágiles nuevas: 893-18-COT26 (500 carpetas de cartulina, Puerto Montt, $250.000, ~50 % con pack Rhein de 100 a $24.990), 2306-1220-COT26 (balones, Osorno, 3/7) y 654-276-COT26 (3 ventiladores, Concepción).
+
 ### 2026-12-04 — Rutina 15:59 y barrido de Compras Ágiles (pedido de la usuaria)
 
 - Barrido del mediodía (con las 637 Compras Ágiles publicadas a las 09:01): mejores para postular 1349-107-COT26 (5 ventiladores + 5 enfriadores, Biobío, $850.000, ~24–32 % antes de flete), 3533-407-COT26 (pizarra acrílica 90x120, Araucanía, $108.454, ~35 %) y 1497-224-COT26. Descartadas por margen: 1557-266 (paños, equilibrio = monto), 1618-95 y 1039673-11 (resmas bajo costo), 1057552-729, 450-345, 2759-876.
