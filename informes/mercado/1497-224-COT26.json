@@ -18,7 +18,11 @@
      "precio_unitario_neto": 2016.81,
      "coincidencia": "exacta",
      "nota": "Mismas medidas interiores que la ficha. Precio visto en buscador (página de hace ~8 meses, no abrió): confirmar vigencia, si incluye IVA y despacho.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 2400.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $2.400."
     }
    ]
   },
@@ -37,7 +41,10 @@
      "precio_unitario_neto": 5453.78,
      "coincidencia": "exacta",
      "nota": "Precio visto en el buscador de Falabella; confirmar stock de 20 unidades.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "precio_pagina": 7590.0,
+     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $7.590, no $6.490: puede haber cambiado."
     },
     {
      "tienda": "Sodimac",
@@ -50,7 +57,11 @@
      "precio_unitario_neto": 7470.59,
      "coincidencia": "exacta",
      "nota": "Alternativa con stock en tienda.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 9090.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $9.090."
     }
    ]
   },
@@ -69,7 +80,11 @@
      "precio_unitario_neto": 1082.83,
      "coincidencia": "equivalente",
      "nota": "Pack 7 pares; talla por confirmar.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 9020.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $9.020."
     },
     {
      "tienda": "Easy",
@@ -82,7 +97,11 @@
      "precio_unitario_neto": 1201.68,
      "coincidencia": "equivalente",
      "nota": "Látex natural pigmento negro; la ficha no indica tallas S/M/L: confirmar stock por talla.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 1430.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $1.430."
     }
    ]
   },
@@ -101,7 +120,11 @@
      "precio_unitario_neto": 1082.83,
      "coincidencia": "equivalente",
      "nota": "Pack 7 pares; talla por confirmar.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 9020.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $9.020."
     },
     {
      "tienda": "Easy",
@@ -114,7 +137,11 @@
      "precio_unitario_neto": 1201.68,
      "coincidencia": "equivalente",
      "nota": "Látex natural pigmento negro; la ficha no indica tallas S/M/L: confirmar stock por talla.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 1430.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $1.430."
     }
    ]
   },
@@ -133,7 +160,11 @@
      "precio_unitario_neto": 1082.83,
      "coincidencia": "equivalente",
      "nota": "Pack 7 pares; talla por confirmar.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 9020.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $9.020."
     },
     {
      "tienda": "Easy",
@@ -146,9 +177,18 @@
      "precio_unitario_neto": 1201.68,
      "coincidencia": "equivalente",
      "nota": "Látex natural pigmento negro; la ficha no indica tallas S/M/L: confirmar stock por talla.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-03",
+     "precio_pagina": 1430.0,
+     "verificacion_pagina": "2026-12-03: la página muestra $1.430."
     }
    ]
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-03",
+  "opciones": 9,
+  "verificadas": 8
+ }
 }
