@@ -1817,6 +1817,8 @@ bases:
   director_espera_todo: true
   director_espera_hasta: 5                   # descargas recién llegadas que no lo hacen esperar
   director_max_tandas: 30                    # tope de tandas de 10 por vuelta
+  # 04-12: director en tres capas (Python → Sonnet «revisor» de a 10 sin herramientas → Opus solo oportunidades)
+  director_opus_por_tanda: 5                 # oportunidades que Opus verifica por llamada (con Grep)
   devueltos_a_sonnet: true
   publicar_estado: true                      # el publicador sube también el avance (informes/bases/ESTADO.md)
   espera_sin_creditos_min: 60                # sin créditos y sin hora conocida de reinicio: reintentar cada 1 h
@@ -1871,7 +1873,8 @@ bases:
   modelos:
     descargador: "claude-haiku-5-5"
     analista: "claude-sonnet-5-5"
-    director: "claude-opus-5-5"
+    revisor: "claude-sonnet-5-5"             # capa 2 del director
+    director: "claude-opus-5-5"              # capa 3: solo oportunidades
   # Instalar el CLI con su propio instalador: el de la app de escritorio cambia de ruta en cada versión.
   claude_cli: "claude"
   # Navegador de Claude en Chrome de cada descargador (nombre que muestra list_connected_browsers).

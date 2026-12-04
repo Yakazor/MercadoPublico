@@ -331,13 +331,12 @@ def test_director_aplica_solo_sobre_por_revisar(carpetas, cfg):
               '"devueltos": [{"id": "licitaciones/2-2-LE26", "nota": "semáforo sin sustento"}], '
               '"informe": "## Qué necesito de la usuaria\\nNada."}')
     res = director.dirigir(carpetas, cfg, lambda *a, **k: salida)
-    assert res == {"aprobados": 1, "devueltos": 1}
+    assert (res["aprobados"], res["devueltos"]) == (1, 1)
     pub = leer_json(carpetas.publicados, {})
     assert pub["licitaciones/1-1-LE26"]["estado"] == "aprobado"
     assert pub["licitaciones/2-2-LE26"] == {**pub["licitaciones/2-2-LE26"], "estado": "devuelto",
                                              "nota": "semáforo sin sustento"}
     assert pub["licitaciones/3-3-LE26"]["estado"] == "publicado"
-    assert "Nada." in (carpetas.raiz / "DIRECTOR.md").read_text(encoding="utf-8")
 
 
 def test_director_sin_decisiones_no_cambia_nada(carpetas, cfg):
@@ -612,7 +611,7 @@ def test_director_revisa_a_lo_mas_10_por_vuelta(carpetas, cfg):
     vistos = {}
 
     def ejecutar(cli, prompt, modelo, **kw):
-        vistos["claves"] = re.findall(r"licitaciones/\d+-1-LE26", prompt)
+        vistos["claves"] = re.findall(r'<analisis id="(licitaciones/\d+-1-LE26)"', prompt)
         todos = [f"licitaciones/{i}-1-LE26" for i in range(1, 16)]
         return "DECISIONES: " + json.dumps({"aprobados": todos, "devueltos": [], "informe": "ok"})
 
@@ -711,12 +710,12 @@ def test_director_entra_solo_con_todo_listo_y_revisa_todo(carpetas, cfg):
     tandas = []
 
     def ejecutar(cli, prompt, modelo, **kw):
-        claves = re.findall(r"licitaciones/\d+-2-LE26", prompt)
+        claves = re.findall(r'<analisis id="(licitaciones/\d+-2-LE26)"', prompt)
         tandas.append(len(set(claves)))
         return "DECISIONES: " + json.dumps({"aprobados": claves[1:], "devueltos": [{"id": claves[0], "nota": "n"}]})
 
     res = director.dirigir(carpetas, cfg, ejecutar)
-    assert tandas == [10, 10, 5] and res == {"aprobados": 22, "devueltos": 3}
+    assert tandas == [10, 10, 5] and (res["aprobados"], res["devueltos"]) == (22, 3)
 
 
 def test_director_con_limite_espera_el_reinicio(carpetas, cfg):
@@ -921,3 +920,36 @@ def test_tope_deja_completas_las_bases():
     t = "===== FICHA =====\nf\n===== BASES.pdf =====\n" + "b" * 90 + "\n===== CDP.pdf =====\nc\n"
     fin = fin_prioritarias(t)
     assert t[:fin].endswith("b" * 90 + "\n") and "CDP" not in t[:fin]
+
+
+def test_director_en_tres_capas(carpetas, cfg):
+    cfg = {**cfg, "analistas_esperan_descargas": False, "director_espera_todo": False,
+           "modelos": {**cfg["modelos"], "revisor": "sonnet-x", "director": "opus-x"}}
+    bueno = ("# {c} — algo\n\n## Semáforo: 🟡 AMARILLO\n\n## Qué se compra\nx\n## Plazos y lugar de entrega\nx\n"
+             "## Garantías\nx\n## Pago\nx\n")
+    pub = {}
+    for c in ("1-1-LE26", "2-2-LE26", "3-3-LE26"):
+        _lista(carpetas, "licitaciones", c)
+        carpetas.analisis("licitaciones", c).parent.mkdir(parents=True, exist_ok=True)
+        carpetas.analisis("licitaciones", c).write_text(bueno.format(c=c), encoding="utf-8")
+        pub[f"licitaciones/{c}"] = {"estado": "por_revisar"}
+    carpetas.analisis("licitaciones", "3-3-LE26").write_text("# 3-3-LE26\nsin secciones", encoding="utf-8")
+    escribir_json(carpetas.publicados, pub)
+    llamadas = []
+
+    def ejecutar(cli, prompt, modelo, **kw):
+        ids = re.findall(r'<analisis id="([^"]+)"', prompt)
+        llamadas.append((modelo, ids, kw.get("herramientas")))
+        if modelo == "sonnet-x":
+            return 'DECISIONES: {"aprobados": ["licitaciones/1-1-LE26"], "devueltos": [], ' \
+                   '"oportunidades": [{"id": "licitaciones/2-2-LE26", "motivo": "resmas"}]}'
+        return 'DECISIONES: {"aprobados": ["licitaciones/2-2-LE26"], "devueltos": [], "informe": "## Mejores 2-2"}'
+
+    res = director.dirigir(carpetas, cfg, ejecutar)
+    assert res["auto_devueltos"] == 1                                        # capa 1: sin Claude
+    assert llamadas[0] == ("sonnet-x", ["licitaciones/1-1-LE26", "licitaciones/2-2-LE26"], None)
+    assert llamadas[1][0] == "opus-x" and llamadas[1][1] == ["licitaciones/2-2-LE26"] and "Grep" in llamadas[1][2]
+    p = leer_json(carpetas.publicados, {})
+    assert p["licitaciones/1-1-LE26"]["estado"] == "aprobado" and p["licitaciones/2-2-LE26"]["estado"] == "aprobado"
+    assert p["licitaciones/3-3-LE26"]["estado"] == "devuelto" and "automática" in p["licitaciones/3-3-LE26"]["nota"]
+    assert "2-2" in (carpetas.raiz / "DIRECTOR.md").read_text(encoding="utf-8")
