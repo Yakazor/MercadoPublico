@@ -628,3 +628,14 @@ def test_pausa_de_prefiere_la_del_equipo():
     assert pausa_de(cfg, "licitaciones", "pausa_licitaciones_s", [1, 2]) == [10, 30]
     assert pausa_de(cfg, "compras_agiles", "pausa_licitaciones_s", [1, 2]) == [20, 60]
     assert pausa_de({}, "licitaciones", "pausa_archivos_s", [1, 10]) == [1, 10]
+
+
+def test_compra_agil_no_disponible_se_salta_sin_detener(carpetas, cfg):
+    _preparar_listado(carpetas, "1-1-COT26", "2-2-COT26")
+    vacia = lambda *a, **k: 'RESULTADO: {"estado": "no_disponible", "archivos": 0, "nota": "ficha vacía"}'
+    f = trabajadores.siguiente_libre(carpetas, "compras_agiles", "d1")
+    assert trabajadores.descargar_una(carpetas, cfg, "compras_agiles", 1, f, vacia) == "no_disponible"
+    g = trabajadores.siguiente_libre(carpetas, "compras_agiles", "d1")
+    trabajadores.descargar_una(carpetas, cfg, "compras_agiles", 1, g, vacia)
+    assert not carpetas.detenido() and not carpetas.detenido_equipo("compras_agiles")
+    assert trabajadores.saltada(carpetas, f["codigo"]) and trabajadores.saltada(carpetas, g["codigo"])

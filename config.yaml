@@ -1826,6 +1826,10 @@ bases:
     licitaciones:
       pausa_archivos_s: [1, 6]
       pausa_licitaciones_s: [10, 30]
+    compras_agiles:                          # 03-12 21:05: más rápidas para que termine la cola (usuaria)
+      pausa_archivos_s: [1, 6]
+      pausa_licitaciones_s: [10, 30]
+  saltar_no_disponible_horas: 12             # Compra Ágil con ficha vacía (sin error) tras recargar
   espera_sin_trabajo_min: 5
   toma_vencida_min: 60                       # tomada y sin «listo» en este tiempo: vuelve a quedar libre
   espera_descargas_s: 180                    # tope para que desaparezcan los .crdownload

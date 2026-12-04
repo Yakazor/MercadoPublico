@@ -161,7 +161,12 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
         carpetas.liberar(carpetas.tomadas(equipo), codigo)
         carpetas.anotar(quien, f"{codigo}: límite de uso de Claude ({resultado.get('nota', '')[:150]})", "AVISO")
         return "sin_creditos"
-    if estado == "captcha":
+    if estado == "no_disponible":
+        # Ficha vacía sin error tras recargar: la Compra Ágil ya no se ve (cerrada o cancelada). No es bloqueo.
+        horas = cfg.get("saltar_no_disponible_horas", 12)
+        saltar(carpetas, codigo, horas)
+        carpetas.anotar(quien, f"{codigo}: ficha vacía, no disponible; se salta por {horas} h", "AVISO")
+    elif estado == "captcha":
         carpetas.detener_todo(f"captcha en {codigo} ({quien})")
         carpetas.anotar(quien, f"{codigo}: CAPTCHA. Todos detenidos hasta que la usuaria lo revise.", "ERROR")
     elif estado == "bloqueo":
@@ -188,7 +193,7 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
         if destino.exists() and not borrar_con_reintentos(destino):
             carpetas.anotar(quien, f"{codigo}: no se pudo borrar {destino.name} (¿OneDrive?); se reintenta luego", "AVISO")
         carpetas.liberar(carpetas.tomadas(equipo), codigo)
-        if estado not in ("captcha", "bloqueo"):
+        if estado not in ("captcha", "bloqueo", "no_disponible"):
             carpetas.anotar(quien, f"{codigo}: {estado} — {resultado.get('nota', '')}"[:400], "ERROR")
         return estado
 
@@ -272,7 +277,7 @@ def bucle_descargador(carpetas: Carpetas, cfg: dict, equipo: str, n: int, vuelta
         carpetas.latir(quien, f"{fila['codigo']}: {estado}")
         escribir_estado(carpetas)
         a, b = pausa_de(cfg, equipo, "pausa_licitaciones_s", [20, 60])
-        dormir(random.uniform(a, b) if estado in ESTADOS_OK else 60)
+        dormir(random.uniform(a, b) if estado in ESTADOS_OK + ("no_disponible",) else 60)
 
 
 # ---------------------------------------------------------------- analista

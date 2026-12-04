@@ -14,6 +14,9 @@ capturas de pantalla salvo que algo falle.
 ## Pasos
 1. Abre la ficha: $url
    Se dibuja con JavaScript: **espera unos 10 segundos** antes de leerla (si sale vacía, espera 10 más).
+   Si sigue vacía (solo encabezado y pie, sin datos), **recarga la página una vez** y espera 15 segundos. Si aun
+   así sale vacía y **no** hay captcha ni mensaje de error (403, 503, «acceso denegado», «overload»), la Compra
+   Ágil ya no está visible: responde `estado: "no_disponible"` y cierra la pestaña. Eso **no** es un bloqueo.
 2. Lee el texto de la ficha con `get_page_text` y quédate con lo útil: nombre, organismo, descripción,
    presupuesto, plazo y dirección de entrega, fecha de cierre, productos (nombre, cantidad, especificación) y
    condiciones. **No copies** nombres de personas, correos, teléfonos ni RUT.
@@ -21,7 +24,8 @@ capturas de pantalla salvo que algo falle.
    clic espera un tiempo al azar entre $pausa_min y $pausa_max segundos** (acción `wait` de `computer`).
    Muchas Compras Ágiles no traen adjuntos: entonces basta con la ficha.
 4. Detente de inmediato si aparece un captcha (`estado: "captcha"`) o si el sitio responde «acceso denegado»,
-   403, 503, «overload», «demasiadas solicitudes» o no carga (`estado: "bloqueo"`, con lo que viste en `nota`).
+   403, 503, «overload», «demasiadas solicitudes» o la página no responde (`estado: "bloqueo"`, con lo que viste
+   en `nota`). Una ficha vacía sin mensaje de error es `no_disponible`, no `bloqueo` (ver el paso 1).
 5. Espera unos 5 segundos después del último clic y cierra la pestaña.
 
 Los archivos llegan solos a la carpeta de descargas de tu perfil ($descargas); no los muevas: de eso se
@@ -38,5 +42,6 @@ Y al final **una sola línea** así (JSON válido):
 
 RESULTADO: {"estado": "ok", "archivos": 1, "nota": ""}
 
-`estado`: `ok` (bajaste todos los adjuntos), `sin_adjuntos` (solo la ficha), `captcha`, `bloqueo` o `error` (explica en
+`estado`: `ok` (bajaste todos los adjuntos), `sin_adjuntos` (solo la ficha), `no_disponible` (ficha vacía tras
+recargar, sin mensaje de error), `captcha`, `bloqueo` o `error` (explica en
 `nota`, en pocas palabras). `archivos`: cuántos adjuntos pulsaste.
