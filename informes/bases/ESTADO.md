@@ -1,4 +1,4 @@
-# Estado del bot de bases — 04-12-2026 00:44
+# Estado del bot de bases — 04-12-2026 01:44
 
 **En marcha.**
 
@@ -16,7 +16,7 @@ Ordenadas: postuladas 0, ganadas 0, perdidas 0, vencidas 0
 | Trabajador | Estado | Último latido | Último avance |
 |---|---|---|---|
 | analista-1 | esperando 269 min: sin créditos, reintenta a las 04-12 03:03 | 22:33 | 22:33 |
-| analista-jr | sin carpetas por analizar | 00:43 | 22:33 |
+| analista-jr | sin carpetas por analizar | 01:43 | 22:33 |
 | descargador-compras_agiles-1 | esperando 251 min: sin créditos, reintenta a las 04-12 03:03 | 22:51 | 22:51 |
 | descargador-licitaciones-1 | esperando 269 min: sin créditos, reintenta a las 04-12 03:03 | 22:33 | 22:33 |
 | descargador-licitaciones-2 | esperando 269 min: sin créditos, reintenta a las 04-12 03:03 | 22:33 | 22:33 |
