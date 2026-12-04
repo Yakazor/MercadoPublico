@@ -1,0 +1,154 @@
+{
+ "codigo": "1497-224-COT26",
+ "nombre": "ADQUISICIÓN DE INSUMOS: CAJAS PLUMAVIT, GUANTES LATEX INDUSTRIAL COLOR NEGRO Y CREOLINA",
+ "fecha_consulta": "2026-12-04",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Caja plumavit 4 L",
+   "opciones": [
+    {
+     "tienda": "Aislantes y Envases",
+     "producto_mercado": "Caja 4 litros (232x152x116 mm interior)",
+     "url": "https://www.aislantesyenvases.cl/productos/caja-4-litros/",
+     "precio": 2400,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 2016.81,
+     "coincidencia": "exacta",
+     "nota": "Mismas medidas interiores que la ficha. Precio visto en buscador (página de hace ~8 meses, no abrió): confirmar vigencia, si incluye IVA y despacho.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 2,
+   "producto": "Creolina 1 L",
+   "opciones": [
+    {
+     "tienda": "Falabella (vendedor Work Led)",
+     "producto_mercado": "Creolina Dideval 1 L",
+     "url": "https://www.falabella.com/falabella-cl/shop/creolina",
+     "precio": 6490,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 5453.78,
+     "coincidencia": "exacta",
+     "nota": "Precio visto en el buscador de Falabella; confirmar stock de 20 unidades.",
+     "fecha_consulta": "2026-12-04"
+    },
+    {
+     "tienda": "Sodimac",
+     "producto_mercado": "1 litro de Creolina (Química Universal)",
+     "url": "https://www.sodimac.cl/sodimac-cl/product/45009X/1-litro-de-creolina",
+     "precio": 8890,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 7470.59,
+     "coincidencia": "exacta",
+     "nota": "Alternativa con stock en tienda.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 3,
+   "producto": "Guantes látex industrial negro talla L",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Guante látex industrial negro 7 pares EPP",
+     "url": "https://www.easy.cl/guante-latex-industrial-negro-7-pares-epp-1332896/p",
+     "precio": 9020,
+     "iva_incluido": true,
+     "contenido": "7 pares",
+     "unidades_equivalentes": 7,
+     "precio_unitario_neto": 1082.83,
+     "coincidencia": "equivalente",
+     "nota": "Pack 7 pares; talla por confirmar.",
+     "fecha_consulta": "2026-12-04"
+    },
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Guante látex industrial negro EPP (par)",
+     "url": "https://www.easy.cl/guante-latex-industrial-negro-epp-1332897/p",
+     "precio": 1430,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 1201.68,
+     "coincidencia": "equivalente",
+     "nota": "Látex natural pigmento negro; la ficha no indica tallas S/M/L: confirmar stock por talla.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 4,
+   "producto": "Guantes látex industrial negro talla M",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Guante látex industrial negro 7 pares EPP",
+     "url": "https://www.easy.cl/guante-latex-industrial-negro-7-pares-epp-1332896/p",
+     "precio": 9020,
+     "iva_incluido": true,
+     "contenido": "7 pares",
+     "unidades_equivalentes": 7,
+     "precio_unitario_neto": 1082.83,
+     "coincidencia": "equivalente",
+     "nota": "Pack 7 pares; talla por confirmar.",
+     "fecha_consulta": "2026-12-04"
+    },
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Guante látex industrial negro EPP (par)",
+     "url": "https://www.easy.cl/guante-latex-industrial-negro-epp-1332897/p",
+     "precio": 1430,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 1201.68,
+     "coincidencia": "equivalente",
+     "nota": "Látex natural pigmento negro; la ficha no indica tallas S/M/L: confirmar stock por talla.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "linea": 5,
+   "producto": "Guantes látex industrial negro talla S",
+   "opciones": [
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Guante látex industrial negro 7 pares EPP",
+     "url": "https://www.easy.cl/guante-latex-industrial-negro-7-pares-epp-1332896/p",
+     "precio": 9020,
+     "iva_incluido": true,
+     "contenido": "7 pares",
+     "unidades_equivalentes": 7,
+     "precio_unitario_neto": 1082.83,
+     "coincidencia": "equivalente",
+     "nota": "Pack 7 pares; talla por confirmar.",
+     "fecha_consulta": "2026-12-04"
+    },
+    {
+     "tienda": "Easy",
+     "producto_mercado": "Guante látex industrial negro EPP (par)",
+     "url": "https://www.easy.cl/guante-latex-industrial-negro-epp-1332897/p",
+     "precio": 1430,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 1201.68,
+     "coincidencia": "equivalente",
+     "nota": "Látex natural pigmento negro; la ficha no indica tallas S/M/L: confirmar stock por talla.",
+     "fecha_consulta": "2026-12-04"
+    }
+   ]
+  }
+ ]
+}

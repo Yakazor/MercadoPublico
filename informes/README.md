@@ -8,7 +8,7 @@ están en `informes/mercado/` con su fecha de consulta.
 - [Grupos de licitaciones: todos los segmentos vs los rubros del radar](grupos_licitaciones.md)
 - [Versiones en PDF de los informes](pdf/)
 
-Actualizado: 2026-12-03. Margen 20 %, otros costos 5 %, IVA 19 %.
+Actualizado: 2026-12-04. Margen 20 %, otros costos 5 %, IVA 19 %.
 
 ## Licitaciones vigentes
 
@@ -32,6 +32,7 @@ Alertas: «supera monto» (la oferta total pasa el monto estimado), «faltan N p
 | [2432-1010-COT26](presupuestos/2432-1010-COT26.md) SOL. 912/SEGURIDAD/Mobiliarios varios (Lazos)/CRISTIAN CASTAÑEDA | Mobiliario de oficina, escolar y almacenaje | 2026-12-06 | 1/3 | $61.747 | $88.175 | $12.349 | $600.000 | faltan 2 precios, sin verificar |
 | [5178-5766-COT26](presupuestos/5178-5766-COT26.md) INSUMOS DE LABORATORIO/ SP 1078074/NG | Instrumental e insumos de laboratorio (sin reactivos) | 2026-12-07 | 0/5 | $0 | $0 | $0 | $6.080.305 | faltan 5 precios |
 | [2272-79-COT26](presupuestos/2272-79-COT26.md) Servicio de Calibración de herramientas para el pañol del laboratorio  | Ferretería y herramientas | 2026-12-07 | 0/10 | $0 | $0 | $0 | $6.417.825 | faltan 10 precios |
+| [1497-224-COT26](presupuestos/1497-224-COT26.md) ADQUISICIÓN DE INSUMOS: CAJAS PLUMAVIT, GUANTES LATEX INDUSTRIAL COLOR | Insumos médicos no regulados y aseo | 2026-12-07 | 5/5 | $150.847 | $215.410 | $30.169 | $280.000 | sin verificar |
 | [2467-135-LE26](presupuestos/2467-135-LE26.md) ADQUISICIÓN DE MAQUINARIAS Y HERRAMIENTAS | Ferretería y herramientas | 2026-12-07 | 1/17 | $179.700 | $256.611 | $35.940 | — | faltan 16 precios, sin verificar |
 | [3145-9-LE26](presupuestos/3145-9-LE26.md) SA 65 ADQ. PINTURAS DE INFRAESTRUCTURAS DE LA IBA | Ferretería y herramientas | 2026-12-07 | 2/14 | $642.424 | $917.381 | $128.485 | — | faltan 12 precios, sin verificar |
 | [1376-23-LE26](presupuestos/1376-23-LE26.md) ADQUISICIÓN DE MATERIALES DE CONSTRUCCIÓN Y OTROS | Materiales de construcción, eléctricos e iluminación | 2026-12-09 | 3/20 | $377.612 | $539.229 | $75.522 | — | faltan 17 precios, sin verificar |
