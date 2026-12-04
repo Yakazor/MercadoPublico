@@ -18,7 +18,8 @@
      "precio_unitario_neto": 117638.66,
      "coincidencia": "equivalente",
      "nota": "Confirmar medidas 89x66x88 y resistencia a químicos de limpieza.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
     }
    ]
   },
@@ -94,5 +95,10 @@
    "opciones": [],
    "nota": "Convenio de suministro: sin precio ligado a página de producto en esta búsqueda."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 1,
+  "verificadas": 0
+ }
 }

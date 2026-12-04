@@ -802,20 +802,20 @@
  },
  {
   "fecha": "2026-12-04",
-  "autor": "Sistema (script)",
-  "licitaciones_procesadas": "562 vigentes; 13 evaluadas; informes de 10",
-  "resultado": "0 GO, 0 con condiciones, 5 falta precio, 8 NO GO",
-  "riesgos": "1 de 1 precios son de productos aproximados (otra medida, marca o modelo).; 1 de 17 ítems sin precio de mercado; 1 de 3 precios son de productos aproximados (otra medida, marca o modelo).; 1 de 5 precios son de productos aproximados (otra medida, marca o modelo).; 12 de 14 ítems sin precio de mercado; 15 de 19 ítems sin precio de mercado; 16 de 17 ítems sin precio de mercado; 17 de 20 ítems sin precio de mercado; 2 de 3 ítems sin precio de mercado; 2 de 4 precios son de productos aproximados (ot",
-  "decisiones": "3145-9-LE26: FALTA PRECIO; 2432-1010-COT26: FALTA PRECIO; 2467-135-LE26: FALTA PRECIO; 1376-23-LE26: FALTA PRECIO; 2063-9-L126: FALTA PRECIO; 2765-682-COT26: NO GO; 1481-35-COT26: NO GO; 2785-964-COT26: NO GO; 1403-541-COT26: NO GO; 3200-471-COT26: NO GO",
-  "recomendaciones": "- **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido. - **2432-1010-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 2 líneas que faltan: con 1 de 3 el margen sale de una parte del pedido. - **2467-135-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 16 líneas que faltan: con 1 de 17 el margen sale de una parte del pedido. - **1376-23-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 17 líneas que faltan: con 3 de 20 el margen sale de una parte del pedido. - **2063-9-L126**: ⚪ FALTA PRECIO. Conseguir precio de las 15 líneas que faltan: con 4 de 19 el margen sale de una parte del pedido."
- },
- {
-  "fecha": "2026-12-04",
   "autor": "Claude",
   "licitaciones_procesadas": "Lote del 04-12 AM: 1274285-179-COT26, 5188-487-COT26, 2063-9-L126, 1057501-605-LE26 (35 líneas). Además 1497-224-COT26 cotizada a pedido de la usuaria.",
   "resultado": "0 GO. 1274285-179 (repuesto con número de parte) y 5188-487 (etiquetas 57x25) sin precio en tiendas: requieren proveedor. 2063-9-L126 4/19 líneas y 1057501-605 1/13: FALTA PRECIO. 1497-224-COT26 con 100% de líneas: la evaluación da NO GO porque oferta con 20% sobre costo ($215.410) y carga 8,25 h propias a $6.000 + logística 9%; ofertando $259.000-$280.000 queda en ~$9.000-$27.000 después de pagar las horas (≈$58.000-$76.000 de caja antes de horas).",
   "riesgos": "Compras Ágiles con HTTP 429: listado al 03-12 17:00. Precios de plumavit ($2.400, página no abrió) y creolina $6.490 (vendedor marketplace) por confirmar: sin ellos 1497-224 no deja margen. Cartulina metálica de 2063-9 a $9.990 el pliego distorsiona su margen (aproximada).",
   "decisiones": "No se dio GO a ninguna. 1497-224 queda como la mejor Compra Ágil chica (≤$280.000) si se confirman plumavit y creolina.",
   "recomendaciones": "Hoy: confirmar con Aislantes y Envases precio/IVA/despacho del plumavit y stock de 20 creolinas Dideval; si se confirman, ofertar 1497-224 entre $259.000 y $280.000 antes del 07-12 12:40 (y solo si la factura electrónica está lista)."
+ },
+ {
+  "fecha": "2026-12-04",
+  "autor": "Sistema (script)",
+  "licitaciones_procesadas": "562 vigentes; 13 evaluadas; informes de 10",
+  "resultado": "0 GO, 0 con condiciones, 5 falta precio, 8 NO GO",
+  "riesgos": "1 de 1 precios son de productos aproximados (otra medida, marca o modelo).; 1 de 17 ítems sin precio de mercado; 1 de 3 precios son de productos aproximados (otra medida, marca o modelo).; 1 de 5 precios son de productos aproximados (otra medida, marca o modelo).; 12 de 14 ítems sin precio de mercado; 15 de 19 ítems sin precio de mercado; 16 de 17 ítems sin precio de mercado; 17 de 20 ítems sin precio de mercado; 2 de 3 ítems sin precio de mercado; 2 de 4 precios son de productos aproximados (ot",
+  "decisiones": "3145-9-LE26: FALTA PRECIO; 2432-1010-COT26: FALTA PRECIO; 2467-135-LE26: FALTA PRECIO; 1376-23-LE26: FALTA PRECIO; 2063-9-L126: FALTA PRECIO; 2765-682-COT26: NO GO; 1481-35-COT26: NO GO; 2785-964-COT26: NO GO; 1403-541-COT26: NO GO; 3200-471-COT26: NO GO",
+  "recomendaciones": "- **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido. - **2432-1010-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 2 líneas que faltan: con 1 de 3 el margen sale de una parte del pedido. - **2467-135-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 16 líneas que faltan: con 1 de 17 el margen sale de una parte del pedido. - **1376-23-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 17 líneas que faltan: con 3 de 20 el margen sale de una parte del pedido. - **2063-9-L126**: ⚪ FALTA PRECIO. Conseguir precio de las 15 líneas que faltan: con 4 de 19 el margen sale de una parte del pedido."
  }
 ]

@@ -20,9 +20,9 @@
      "nota": "Mismas medidas interiores que la ficha. Precio visto en buscador (página de hace ~8 meses, no abrió): confirmar vigencia, si incluye IVA y despacho.",
      "fecha_consulta": "2026-12-04",
      "verificado": true,
-     "verificado_en": "2026-12-03",
+     "verificado_en": "2026-12-04",
      "precio_pagina": 2400.0,
-     "verificacion_pagina": "2026-12-03: la página muestra $2.400."
+     "verificacion_pagina": "2026-12-04: la página muestra $2.400."
     }
    ]
   },
@@ -44,7 +44,7 @@
      "fecha_consulta": "2026-12-04",
      "verificado": false,
      "precio_pagina": 7590.0,
-     "verificacion_pagina": "2026-12-03: la página abrió y el precio más parecido es $7.590, no $6.490: puede haber cambiado."
+     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $7.590, no $6.490: puede haber cambiado."
     },
     {
      "tienda": "Sodimac",
@@ -59,9 +59,9 @@
      "nota": "Alternativa con stock en tienda.",
      "fecha_consulta": "2026-12-04",
      "verificado": true,
-     "verificado_en": "2026-12-03",
+     "verificado_en": "2026-12-04",
      "precio_pagina": 9090.0,
-     "verificacion_pagina": "2026-12-03: la página muestra $9.090."
+     "verificacion_pagina": "2026-12-04: la página muestra $9.090."
     }
    ]
   },
@@ -84,7 +84,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 9020.0,
-     "verificacion_pagina": "2026-12-03: la página muestra $9.020."
+     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
     },
     {
      "tienda": "Easy",
@@ -101,7 +101,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 1430.0,
-     "verificacion_pagina": "2026-12-03: la página muestra $1.430."
+     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
     }
    ]
   },
@@ -124,7 +124,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 9020.0,
-     "verificacion_pagina": "2026-12-03: la página muestra $9.020."
+     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
     },
     {
      "tienda": "Easy",
@@ -141,7 +141,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 1430.0,
-     "verificacion_pagina": "2026-12-03: la página muestra $1.430."
+     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
     }
    ]
   },
@@ -164,7 +164,7 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 9020.0,
-     "verificacion_pagina": "2026-12-03: la página muestra $9.020."
+     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
     },
     {
      "tienda": "Easy",
@@ -181,13 +181,13 @@
      "verificado": true,
      "verificado_en": "2026-12-03",
      "precio_pagina": 1430.0,
-     "verificacion_pagina": "2026-12-03: la página muestra $1.430."
+     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
     }
    ]
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-03",
+  "fecha": "2026-12-04",
   "opciones": 9,
   "verificadas": 8
  }

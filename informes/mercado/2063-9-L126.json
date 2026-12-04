@@ -18,7 +18,11 @@
      "precio_unitario_neto": 1252.1,
      "coincidencia": "equivalente",
      "nota": "La ficha no dice tipo de hoja; en Lider los college de 100 hojas van de $1.390 a $1.490.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-04",
+     "precio_pagina": 1490.0,
+     "verificacion_pagina": "2026-12-04: la página muestra $1.490."
     }
    ]
   },
@@ -61,7 +65,10 @@
      "precio_unitario_neto": 352.1,
      "coincidencia": "equivalente",
      "nota": "Precio del buscador de Falabella; confirmar medida pedida.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "precio_pagina": 4497.0,
+     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $4.497, no $4.190: puede haber cambiado."
     }
    ]
   },
@@ -98,7 +105,9 @@
      "precio_unitario_neto": 4550.42,
      "coincidencia": "aproximada",
      "nota": "Piden opalina TEXTURADA; esta es lisa. Una caja = paquete de 100 hojas (por confirmar).",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -129,7 +138,11 @@
      "precio_unitario_neto": 8394.96,
      "coincidencia": "aproximada",
      "nota": "Precio de un pliego suelto de marketplace; en librería mayorista debería ser mucho menor: por confirmar.",
-     "fecha_consulta": "2026-12-04"
+     "fecha_consulta": "2026-12-04",
+     "verificado": true,
+     "verificado_en": "2026-12-04",
+     "precio_pagina": 9990.0,
+     "verificacion_pagina": "2026-12-04: la página muestra $9.990."
     }
    ]
   },
@@ -169,5 +182,10 @@
    "opciones": [],
    "nota": "Sin precio ligado a página de producto en esta búsqueda."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 4,
+  "verificadas": 2
+ }
 }

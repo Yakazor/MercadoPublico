@@ -9,5 +9,10 @@
    "opciones": [],
    "nota": "No se encontró en Chile un rollo de etiquetas térmicas de 57x25 mm con precio ligado a su página (solo papel térmico 57 mm sin adhesivo): cotizar con distribuidor de etiquetas."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-04",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }
