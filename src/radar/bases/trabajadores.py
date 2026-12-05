@@ -638,10 +638,10 @@ def reextraer_incompletas(carpetas: Carpetas, cfg: dict, avisar=print) -> dict:
     return cuenta
 
 
-def pendientes_descarga(carpetas: Carpetas) -> int:
+def pendientes_descarga(carpetas: Carpetas, equipos=EQUIPOS) -> int:
     """Licitaciones y Compras Ágiles del listado que nadie ha empezado a bajar."""
     total = 0
-    for equipo in EQUIPOS:
+    for equipo in equipos:
         bajadas = carpetas.carpetas_de(equipo)
         tomadas = {p.name for p in carpetas.tomadas(equipo).glob("*")} if carpetas.tomadas(equipo).exists() else set()
         total += sum(1 for f in leer_json(carpetas.listado(equipo), {}).get("pendientes", [])
@@ -649,7 +649,7 @@ def pendientes_descarga(carpetas: Carpetas) -> int:
     return total
 
 
-def espera_por_descargas(carpetas: Carpetas, cfg: dict, momento=None) -> int | None:
+def espera_por_descargas(carpetas: Carpetas, cfg: dict, momento=None, equipos=EQUIPOS) -> int | None:
     """Cuántas descargas faltan si los analistas (y el director) deben seguir esperando; None si pueden trabajar.
     Desde `analistas_libres_desde` ya no esperan la cola (trabajan en paralelo con las descargas)."""
     if not cfg.get("analistas_esperan_descargas"):
@@ -664,7 +664,8 @@ def espera_por_descargas(carpetas: Carpetas, cfg: dict, momento=None) -> int | N
             pass
     if cierre.descargadores_de(cfg, EQUIPOS) and cierre.descargas_terminadas(carpetas, cfg):
         return None                                  # 04-12: nadie más va a bajar (lo que llegue después espera)
-    pendientes = pendientes_descarga(carpetas)
+    # 05-12 (usuaria): cada analista espera solo las descargas de sus equipos (Sonnet: licitaciones).
+    pendientes = pendientes_descarga(carpetas, equipos)
     return pendientes if pendientes > cfg.get("analistas_esperan_hasta", 5) else None
 
 
@@ -709,7 +710,7 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int | str, raiz_repo: Path,
         # analista no gasta Sonnet; arranca cuando Haiku la termina (o baja de `analistas_esperan_hasta`).
         # 04-12 18:20 (usuaria): el jr Haiku puede partir sin esperar (`analista_jr.sin_espera`).
         sin_espera = n == "jr" and (cfg.get("analista_jr") or {}).get("sin_espera")
-        pendientes = None if sin_espera else espera_por_descargas(carpetas, cfg)
+        pendientes = None if sin_espera else espera_por_descargas(carpetas, cfg, equipos=equipos)
         if pendientes is not None:
             carpetas.latir(quien, f"sin trabajo: espera que terminen las descargas ({pendientes} pendientes)",
                            avance=False)

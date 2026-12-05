@@ -797,7 +797,7 @@ def test_descargador_no_termina_si_el_apoyado_esta_en_pausa(carpetas, cfg):
 def test_analistas_no_esperan_si_los_descargadores_terminaron(carpetas, cfg, monkeypatch):
     from radar.bases import cierre
     cfg = {**cfg, "analistas_esperan_descargas": True, "analistas_esperan_hasta": 5, "analistas_libres_desde": None}
-    monkeypatch.setattr(trabajadores, "pendientes_descarga", lambda c: 39)
+    monkeypatch.setattr(trabajadores, "pendientes_descarga", lambda c, e=None: 39)
     assert trabajadores.espera_por_descargas(carpetas, cfg) == 39
     for d in cierre.descargadores_de(cfg, ("licitaciones", "compras_agiles")):
         cierre.terminar(carpetas, d, "prueba", lambda n: None)
@@ -973,3 +973,13 @@ def test_extractor_lee_zip_y_reintenta(tmp_path, monkeypatch):
             raise RuntimeError("pasajero")
         return "ok"
     assert extractor._con_reintentos(falla_una_vez, 1, pausa_s=0) == "ok" and len(intentos) == 2
+
+
+def test_sonnet_espera_solo_licitaciones(carpetas, cfg):
+    elector.elegir([fila("1-1-COT26", tipo="Compra Ágil") if "tipo" in fila.__code__.co_varnames else fila("1-1-COT26")]
+                   + [fila(f"{i}-9-COT26") for i in range(2, 12)], carpetas, {}, AHORA)
+    cfg = {**cfg, "analistas_esperan_descargas": True, "analistas_esperan_hasta": 5, "analistas_libres_desde": None}
+    total = trabajadores.pendientes_descarga(carpetas)
+    lic = trabajadores.pendientes_descarga(carpetas, ("licitaciones",))
+    ca = trabajadores.pendientes_descarga(carpetas, ("compras_agiles",))
+    assert total == lic + ca
