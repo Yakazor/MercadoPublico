@@ -152,7 +152,7 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   anexos» con 2 páginas y la ficha de Compra Ágil (6 OK), y prueba de que con el motor «navegador» no se llama a
   Claude. Las 2 fallas de `test_bases.py` (toma vencida, entorno limpio) ya fallaban antes en Linux.
 - **Sin probar contra mercadopublico.cl** (la sesión en la nube no tiene salida a ese sitio). Pendiente de la
-  usuaria en el PC: `pip install -r requirements.txt` y `descargar --una` en cada equipo (ver `bot/OPERACION.md`).
+  usuaria en el PC: pegar en Claude Code el prompt de `bot/PROMPT_DESCARGAS_SIN_IA.md` (fusiona, instala, prueba `--una` en cada equipo y reanuda).
 
 ### 2026-12-03 — Bot de bases, etapa 1 construida (rama `feature/bot-bases`, sin PR aún)
 
