@@ -630,7 +630,7 @@ def reextraer_incompletas(carpetas: Carpetas, cfg: dict, avisar=print) -> dict:
                             pub.pop(clave, None)
                             escribir_json(carpetas.publicados, pub)
                             cuenta["a_reanalizar"] += 1
-                avisar(f"{equipo}/{codigo}: no leídos {antes} → {despues}"
+                avisar(f"{equipo}/{codigo}: no leídos {antes} -> {despues}"
                        + (" (se vuelve a analizar)" if despues < antes and rehacer else ""))
             finally:
                 carpetas.liberar(carpetas.analisis_tomadas, codigo)
