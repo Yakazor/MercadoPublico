@@ -7,6 +7,13 @@ al principio**, antes de buscar precios o proponer una oferta. Nada de esto se l
 usuaria al final: se resuelve antes.
 
 ## 1. Antes de buscar precios
+- [ ] **Ciudad y comuna reales de la entrega, al principio y en la primera respuesta** (05-12-2026: en
+      3765-393-COT26 se dio por hecho «Coyhaique» por el nombre cortado del organismo; «Lautaro 275» era el
+      hospital de **Chile Chico**, y el carro, el despacho y el detalle se armaron con la comuna equivocada).
+      Buscar la dirección + organismo en la web, confirmar la comuna y decir de entrada: distancia desde
+      Puerto Varas, si las tiendas despachan ahí, costo y días de despacho frente al plazo de entrega.
+- [ ] Entregar **una sola lista de riesgos al inicio** (comuna, plazo, especificaciones, adjuntos, colores,
+      stock, factura) antes de proponer precios. No ir descubriendo condiciones en el camino.
 - [ ] Si la descripción dice «según listado/archivo adjunto» o «términos de referencia», **no hay GO ni precio
       recomendado hasta leer ese adjunto** (03-12-2026: 2432-1010-COT26 salió GO con la descripción corta y los
       adjuntos exigían sillas reclinables con base cromada, estante con llave en cerezo-negro y armado en 1 día).
