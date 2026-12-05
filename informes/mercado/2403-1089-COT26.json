@@ -1,0 +1,141 @@
+{
+ "codigo": "2403-1089-COT26",
+ "nombre": "Adquisición de materiales de construcción, Unidad Apoyo Territorial",
+ "fecha_consulta": "2026-12-05",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Barras de madera",
+   "opciones": [
+    {
+     "tienda": "Sodimac",
+     "producto_mercado": "Pino dimensionado verde 2x2\" x 3,2 m",
+     "url": "https://www.sodimac.cl/sodimac-cl/product/37623X/pino-dimensionado-verde-2x2-3-2-m",
+     "precio": 2070,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 1739.5,
+     "coincidencia": "exacta",
+     "nota": "En otra página figura a $1.850. Confirmar stock de 1.000 unidades.",
+     "fecha_consulta": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "linea": 2,
+   "producto": "Barras de madera",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 3,
+   "producto": "Barras de madera",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 4,
+   "producto": "Perfiles de acero",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 5,
+   "producto": "Tornillos para muros en seco",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 6,
+   "producto": "Tornillos para muros en seco",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 7,
+   "producto": "Tornillos para muros en seco",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 8,
+   "producto": "Tornillos para muros en seco",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 9,
+   "producto": "Tornillos para muros en seco",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 10,
+   "producto": "Clavos de acabado",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 11,
+   "producto": "Clavos de acabado",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 12,
+   "producto": "Clavos de acabado",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 13,
+   "producto": "Placas de montaje",
+   "opciones": [
+    {
+     "tienda": "Sodimac",
+     "producto_mercado": "OSB estructural 9,5 mm 122 x 244 cm",
+     "url": "https://www.sodimac.cl/sodimac-cl/product/52760/OSB-estructural-95-mm-122-x-244-cm/52760",
+     "precio": 12040,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 10117.65,
+     "coincidencia": "exacta",
+     "nota": "Confirmar stock de 100 placas.",
+     "fecha_consulta": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "linea": 14,
+   "producto": "Plancha de relleno",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 15,
+   "producto": "Adhesivos químicos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 16,
+   "producto": "Gomas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 17,
+   "producto": "Pinturas de base acuosa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 18,
+   "producto": "Cintas de medir",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "codigo": "1155683-178-COT26",
+ "nombre": "Materiales de construcción, para el DEPRIF (CVSA)",
+ "fecha_consulta": "2026-12-05",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Nylon - Poliamida (PA)",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 2,
+   "producto": "Tablas de madera",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 3,
+   "producto": "Tablas de madera",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 4,
+   "producto": "Puertas de madera",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 5,
+   "producto": "Pinturas acrílicas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 6,
+   "producto": "Pinturas acrílicas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 7,
+   "producto": "Pinturas acrílicas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 8,
+   "producto": "Pinturas acrílicas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 9,
+   "producto": "Selladores",
+   "opciones": [
+    {
+     "tienda": "Sodimac",
+     "producto_mercado": "Protector de madera Cerestain palo rosa 1 gl",
+     "url": "https://www.sodimac.cl/sodimac-cl/product/13625/protector-de-madera-cerestain-palo-rosa-1-gl",
+     "precio": 32990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 27722.69,
+     "coincidencia": "exacta",
+     "nota": "En otra publicación figura a $30.390.",
+     "fecha_consulta": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "linea": 10,
+   "producto": "Juegos de cerraduras",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 11,
+   "producto": "Delantales protectores",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 12,
+   "producto": "Delantales protectores",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 13,
+   "producto": "Máscaras o filtros de respirador o accesorios",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 14,
+   "producto": "Máscaras o filtros de respirador o accesorios",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Respirador reutilizable 3M 7503 media pieza facial talla grande",
+     "url": "https://www.lider.cl/ip/selecciona-tu-proyecto/respirador-reutilizable-3m-7503-media-pieza-facial-niosh-tamano-grande/05005113137083",
+     "precio": 59990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 50411.76,
+     "coincidencia": "exacta",
+     "nota": "Talla L (7503).",
+     "fecha_consulta": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "linea": 15,
+   "producto": "Máscaras o filtros de respirador o accesorios",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 16,
+   "producto": "Overol y sobretodo para hombre",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 17,
+   "producto": "Overol y sobretodo para hombre",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  }
+ ]
+}
