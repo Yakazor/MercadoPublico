@@ -139,6 +139,20 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-05 (tarde) — Descargas sin IA activadas en el PC (rama `feature/bot-bases`)
+- `claude/epic-pascal-uc2314` unida a `feature/bot-bases` (avance rápido). Playwright instalado; 81 pruebas pasan.
+- Prueba real con `descargar --equipo compras_agiles --agente 1 --una`: 5 Compras Ágiles bajaron bien (0 a 4
+  adjuntos, 20–43 s cada una). `ficha.txt` sin correos, teléfonos ni RUT (el RUT sale como `[RUT]`).
+- Arreglo: Playwright abría Chrome con `--no-sandbox` (Chrome avisaba que era inseguro): ahora va
+  `chromium_sandbox: True`.
+- Licitaciones: no quedaba ninguna por bajar, así que el camino de licitaciones no se probó en vivo.
+- **Trabajo por etapas** (pedido de la usuaria): etapa 1 = descargas de Compras Ágiles + análisis del analista jr.
+  Activos: los 4 descargadores (motor `navegador`) y `analista-jr`. **`analista-1` y `analista-2` (Sonnet) quedan
+  deshabilitados** hasta cerrar la etapa 1; recién entonces se activan para las licitaciones (78 reanálisis en cola).
+  La revisión (director) se deja para el final.
+- Primeros 7 min: unas 5 descargas por minuto entre los 4, sin captcha ni bloqueo. El jr analiza unas 1,3 por
+  minuto: él es ahora el cuello de botella (1098 Compras Ágiles en el listado).
+
 ### 2026-12-05 — Bot de bases: descargas sin IA (rama `claude/epic-pascal-uc2314`, desde `feature/bot-bases`)
 
 - Problema (usuaria): los descargadores Haiku gastan demasiados créditos y quedan parados a la mitad. Causa: cada
