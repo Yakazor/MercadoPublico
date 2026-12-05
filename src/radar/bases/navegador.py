@@ -248,7 +248,8 @@ def descargar(cfg: dict, tipo: str, url: str, carpeta: Path, pausa: tuple[float,
     carpeta.mkdir(parents=True, exist_ok=True)
     perfil.mkdir(parents=True, exist_ok=True)
     opciones = {"headless": not cfg.get("navegador_visible", True), "accept_downloads": True,
-                "viewport": {"width": 1280, "height": 900}, "locale": "es-CL"}
+                "viewport": {"width": 1280, "height": 900}, "locale": "es-CL",
+                "chromium_sandbox": True}     # sin esto Playwright abre Chrome con --no-sandbox (inseguro)
     if cfg.get("navegador_canal"):
         opciones["channel"] = cfg["navegador_canal"]          # «chrome»: el Chrome instalado en el PC
     if cfg.get("navegador_ruta"):
