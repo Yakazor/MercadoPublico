@@ -1,0 +1,14 @@
+﻿codigo;linea;producto;descripcion;categoria;cantidad;unidad;ref_producto;ref_mediana;ref_p25;ref_p75;ref_n_ordenes;ref_similitud;tienda;producto_mercado;url;fecha_consulta;coincidencia;verificado;unidad_global;costo_unitario_neto;precio_tienda_neto;unidades_por_pack;packs;aproximada_mas_barata;oferta_unitaria_neta;subtotal_costo;subtotal_oferta;referencia_comparable;referencia_confiable;margen_vs_referencia
+3658-648-COT26;1;Diferenciales;DIFERENCIAL 2x25 MA;;2,0;EA;;;;;;;;;;;;;False;;;;;;;;;;;
+3658-648-COT26;2;Accesorios de cable;CORDÓN DE 4 LÍNEAS, FASES-TIERRA, X6MM.;;20,0;MTR;accesorios de cable;17830,0;11862,0;25021,0;4,0;1,0;;;;;;;False;;;;;;;;;;;
+3658-648-COT26;3;Accesorios de cable;CORDON SVT 3X1 MM ROLLO DE 100 MTS C/U.;;2,0;RO;accesorios de cable;17830,0;11862,0;25021,0;4,0;1,0;;;;;;;False;;;;;;;;;;;
+3658-648-COT26;4;Abrazaderas;AMARRAS PLÁSTICAS 200x4,8 COLOR NEGRO DE 100 UNI C/U.;;15,0;BG;abrazaderas;375,0;130,0;1653,0;23,0;1,0;;;;;;;False;;;;;;;;;;;
+3658-648-COT26;5;ampolletas de arco;AMPOLLETA PARA GUIRNALDA LUZ FRIA DE 10 UNI C/U.;;2,0;PACK;ampolletas de arco;1619,0;1142,0;3383,0;1,0;1,0;;;;;;;False;;;;;;;;;;;
+3658-648-COT26;6;Luces de árboles;GUIRNALDA EXTERIOR DE 10 MTS CON SOQUETE.;;5,0;EA;luces de arboles;10793312,0;10793312,0;10793312,0;1,0;1,0;;;;;;;False;;;;;;;;;;;
+3658-648-COT26;7;Luz de mano o de extensión;LUZ PILOTO ROJO 22MM 220 VOLT;;2,0;EA;;;;;;;;;;;;;False;;;;;;;;;;;
+3658-648-COT26;8;Enchufes eléctricos;ENCHUFE HEMBRA SOBREPUESTO 220 VOLT P17 INDUSTRIAL 16AMP.;;2,0;EA;enchufes electricos;4904,0;2184,0;16385,0;77,0;1,0;;;;;;;False;;;;;;;;;;;
+3658-648-COT26;9;Conectores de cables eléctricos;CONECTOR DENTADO 16-95 MM2.;;20,0;EA;conectores de cables electricos;5692,0;1047,0;18050,0;51,0;1,0;;;;;;;False;;;;;;;;;;;
+3658-648-COT26;10;Conectores de cables eléctricos;CONECTOR DENTADO 1,5-16 MM2.;;40,0;EA;conectores de cables electricos;5692,0;1047,0;18050,0;51,0;1,0;;;;;;;False;;;;;;;;;;;
+3658-648-COT26;11;Interruptores automáticos por caída de presión;AUTOMATICO OMNIPOLAR 16 AMP.;;2,0;EA;interruptores automaticos por caida de presion;3900,0;2184,0;9960,0;26,0;1,0;;;;;;;False;;;;;;;;;;;
+3658-648-COT26;12;Cintas de seguridad;CINTA AISLADORA VINÍLICA SUPER 33 19MMx20MTSx0.177;;10,0;EA;cintas de seguridad;98266,0;60894,0;135638,0;2,0;1,0;;;;;;;False;;;;;;;;;;;
+3658-648-COT26;13;Gabinetes;GABINETE ELECTRICO 300x200x150;;2,0;EA;gabinetes;120000,0;70606,0;183995,0;42,0;1,0;;;;;;;False;;;;;;;;;;;

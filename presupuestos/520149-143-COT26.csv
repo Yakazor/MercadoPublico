@@ -1,0 +1,26 @@
+﻿codigo;linea;producto;descripcion;categoria;cantidad;unidad;ref_producto;ref_mediana;ref_p25;ref_p75;ref_n_ordenes;ref_similitud;tienda;producto_mercado;url;fecha_consulta;coincidencia;verificado;unidad_global;costo_unitario_neto;precio_tienda_neto;unidades_por_pack;packs;aproximada_mas_barata;oferta_unitaria_neta;subtotal_costo;subtotal_oferta;referencia_comparable;referencia_confiable;margen_vs_referencia
+520149-143-COT26;1;Herramientas de soldadura;1 Manta ignifugas con ojales de 3 X 2 en descarne (cuero).;;1,0;EA;herramientas de soldadura;8990,0;7360,0;10002,0;4,0;1,0;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;2;Delimitadores o conos de tráfico;10 Barras expandible para unión de conos, de al menos 2.10 Mt de largo, color blanco rojo;;10,0;EA;delimitadores o conos de trafico;9500,0;8070,0;10990,0;5,0;1,0;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;3;Guantes protectores;30 pares de guantes de cabretilla talla 9 o L;;30,0;PR;guantes protectores;2190,0;753,0;5990,0;252,0;1,0;Falabella (vendido por Sodimac);Guante cabritilla cuero blanco talla L;https://www.falabella.com/falabella-cl/shop/guantes-de-seguridad;2026-12-04;equivalente;True;False;1588,0;1588,24;;;;2001,0;50030,0;60035,0;True;False;0,313
+520149-143-COT26;4;Guantes protectores;30 pares de guantes de alta destreza, talla 9 o L.;;30,0;PR;guantes protectores;2190,0;753,0;5990,0;252,0;1,0;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;5;Guantes protectores;3 pares de guantes PVC largos;;3,0;PR;guantes protectores;2190,0;753,0;5990,0;252,0;1,0;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;6;Guantes protectores;3 Pares de guantes de PVC cortos;;3,0;PR;guantes protectores;2190,0;753,0;5990,0;252,0;1,0;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;7;Guantes protectores;3 Pares (6 unidades) de manguillas anticorte Kevlar;;3,0;PR;guantes protectores;2190,0;753,0;5990,0;252,0;1,0;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;8;Guantes protectores;3 pares de guantes anticorte talla L kevlar;;3,0;PR;guantes protectores;2190,0;753,0;5990,0;252,0;1,0;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;9;Chalecos de protección;"4 chalecos Geólogo minero color Azul, confeccionado en
+malla foam y con cintas reflectantes de color gris, con “X”
+en la espalda uno talla M y tres talla XL o equivalente";;4,0;EA;chalecos de proteccion;13171,0;6108,0;25210,0;80,0;1,0;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;10;Cascos de protección;"5 cascos de seguridad steelpro o equivalente, mta abs full,
+color blanco";;5,0;EA;cascos de proteccion;18774,0;9865,0;115422,0;4,0;1,0;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;11;Lentes de protección;20 pares de lentes de seguridad claros.;;20,0;PR;lentes de proteccion;87262,0;7750,0;174250,0;7,0;1,0;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;12;Lentes de protección;20 pares de lentes de seguridad oscuros;;20,0;PR;lentes de proteccion;87262,0;7750,0;174250,0;7,0;1,0;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;13;Lentes de protección;"10 antiparras transparentes herméticas con borde de
+silicona";;10,0;EA;lentes de proteccion;87262,0;7750,0;174250,0;7,0;1,0;Sodimac;Antiparra Steelpro New Win;https://www.sodimac.cl/sodimac-cl/lista/CATG10973/Lentes-de-Seguridad-y-Antiparras?brn=HAGALO+UD.+MISMO;2026-12-04;aproximada;True;False;5034,0;5033,61;;;;6342,0;52853,0;63423,0;False;False;
+520149-143-COT26;14;Orejeras de protección;"5 protectores auditivos (orejera) para mismo modelo de
+casco .Color verde";;5,0;EA;orejeras de proteccion;15788,0;12801,0;33625,0;6,0;1,0;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;15;Máscaras o accesorios;"4 máscaras de medio rostro 3M, 6300, talla L, o
+equivalente";;4,0;EA;;;;;;;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;16;Máscaras o filtros de respirador o accesorios;"8 pares de filtro para máscara de medio rostro 6300, tipo
+60923, con duración al menos de 1 año o equivalente";;8,0;PR;;;;;;;;;;;;;False;;;;;;;;;;;
+520149-143-COT26;17;Cuerdas salvavidas o equipos para cuerdas salvavidas;"2 cabo de vida con absorbedor de impacto y gancho
+simple escala o andamio";;2,0;EA;;;;;;;;;;;;;False;;;;;;;;;;;

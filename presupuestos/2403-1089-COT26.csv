@@ -1,0 +1,26 @@
+﻿codigo;linea;producto;descripcion;categoria;cantidad;unidad;ref_producto;ref_mediana;ref_p25;ref_p75;ref_n_ordenes;ref_similitud;tienda;producto_mercado;url;fecha_consulta;coincidencia;verificado;unidad_global;costo_unitario_neto;precio_tienda_neto;unidades_por_pack;packs;aproximada_mas_barata;oferta_unitaria_neta;subtotal_costo;subtotal_oferta;referencia_comparable;referencia_confiable;margen_vs_referencia
+2403-1089-COT26;1;Barras de madera;Pino dimensionado verde, de 2” x 2” x 3,20 m de largo.;;1000,0;EA;;;;;;;Sodimac;"Pino dimensionado verde 2x2"" x 3,2 m";https://www.sodimac.cl/sodimac-cl/product/37623X/pino-dimensionado-verde-2x2-3-2-m;2026-12-05;exacta;False;False;1740,0;1739,5;;;;2192,0;1826475,0;2191770,0;;;
+2403-1089-COT26;2;Barras de madera;Pino bruto, de 1” x 2” x 3,20 m de largo.;;800,0;EA;;;;;;;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;3;Barras de madera;Pino bruto, de 2” x 2” x 3,20 m de largo.;;300,0;EA;;;;;;;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;4;Perfiles de acero;Perfil ángulo metálico de 30 x 30 mm, 2 mm de espesor y 2 m de largo.;;3,0;EA;;;;;;;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;5;Tornillos para muros en seco;"Tornillo autoperforante para vulcanita o yeso cartón, de 6 x 1 5/8”, en formato de 
+100 unidades.";;50,0;EA;tornillos para muros en seco;1600,0;53,0;2246,0;18,0;1,0;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;6;Tornillos para muros en seco;"Tornillo autoperforante para vulcanita o yeso cartón, de 6 x 2”, en formato de 100 
+unidades";;20,0;EA;tornillos para muros en seco;1600,0;53,0;2246,0;18,0;1,0;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;7;Tornillos para muros en seco;Tornillo de cabeza lenteja, punta fina, de 8 x 1”, en formato de 100 unidades.;;20,0;EA;tornillos para muros en seco;1600,0;53,0;2246,0;18,0;1,0;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;8;Tornillos para muros en seco;Tornillo de cabeza lenteja, punta fina, de 8 x ¾”, en formato de 100 unidades.;;20,0;EA;tornillos para muros en seco;1600,0;53,0;2246,0;18,0;1,0;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;9;Tornillos para muros en seco;"Tornillo autoperforante de cabeza hexagonal, de 5 x ½”, en formato de 100 
+unidades";;1,0;EA;tornillos para muros en seco;1600,0;53,0;2246,0;18,0;1,0;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;10;Clavos de acabado;"Clavo para techo tipo paraguas, helicoidal, de 2 ½” de largo, en formato de 100 
+unidades.";;30,0;EA;clavos de acabado;3151,0;1975,0;8150,0;56,0;1,0;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;11;Clavos de acabado;Clavo corriente 3”, en formato de 25 kilos.;;8,0;EA;clavos de acabado;3151,0;1975,0;8150,0;56,0;1,0;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;12;Clavos de acabado;Clavo corriente 4”, en formato de 25 kilos.;;8,0;EA;clavos de acabado;3151,0;1975,0;8150,0;56,0;1,0;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;13;Placas de montaje;"Placa de OSB estructural, de 9,5 mm de espesor, 1,22 m de ancho y 2,44 m de 
+largo.";;100,0;EA;placas de montaje;7330,0;5018,0;16996,0;10,0;1,0;Sodimac;OSB estructural 9,5 mm 122 x 244 cm;https://www.sodimac.cl/sodimac-cl/product/52760/OSB-estructural-95-mm-122-x-244-cm/52760;2026-12-05;exacta;False;False;10118,0;10117,65;;;;12748,0;1062353,0;1274824,0;True;False;-0,31
+2403-1089-COT26;14;Plancha de relleno;"Plancha de terciado estructural, de 18 mm de espesor, 1,22 m de ancho y 2,44 m 
+de largo.";;1,0;EA;plancha de relleno;17600,0;9836,0;24974,0;13,0;1,0;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;15;Adhesivos químicos;Adhesivo de contacto extrafuerte, en formato de 1 litro.;;1,0;EA;adhesivos quimicos;6718,0;3412,0;20082,0;43,0;1,0;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;16;Gomas;"Goma antideslizante con estoperol color negro, espesor 3 mm, al menos 1 metro 
+cuadrado.";;3,0;EA;gomas;850,0;141,0;7662,0;25,0;1,0;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;17;Pinturas de base acuosa;Pintura anticorrosiva, color negro, en formato de 1 litro.;;1,0;EA;pinturas de base acuosa;98319,0;57238,0;154268,0;20,0;1,0;;;;;;;False;;;;;;;;;;;
+2403-1089-COT26;18;Cintas de medir;Huincha de medir de 10 m de largo y 25 mm de ancho.;;10,0;EA;cintas de medir;8625,0;4430,0;11695,0;20,0;1,0;;;;;;;False;;;;;;;;;;;

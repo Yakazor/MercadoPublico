@@ -1,0 +1,14 @@
+﻿codigo;linea;producto;descripcion;categoria;cantidad;unidad;ref_producto;ref_mediana;ref_p25;ref_p75;ref_n_ordenes;ref_similitud;tienda;producto_mercado;url;fecha_consulta;coincidencia;verificado;unidad_global;costo_unitario_neto;precio_tienda_neto;unidades_por_pack;packs;aproximada_mas_barata;oferta_unitaria_neta;subtotal_costo;subtotal_oferta;referencia_comparable;referencia_confiable;margen_vs_referencia
+1557099-27-COT26;1;Toallas de papel;TOALLA DE PAPEL INDUSTRIAL 250 MTS. SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;30,0;EA;toallas de papel;3966,0;1842,0;7890,0;542,0;1,0;;;;;;;False;;;;;;;;;;;
+1557099-27-COT26;2;Papel higiénico;PAPEL HIGIENICO INDUSTRIAL 500 METROS. SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;48,0;EA;papel higienico;5400,0;1604,0;10951,0;438,0;1,0;;;;;;;False;;;;;;;;;;;
+1557099-27-COT26;3;Servilletas de papel;SERVILLETAS DE 300 UNIDADES * 10 BOLSAS. SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;10,0;BG;;;;;;;;;;;;;False;;;;;;;;;;;
+1557099-27-COT26;4;Bolsas de papel;BOLSAS DE PAPEL KRAFT 32 CM DE LARGO. SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;48,0;EA;papel bolsas o cajas de regalo;1500,0;1500,0;1500,0;1,0;1,0;;;;;;;False;;;;;;;;;;;
+1557099-27-COT26;5;Jarros;JARROS DE VIDRIO PARA PREPARACION DE 2 LITROS . SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;4,0;EA;;;;;;;;;;;;;False;;;;;;;;;;;
+1557099-27-COT26;6;Bolsas de basura;BOLSA DE BASURA 50*70. SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;10,0;PK;bolsas de basura;799,0;410,0;1976,0;431,0;1,0;;;;;;;False;;;;;;;;;;;
+1557099-27-COT26;7;Platos desechables domésticos;PLATOS DE CARTON. SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;1000,0;EA;platos desechables domesticos;121,0;59,0;4130,0;29,0;1,0;;;;;;;False;;;;;;;;;;;
+1557099-27-COT26;8;Tazas o vasos desechables domésticos;VASOS TERMICOS. SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;500,0;EA;tazas o vasos desechables domesticos;62,0;26,0;990,0;129,0;1,0;;;;;;;False;;;;;;;;;;;
+1557099-27-COT26;9;Tazas o vasos desechables domésticos;VASOS DESECHABLES PLASTICOS. SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;500,0;EA;tazas o vasos desechables domesticos;62,0;26,0;990,0;129,0;1,0;;;;;;;False;;;;;;;;;;;
+1557099-27-COT26;10;Cuchillos domésticos;CUCHILLOS PLASTICOS. SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;300,0;EA;cuchillos domesticos;8000,0;2900,0;18435,0;38,0;1,0;;;;;;;False;;;;;;;;;;;
+1557099-27-COT26;11;Tenedores domésticos;TENEDORES PLASTICOS. SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;500,0;EA;tenedores domesticos;519,0;368,0;1149,0;22,0;1,0;;;;;;;False;;;;;;;;;;;
+1557099-27-COT26;12;Cucharas domésticas;CUCHARAS DE TE PLASTICAS. SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;500,0;EA;cucharas domesticas;430,0;257,0;1832,0;51,0;1,0;;;;;;;False;;;;;;;;;;;
+1557099-27-COT26;13;Bandejas o fuentes domésticas;BANDEJAS DE CARTON. SE ADJUNTAN ESPECIFICACIONES TECNICAS.;;50,0;EA;bandejas o fuentes domesticas;6990,0;3950,0;10495,0;28,0;1,0;;;;;;;False;;;;;;;;;;;
