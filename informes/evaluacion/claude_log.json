@@ -853,5 +853,14 @@
   "riesgos": "1 de 1 precios son de productos aproximados (otra medida, marca o modelo).; 1 de 2 precios son de productos aproximados (otra medida, marca o modelo).; 1 de 6 precios son de productos aproximados (otra medida, marca o modelo).; 12 de 14 ítems sin precio de mercado; 14 de 20 ítems sin precio de mercado; 15 de 17 ítems sin precio de mercado; 16 de 18 ítems sin precio de mercado; 16 de 19 ítems sin precio de mercado; 17 de 18 ítems sin precio de mercado; 18 de 19 ítems sin precio de mercado; 2 de 3",
   "decisiones": "2403-1089-COT26: FALTA PRECIO; 1155683-178-COT26: FALTA PRECIO; 4478-195-COT26: FALTA PRECIO; 3145-9-LE26: FALTA PRECIO; 1057514-170-COT26: FALTA PRECIO; 2432-1010-COT26: FALTA PRECIO; 1736-933-COT26: FALTA PRECIO; 1057536-1575-COT26: FALTA PRECIO; 2306-1220-COT26: FALTA PRECIO; 520149-143-COT26: FALTA PRECIO",
   "recomendaciones": "- **2403-1089-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 16 líneas que faltan: con 2 de 18 el margen sale de una parte del pedido. - **1155683-178-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 15 líneas que faltan: con 2 de 17 el margen sale de una parte del pedido. - **4478-195-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 16 líneas que faltan: con 3 de 19 el margen sale de una parte del pedido. - **3145-9-LE26**: ⚪ FALTA PRECIO. Conseguir precio de las 12 líneas que faltan: con 2 de 14 el margen sale de una parte del pedido. - **1057514-170-COT26**: ⚪ FALTA PRECIO. Conseguir precio de las 17 líneas que faltan: con 1 de 18 el margen sale de una parte del pedido."
+ },
+ {
+  "fecha": "2026-12-05",
+  "autor": "Claude",
+  "licitaciones_procesadas": "Rutina 05-12 PM: 2403-1089 (construcción RM, $7.000.000), 3658-648 (eléctricos RM, adjunto), 2404-806 (construcción Tarapacá), 1155683-178 (construcción y EPP Ñuble).",
+  "resultado": "0 GO. 2403-1089 2/18 (pino 2x2 $2.070, OSB 9,5 mm $12.040 en Sodimac); 1155683-178 2/17 (Cerestain palo rosa $32.990, respirador 3M 7503 $59.990); 3658-648 sin cotizar (adjunto); 2404-806 no cotizable desde el sur (áridos y perfiles a Tarapacá).",
+  "riesgos": "Lote de materiales de construcción: rubro no inscrito, carga pesada y entregas lejanas (RM, Tarapacá, Ñuble). Compras Ágiles: corrida lanzada 19:00 UTC aún en curso; listado hasta 05-12 09:04 (sin HTTP 429).",
+  "decisiones": "Ninguna del lote conviene para la empresa. Siguen las mejores: 1057536-1575 (juegos didácticos, Puerto Montt, cierra 07-12 10:00), 1349-107 (ventiladores, Concepción, cierra 08-12 13:00), 893-18 (carpetas, Puerto Montt).",
+  "recomendaciones": "Revisar adjuntos de 1057536-1575 y completar sus precios antes del lunes 10:00."
  }
 ]

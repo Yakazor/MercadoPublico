@@ -139,6 +139,11 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-05 — Rutina 15:59
+
+- Radar corrido a las 18:44 UTC. Compras Ágiles: listado hasta 09:04 (sin HTTP 429); se lanzó compra-agil.yml a las 19:00 UTC y seguía en curso al cerrar.
+- Lote (todo construcción): 2403-1089 2/18, 1155683-178 2/17, 3658-648 sin cotizar (adjunto), 2404-806 no cotizable desde el sur. 0 GO.
+
 ### 2026-12-05 — Rutina 7:59
 
 - Radar disparado a las 11:00 UTC (último 00:51 UTC); quedó en cola en GitHub y se trabajó con los datos del 04-12 23:59. Compras Ágiles con HTTP 429 (listado hasta 04-12 22:54; corrida programada en curso).
