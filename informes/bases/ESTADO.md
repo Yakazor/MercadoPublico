@@ -1,13 +1,13 @@
-# Estado del bot de bases — 05-12-2026 10:28
+# Estado del bot de bases — 05-12-2026 11:28
 
 **En marcha.**
 
 | | En listado | Bajando | Bajadas | Analizadas |
 |---|---:|---:|---:|---:|
-| Licitaciones | 0 | 2 | 409 | 343 |
-| Compras Ágiles | 820 | 0 | 353 | 296 |
+| Licitaciones | 0 | 2 | 409 | 312 |
+| Compras Ágiles | 1111 | 0 | 353 | 278 |
 
-Análisis: por_revisar 639
+Análisis: por_revisar 590
 
 Ordenadas: postuladas 0, ganadas 0, perdidas 0, vencidas 0
 
