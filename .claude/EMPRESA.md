@@ -67,6 +67,8 @@ conviene agregarlo en la ficha de proveedor para recibir las invitaciones.
 | Contador / F29 | Primer F29 vence el **20-12-2026** |
 
 ## Reglas para postular con la empresa
+- **Primero la lista de riesgos** (ver la regla obligatoria en CLAUDE.md): comuna real de entrega verificada, despacho y
+  días frente al plazo, adjuntos, stock, factura y competencia, **en la primera respuesta**, antes de precios.
 - **Monto para partir: hasta $200.000** (`compra_agil.monto_recomendado_partir`). **No se filtra nada**: el radar
   muestra todas las Compras Ágiles de 1er y 2º llamado, de cualquier monto. Cuando la usuaria pregunte qué le
   conviene, o en el resumen de la rutina, destacar primero las de **hasta $200.000** y decirle cuáles son.

@@ -139,6 +139,12 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-05 — Regla obligatoria: riesgos y comuna de entrega al inicio
+
+- 3765-393-COT26: se armó carro y oferta para «Coyhaique» y la dirección era el hospital de Chile Chico; el despacho
+  tardaba 10 días frente a un plazo de 4. Se descartó. La usuaria pidió que no vuelva a ocurrir: regla obligatoria
+  agregada a CLAUDE.md (se lee en cada sesión), a EMPRESA.md y como primer punto de POSTULAR_COMPRA_AGIL.md.
+
 ### 2026-12-04 — Limpieza de ramas (pedido de la usuaria)
 
 - Auditoría del repositorio: rama principal sana (611 pruebas, workflows en verde, sin PR abiertos, sin datos personales ni claves en el código).
