@@ -41,6 +41,23 @@ Playwright (`src/radar/bases/navegador.py`) y **no gasta créditos**: los crédi
 - Si en el sitio real algo no calza (o Mercado Público pide captcha a este navegador y no al de la extensión):
   `motor_descarga: "claude"` en `config.yaml` vuelve a los Haiku sin tocar nada más.
 
+## Analistas: menos créditos (05-12-2026)
+
+Cada análisis es una llamada a `claude -p`, con unos 16 mil tokens fijos del CLI, más la ficha de la empresa, el
+ejemplo de 8 mil caracteres y las instrucciones. En una Compra Ágil, la compra misma es la parte más chica del
+mensaje. Por eso hay dos cambios:
+
+- **Prefiltro sin Claude** (`bases.prefiltro`, `src/radar/bases/prefiltro.py`): con los datos del radar (producto
+  regulado, monto, plazo de entrega frente a la región, regiones excluidas) se descarta lo que no se puede ganar,
+  antes de llamar a Claude. Queda un análisis corto «🔴 Descartada sin leer las bases» y el estado `descartada`: el
+  director no lo revisa y no se publica. Para volver a analizar una, se borra su `.md` y su línea en
+  `publicados.json`. Por defecto solo está activa la regla de productos regulados; los umbrales de monto y plazo
+  los decide la usuaria.
+- **Compras Ágiles en lote** (`bases.analisis_en_lote`): el jr junta hasta 5 Compras Ágiles cortas (≤ 12 mil
+  caracteres cada una, ≤ 40 mil en total, sin escaneados ni nota del director) en una sola llamada, con un formato
+  corto propio (`bot/agentes/analista_lote.md`, sin el ejemplo de licitación). La que no vuelve en la respuesta
+  queda libre y se analiza sola. `tamano: 1` apaga los lotes.
+
 ## Instalar (lo haces tú, una vez)
 
 1. **CLI de Claude** con su propio instalador (el de la app de escritorio cambia de ruta en cada versión):

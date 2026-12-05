@@ -1872,6 +1872,23 @@ bases:
     sin_espera: true          # 04-12 18:20 (usuaria): parte sin esperar las descargas
     cantidad: 2               # 05-12 (usuaria): segundo jr («jr2», Haiku) para acelerar las Compras Ágiles
     # modelos: {jr2: "claude-sonnet-5-5"}   # opcional: modelo propio de un jr
+  # Prefiltro sin Claude (05-12): lo que no pasa estas reglas queda «descartada» con un análisis corto escrito por
+  # Python, sin gastar créditos (ver src/radar/bases/prefiltro.py). Una regla en null queda apagada.
+  prefiltro:
+    activo: true
+    solo_regulados: true                     # todo lo que se compra exige registro ISP
+    monto_minimo: {compras_agiles: null, licitaciones: null}     # pesos; p. ej. 150000 para Compras Ágiles
+    monto_maximo: {compras_agiles: null, licitaciones: null}     # pesos; p. ej. 30000000 para licitaciones
+    plazo_entrega_minimo_dias: null          # Compras Ágiles con plazo menor, fuera de la zona cercana, se descartan
+    regiones_plazo_corto_ok: ["los lagos", "los ríos"]           # zona cercana a Puerto Varas
+    regiones_excluidas: []                   # p. ej. ["magallanes", "arica"]
+  # Compras Ágiles cortas de a varias por llamada (05-12): el contexto fijo del CLI se paga una vez por lote.
+  # Las con escaneados, devueltas por el director o largas van solas, como antes. tamano: 1 = apagado.
+  analisis_en_lote:
+    equipos: ["compras_agiles"]
+    tamano: 5
+    max_caracteres_por_compra: 12000
+    max_caracteres_lote: 40000
   # Descargas sin IA (05-12, la usuaria: «los Haiku consumen demasiados créditos y quedan parados a la mitad»):
   # «navegador» = Python maneja Chrome con Playwright (mismos pasos, mismas pausas, se detiene ante captcha o
   # bloqueo) y no gasta créditos. «claude» = como antes, Haiku con Claude en Chrome (modelos.descargador).

@@ -1019,3 +1019,81 @@ def test_varios_analistas_jr():
     cfg["analista_jr"]["modelos"] = {"jr3": "s"}
     assert trabajadores.perfil_analista(cfg, "jr3") == ("s", ("compras_agiles",))
     assert trabajadores.perfil_analista(cfg, "jr2")[0] == "h"
+
+
+# ------------------------------------------------------------ prefiltro y lotes (05-12)
+def test_prefiltro_reglas():
+    from radar.bases import prefiltro
+    reglas = {"activo": True, "solo_regulados": True, "monto_minimo": {"compras_agiles": 150000},
+              "monto_maximo": {"licitaciones": 30000000}, "plazo_entrega_minimo_dias": 3,
+              "regiones_plazo_corto_ok": ["los lagos"], "regiones_excluidas": ["magallanes"]}
+    ca = {"region": "Región Metropolitana de Santiago", "monto_estimado": 500000, "plazo_entrega_dias": 5}
+    assert prefiltro.motivo(ca, "compras_agiles", reglas) is None
+    assert "ISP" in prefiltro.motivo({**ca, "solo_regulados": 1}, "compras_agiles", reglas)
+    assert "mínimo" in prefiltro.motivo({**ca, "monto_estimado": 90000}, "compras_agiles", reglas)
+    assert "máximo" in prefiltro.motivo({**ca, "monto_estimado": 90000000}, "licitaciones", reglas)
+    assert "plazo" in prefiltro.motivo({**ca, "plazo_entrega_dias": 2}, "compras_agiles", reglas)
+    assert prefiltro.motivo({**ca, "plazo_entrega_dias": 2, "region": "Región de los Lagos"}, "compras_agiles",
+                            reglas) is None
+    assert "excluida" in prefiltro.motivo({**ca, "region": "Región de Magallanes y de la Antártica"},
+                                          "compras_agiles", reglas)
+    # sin dato no se descarta, y apagado no descarta nada
+    assert prefiltro.motivo({}, "compras_agiles", reglas) is None
+    assert prefiltro.motivo({**ca, "solo_regulados": 1}, "compras_agiles", {**reglas, "activo": False}) is None
+
+
+def test_prefiltro_descarta_sin_claude_y_el_director_no_lo_ve(carpetas, cfg):
+    elector.elegir([fila("1-1-COT26", solo_regulados=1), fila("2-2-COT26")], carpetas, {}, AHORA)
+    _lista(carpetas, "compras_agiles", "1-1-COT26")
+    _lista(carpetas, "compras_agiles", "2-2-COT26")
+    cfg["prefiltro"] = {"activo": True, "solo_regulados": True}
+    assert trabajadores.barrer_prefiltro(carpetas, cfg) == 1
+    pub = leer_json(carpetas.publicados, {})
+    assert pub["compras_agiles/1-1-COT26"]["estado"] == "descartada"
+    assert "ISP" in carpetas.analisis("compras_agiles", "1-1-COT26").read_text(encoding="utf-8")
+    assert trabajadores.candidatas(carpetas)["compras_agiles"] == ["2-2-COT26"]
+    assert not (carpetas.analisis_tomadas / "1-1-COT26").exists()
+
+
+def test_lote_de_compras_agiles_en_una_llamada(carpetas, cfg):
+    codigos = ["1-1-COT26", "2-2-COT26", "3-3-COT26"]
+    elector.elegir([fila(c) for c in codigos], carpetas, {}, AHORA)
+    for c in codigos:
+        _lista(carpetas, "compras_agiles", c, texto=f"Ficha de {c}: 10 resmas")
+    largo = _lista(carpetas, "compras_agiles", "9-9-COT26", texto="x" * 20000)   # muy larga: va sola
+    cfg.update(analisis_en_lote={"equipos": ["compras_agiles"], "tamano": 5, "max_caracteres_por_compra": 12000,
+                                 "max_caracteres_lote": 40000})
+    primero = codigos[0]
+    assert carpetas.tomar(carpetas.analisis_tomadas, primero, "jr")
+    lote = trabajadores.armar_lote(carpetas, cfg, "jr", "compras_agiles", primero, ("compras_agiles",))
+    assert sorted(lote) == codigos and largo.name not in lote
+    llamadas = []
+
+    def ejecutar(cli, prompt, modelo, **kw):
+        llamadas.append(prompt)
+        # responde 2 de 3 (el tercero «se le olvida»), uno sin cerrar la marca
+        return ("Aquí van:\n<<<ANALISIS 1-1-COT26\n# 1-1-COT26 — Resmas, Puerto Montt (Los Lagos)\n"
+                "## Semáforo: 🟢 VERDE\nANALISIS>>>\n\n<<<ANALISIS 2-2-COT26\n# 2-2-COT26 — Resmas\n"
+                "## Semáforo: 🔴 ROJO\n")
+
+    hechos = trabajadores.analizar_lote(carpetas, cfg, "compras_agiles", lote, "EMPRESA", "jr", ejecutar)
+    assert len(llamadas) == 1 and all(f"Ficha de {c}" in llamadas[0] for c in codigos)
+    assert sorted(hechos) == ["1-1-COT26", "2-2-COT26"]
+    assert "ROJO" in carpetas.analisis("compras_agiles", "2-2-COT26").read_text(encoding="utf-8")
+    assert "VERDE" not in carpetas.analisis("compras_agiles", "2-2-COT26").read_text(encoding="utf-8")
+    pub = leer_json(carpetas.publicados, {})
+    assert pub["compras_agiles/1-1-COT26"]["estado"] == "por_revisar"
+    # el que no volvió queda libre y ya no entra a otro lote: va solo
+    assert "3-3-COT26" in trabajadores.candidatas(carpetas)["compras_agiles"]
+    assert not list(carpetas.analisis_tomadas.glob("*"))
+    assert carpetas.tomar(carpetas.analisis_tomadas, "3-3-COT26", "jr")
+    assert trabajadores.armar_lote(carpetas, cfg, "jr", "compras_agiles", "3-3-COT26", ("compras_agiles",)) == {}
+
+
+def test_lote_no_mezcla_analisis_con_codigo_cambiado(carpetas, cfg):
+    for c in ("1-1-COT26", "2-2-COT26"):
+        _lista(carpetas, "compras_agiles", c)
+    salida = "<<<ANALISIS 1-1-COT26\n# 2-2-COT26 — otra\nANALISIS>>>"
+    hechos = trabajadores.analizar_lote(carpetas, cfg, "compras_agiles", {"1-1-COT26": "a", "2-2-COT26": "b"},
+                                        "E", "jr", lambda *a, **k: salida)
+    assert hechos == []

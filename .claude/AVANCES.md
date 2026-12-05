@@ -139,6 +139,19 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-05 (tarde) — Analistas: prefiltro sin Claude y Compras Ágiles en lote (rama `claude/epic-pascal-uc2314`)
+
+- Diagnóstico (ESTADO 15:31): 707 análisis por revisar, 911 Compras Ágiles en el listado y analista-2 sin créditos.
+  Se analiza **todo** lo bajado, sin filtrar. Cada llamada paga ~16 mil tokens fijos del CLI + empresa (5,5 mil
+  caracteres) + ejemplo de licitación (8 mil) + instrucciones; en una Compra Ágil la compra es lo más chico.
+- `prefiltro.py` + `barrer_prefiltro`: descarta sin Claude según `bases.prefiltro`. El elector ahora guarda en el
+  catálogo `plazo_entrega_dias`, `solo_regulados`, `alertas_regulatorias`, `comuna` y `llamado`. Activa solo la
+  regla de regulados: **pendiente que la usuaria fije monto mínimo/máximo, plazo mínimo y regiones excluidas**.
+- `analizar_lote` / `armar_lote`: hasta 5 Compras Ágiles cortas por llamada con `bot/agentes/analista_lote.md`.
+  El código del título debe calzar con la marca (si no, se descarta esa respuesta); la que falta va sola.
+- 4 pruebas nuevas; 83 OK en test_bases (las 2 de siempre fallan en Linux). Sin probar en el PC: prompt en
+  `bot/PROMPT_ANALISTAS.md`.
+
 ### 2026-12-05 (15:15) — Segundo analista jr y un Sonnet para licitaciones
 - Varios jr: `analista_jr.cantidad` (ahora 2) → tareas `analista-jr`, `analista-jr2` (`analizar --jr 2`), ambos Haiku
   en Compras Ágiles. `es_jr()` en trabajadores, `cierre.nombres_jr()`; `instalar_tareas.ps1` crea los que falten.

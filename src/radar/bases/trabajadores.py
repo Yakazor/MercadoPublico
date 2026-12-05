@@ -11,7 +11,7 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from . import cierre, claude_cli, navegador
+from . import cierre, claude_cli, navegador, prefiltro
 from .carpetas import (EQUIPOS, Carpetas, ahora, bloqueo, borrar_con_reintentos, escribir_json, leer_json,
                        mover_con_reintentos)
 from .estado import escribir_estado
@@ -698,6 +698,141 @@ def analista_termino(carpetas: Carpetas, cfg: dict, n: int | str) -> str | None:
     return "todo lo bajado está analizado" + ("" if es_jr(n) else " y el director terminó")
 
 
+def barrer_prefiltro(carpetas: Carpetas, cfg: dict, quien: str = "prefiltro") -> int:
+    """Descarta sin Claude las carpetas listas que no pasan `bases.prefiltro` (ver prefiltro.py)."""
+    reglas = cfg.get("prefiltro") or {}
+    if not reglas.get("activo"):
+        return 0
+    catalogo = leer_json(carpetas.catalogo, {})
+    publicados = leer_json(carpetas.publicados, {})
+    n = 0
+    for equipo, codigos in candidatas(carpetas).items():
+        for codigo in codigos:
+            if publicados.get(f"{equipo}/{codigo}", {}).get("estado") == "devuelto":
+                continue
+            datos = catalogo.get(codigo, {"codigo": codigo})
+            razon = prefiltro.motivo(datos, equipo, reglas)
+            if razon and carpetas.tomar(carpetas.analisis_tomadas, codigo, quien):
+                try:
+                    prefiltro.descartar(carpetas, equipo, codigo, datos, razon)
+                    n += 1
+                finally:
+                    carpetas.liberar(carpetas.analisis_tomadas, codigo)
+    if n:
+        carpetas.anotar(quien, f"{n} descartadas sin Claude por el prefiltro")
+    return n
+
+
+BLOQUE_LOTE = re.compile(r"<<<ANALISIS[ \t]+([\w-]+)[ \t]*\n(.*?)(?:\n[ \t]*ANALISIS>>>|(?=\n<<<ANALISIS)|\Z)", re.S)
+
+
+def apto_para_lote(carpetas: Carpetas, cfg: dict, equipo: str, codigo: str) -> str | None:
+    """Texto de la Compra Ágil si cabe en un lote (corta, sin escaneados ni nota del director); si no, None."""
+    lote = cfg.get("analisis_en_lote") or {}
+    if equipo not in lote.get("equipos", []):
+        return None
+    if leer_json(carpetas.publicados, {}).get(f"{equipo}/{codigo}", {}).get("estado") == "devuelto":
+        return None
+    carpeta = carpetas.listas(equipo).get(codigo)
+    if not carpeta:
+        return None
+    if leer_json(carpeta / "resultado.json", {}).get("extraccion", {}).get("escaneados"):
+        return None
+    try:
+        texto = ordenar_secciones((carpeta / "texto.txt").read_text(encoding="utf-8", errors="replace"))
+    except OSError:
+        return None
+    if len(texto.strip()) < cfg.get("min_caracteres_analisis", 10):
+        return None
+    return texto if len(texto) <= lote.get("max_caracteres_por_compra", 12000) else None
+
+
+def analizar_lote(carpetas: Carpetas, cfg: dict, equipo: str, textos: dict[str, str], empresa: str,
+                  n: int | str = 1, ejecutar=claude_cli.ejecutar) -> list[str]:
+    """Varias Compras Ágiles cortas en una sola llamada (05-12): el contexto fijo de cada llamada al CLI (~16 mil
+    tokens más la empresa y las instrucciones) se paga una vez por lote y no una vez por compra.
+    Devuelve los códigos analizados; los que no vuelven en la respuesta quedan libres y se analizan solos."""
+    quien = _nombre("analista", None, n)
+    modelo, _ = perfil_analista(cfg, n)
+    catalogo = leer_json(carpetas.catalogo, {})
+    bloques = []
+    for codigo, texto in textos.items():
+        datos = catalogo.get(codigo, {"codigo": codigo})
+        bloques.append(f"## Compra Ágil {codigo}\n" + "\n".join(
+            f"- {k}: {v}" for k, v in datos.items() if v not in (None, "")) +
+            f'\n\n<bases codigo="{codigo}">\n{texto}\n</bases>')
+    prompt = claude_cli.plantilla("analista_lote", cantidad=len(textos), empresa=empresa,
+                                  bloques="\n\n".join(bloques))
+    hechos: list[str] = []
+    try:
+        salida = ejecutar(cfg.get("claude_cli", "claude"), prompt, modelo,
+                          timeout_s=cfg.get("timeout_analista_s", 840))
+        respuestas = {}
+        for m in BLOQUE_LOTE.finditer(salida):
+            analisis = extraer_analisis("<<<ANALISIS\n" + m.group(2) + "\nANALISIS>>>")
+            if analisis and m.group(1) in textos and m.group(1) in analisis.splitlines()[0]:
+                respuestas[m.group(1)] = analisis
+        for codigo, analisis in respuestas.items():
+            destino = carpetas.analisis(equipo, codigo)
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_text(analisis.strip() + "\n", encoding="utf-8")
+            hechos.append(codigo)
+        if hechos:
+            with bloqueo(carpetas.publicados):
+                pub = leer_json(carpetas.publicados, {})
+                for codigo in hechos:
+                    pub[f"{equipo}/{codigo}"] = {"estado": "por_revisar", "analista": quien, "modelo": modelo,
+                                                 "fecha": ahora().isoformat(), "nota": "", "lote": len(textos)}
+                escribir_json(carpetas.publicados, pub)
+        faltan = [c for c in textos if c not in hechos]
+        carpetas.anotar(quien, f"lote de {len(textos)}: {len(hechos)} análisis listos"
+                        + (f"; sin respuesta {', '.join(faltan)} (se analizan solos)" if faltan else ""),
+                        "AVISO" if faltan else "INFO")
+        if faltan:
+            fallido = carpetas.raiz / "analisis" / "_fallidos" / f"lote-{ahora():%Y%m%d-%H%M%S}.txt"
+            fallido.parent.mkdir(parents=True, exist_ok=True)
+            fallido.write_text(salida, encoding="utf-8")
+            # Que no vuelvan a un lote: a la segunda van solos (con anotar_fallo cuentan como un intento).
+            for codigo in faltan:
+                anotar_fallo(carpetas, f"lote/{codigo}")
+    except claude_cli.ErrorLimite:
+        raise
+    except (OSError, claude_cli.ErrorClaude) as e:
+        carpetas.anotar(quien, f"lote de {len(textos)}: no se pudo analizar — {e}"[:400], "ERROR")
+    finally:
+        for codigo in textos:
+            carpetas.liberar(carpetas.analisis_tomadas, codigo)
+    return hechos
+
+
+def armar_lote(carpetas: Carpetas, cfg: dict, quien: str, equipo: str, primero: str,
+               equipos: tuple[str, ...]) -> dict[str, str]:
+    """Junta hasta `analisis_en_lote.tamano` Compras Ágiles aptas partiendo por `primero` (ya tomada).
+    Las que toma y no sirven para lote se liberan para que vayan solas."""
+    lote = cfg.get("analisis_en_lote") or {}
+    tamano = lote.get("tamano", 1)
+    fallos = leer_json(_ruta_fallos(carpetas), {})
+    apto = lambda c: None if fallos.get(f"lote/{c}") else apto_para_lote(carpetas, cfg, equipo, c)
+    texto = apto(primero)
+    if tamano < 2 or texto is None:
+        return {}
+    textos = {primero: texto}
+    total = len(texto)
+    tope_total = lote.get("max_caracteres_lote", 40000)
+    for codigo in candidatas(carpetas).get(equipo, []):
+        if len(textos) >= tamano:
+            break
+        if codigo in textos:
+            continue
+        t = apto(codigo)
+        if t is None or total + len(t) > tope_total:
+            continue
+        if carpetas.tomar(carpetas.analisis_tomadas, codigo, quien):
+            textos[codigo] = t
+            total += len(t)
+    return textos if len(textos) > 1 else {}
+
+
 def bucle_analista(carpetas: Carpetas, cfg: dict, n: int | str, raiz_repo: Path, retraso_min: float = 0,
                    vueltas: int | None = None, ejecutar=claude_cli.ejecutar, dormir=time.sleep,
                    desactivar=cierre.desactivar_windows) -> str | None:
@@ -728,6 +863,7 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int | str, raiz_repo: Path,
                            avance=False)
             dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
             continue
+        barrer_prefiltro(carpetas, cfg)                 # sin Claude: lo que no se puede ganar no se analiza
         extra, sin_dev = devueltos_de_analista(cfg, n)
         elegida = siguiente_analisis(carpetas, quien, ultimo, equipos, extra, sin_dev)
         if not elegida:
@@ -739,9 +875,15 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int | str, raiz_repo: Path,
             dormir(cfg.get("espera_sin_trabajo_min", 5) * 60)
             continue
         ultimo, codigo = elegida
-        carpetas.latir(quien, f"analizando {codigo}")
+        lote = armar_lote(carpetas, cfg, quien, ultimo, codigo, equipos)
         try:
-            ok = analizar_una(carpetas, cfg, ultimo, codigo, empresa, ejemplo, n, ejecutar)
+            if lote:
+                carpetas.latir(quien, f"analizando lote de {len(lote)} ({codigo}…)")
+                ok = bool(analizar_lote(carpetas, cfg, ultimo, lote, empresa, n, ejecutar))
+                codigo = f"lote de {len(lote)}"
+            else:
+                carpetas.latir(quien, f"analizando {codigo}")
+                ok = analizar_una(carpetas, cfg, ultimo, codigo, empresa, ejemplo, n, ejecutar)
         except claude_cli.ErrorLimite as e:
             esperar_creditos(carpetas, cfg, quien, dormir, str(e))
             continue

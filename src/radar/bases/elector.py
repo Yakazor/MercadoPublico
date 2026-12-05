@@ -13,8 +13,9 @@ from pathlib import Path
 
 from .carpetas import EQUIPOS, Carpetas, ahora, equipo_de, escribir_json, leer_json
 
-CAMPOS = ("codigo", "nombre", "organismo", "region", "tipo", "rubro", "monto_estimado",
-          "fecha_publicacion", "fecha_cierre", "url")
+CAMPOS = ("codigo", "nombre", "organismo", "region", "comuna", "tipo", "rubro", "monto_estimado",
+          "fecha_publicacion", "fecha_cierre", "url", "plazo_entrega_dias", "solo_regulados",
+          "alertas_regulatorias", "llamado")                 # los últimos, para el prefiltro (05-12)
 
 
 def leer_datos_git(repo: Path, rama: str = "datos") -> list[dict]:
