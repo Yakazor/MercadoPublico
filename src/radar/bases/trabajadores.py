@@ -1,4 +1,4 @@
-"""Descargadores (Haiku + Chrome) y analistas (Sonnet). Cada uno corre en su propio proceso.
+"""Descargadores (Python + Chrome con Playwright, o Haiku + Claude en Chrome) y analistas (Sonnet). Cada uno corre en su propio proceso.
 
 Python lleva la cuenta (toma atómica, carpetas, extracción, marcas, registro); Claude solo navega
 (descargador) o lee y escribe el análisis (analista)."""
@@ -11,7 +11,7 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from . import cierre, claude_cli
+from . import cierre, claude_cli, navegador
 from .carpetas import (EQUIPOS, Carpetas, ahora, bloqueo, borrar_con_reintentos, escribir_json, leer_json,
                        mover_con_reintentos)
 from .estado import escribir_estado
@@ -153,17 +153,22 @@ def descargar_una(carpetas: Carpetas, cfg: dict, equipo: str, n: int, fila: dict
     apartar_sobrantes(carpetas, descargas, carpetas.agente(equipo, n), quien, dormir)
     antes = _archivos(descargas)
     navegadores = cfg.get("navegadores", {}).get(pe, [])
-    navegador = navegadores[pn - 1] if len(navegadores) >= pn else ""
+    id_navegador = navegadores[pn - 1] if len(navegadores) >= pn else ""
     pausa = pausa_de(cfg, equipo, "pausa_archivos_s", [1, 10])
     prompt = claude_cli.plantilla(
         f"descargador_{equipo}", codigo=codigo, url=fila["url"], descargas=descargas,
-        navegador=navegador or "el que esté conectado", pausa_min=pausa[0], pausa_max=pausa[1],
+        navegador=id_navegador or "el que esté conectado", pausa_min=pausa[0], pausa_max=pausa[1],
     )
     inicio = time.monotonic()
     try:
-        salida = ejecutar(cfg.get("claude_cli", "claude"), prompt, cfg["modelos"]["descargador"], chrome=True,
-                          herramientas=["mcp__claude-in-chrome"],
-                          timeout_s=cfg.get("timeout_descargador_s", 720))
+        if cfg.get("motor_descarga", "claude") == "navegador":
+            # Sin IA (05-12): Python maneja Chrome con Playwright; no gasta créditos de Claude.
+            salida = navegador.descargar(cfg, equipo, fila["url"], descargas, tuple(pausa),
+                                         navegador.perfil_de(cfg, pe, pn))
+        else:
+            salida = ejecutar(cfg.get("claude_cli", "claude"), prompt, cfg["modelos"]["descargador"], chrome=True,
+                              herramientas=["mcp__claude-in-chrome"],
+                              timeout_s=cfg.get("timeout_descargador_s", 720))
         resultado = claude_cli.bloque_json(salida, "RESULTADO") or {"estado": "error", "nota": "sin RESULTADO"}
     except claude_cli.ErrorLimite as e:
         carpetas.liberar(carpetas.tomadas(equipo), codigo)

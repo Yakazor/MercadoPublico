@@ -7,7 +7,7 @@ Etapa 1 (descargar y analizar) construida según `bot/PROMPT_CONSTRUCCION.md`. L
 | Pieza | Quién | Cuándo | Código |
 |---|---|---|---|
 | Elector: arma `listado_licitaciones.json` y `listado_compras_agiles.json` (de la más nueva a la más antigua) | Python | cada 30 min | `src/radar/bases/elector.py` |
-| Descargadores (equipos de licitaciones y de Compras Ágiles, máx. 3 + 3) | Python + Claude Haiku en Chrome | sin parar | `trabajadores.py`, `bot/agentes/descargador_*.md` |
+| Descargadores (equipos de licitaciones y de Compras Ágiles, máx. 3 + 3) | **Python + Chrome con Playwright, sin IA** (`motor_descarga: "navegador"`, desde el 05-12). Antes: Claude Haiku en Chrome (`"claude"`) | sin parar | `navegador.py`, `trabajadores.py` (y `bot/agentes/descargador_*.md` si se vuelve a Haiku) |
 | Extractor: `texto.txt` (pdftotext, Word, Excel, OCR opcional, sin repetidos) | Python | al terminar cada descarga | `extractor.py` |
 | Analistas | Python + Claude Sonnet (sin Chrome) | sin parar, parten 15–20 min después | `trabajadores.py`, `bot/agentes/analista.md` |
 | Director: aprueba o devuelve análisis, escribe `DIRECTOR.md`. Entra solo cuando todo está bajado y analizado (`director_espera_todo`) y revisa de a 10 hasta terminar; lo devuelto lo corrige Sonnet (`devueltos_a_sonnet`) | Claude Opus, solo lectura | revisa cada 1 h si ya puede entrar | `director.py`, `bot/agentes/director.md` |
@@ -18,6 +18,28 @@ Etapa 1 (descargar y analizar) construida según `bot/PROMPT_CONSTRUCCION.md`. L
 Python lleva toda la cuenta (toma atómica, carpetas, marcas `listo`, registro, `ESTADO.md`). Claude solo navega
 (descargador) o lee y escribe (analista, director). Todo se comunica por `RadarBases\` (ver `carpetas.py`).
 Punto de entrada: `python scripts/bot_bases.py <orden>` (ver el docstring del script).
+
+## Descargas sin IA (05-12-2026)
+
+Los descargadores Haiku gastaban casi todo el crédito: cada licitación era una sesión de Claude Code con ~16 mil
+tokens fijos por turno y 5 o más turnos, solo para hacer clics que ya estaban escritos en JavaScript. Al llegar al
+límite quedaban dormidos hasta el reinicio, con la cola a medias. Ahora Python hace esos mismos pasos con
+Playwright (`src/radar/bases/navegador.py`) y **no gasta créditos**: los créditos quedan para los analistas.
+
+- Mismas reglas: «Ver» fila por fila, pausas al azar, nunca se toca un captcha; si aparece uno visible se crea
+  `DETENER`; un 403 / 429 / 503 es «bloqueo». No se ocultan las marcas de automatización del navegador.
+- Abre **su propio Chrome** con un perfil por descargador en `~/.radar_bot/chrome/<equipo>-<n>` (no usa los
+  perfiles de Claude en Chrome ni el Chrome personal, y no necesita la extensión). Los archivos los guarda Python
+  directo en la carpeta del agente: ya no importan la carpeta de descargas del perfil ni el permiso de «descargar
+  varios archivos».
+- La ficha de la Compra Ágil se guarda tal cual la muestra la página (sin correos, teléfonos ni RUT), en vez del
+  resumen que escribía Haiku. El analista la lee igual.
+- Instalar (una vez): `.venv\Scripts\python.exe -m pip install -r requirements.txt` (agrega `playwright`). Usa el
+  Chrome instalado (`navegador_canal: "chrome"`): no hace falta `playwright install`.
+- Probar una antes de dejarlo solo: `.venv\Scripts\python.exe scripts\bot_bases.py descargar --equipo licitaciones --agente 1 --una`
+  (y lo mismo con `--equipo compras_agiles`). Se abre una ventana de Chrome, baja y se cierra.
+- Si en el sitio real algo no calza (o Mercado Público pide captcha a este navegador y no al de la extensión):
+  `motor_descarga: "claude"` en `config.yaml` vuelve a los Haiku sin tocar nada más.
 
 ## Instalar (lo haces tú, una vez)
 

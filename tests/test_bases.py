@@ -19,7 +19,8 @@ AHORA = datetime(2026, 12, 3, 10, 0, 0)
 def cfg():
     c = dict(cargar_config()["bases"])
     c.update(pausa_licitaciones_s=[0, 0], espera_descargas_s=1, pdftotext="pdftotext-falso", ocrmypdf="no-existe",
-             carpetas_descargas={}, navegadores={})  # sin rutas ni navegadores reales del PC
+             carpetas_descargas={}, navegadores={},  # sin rutas ni navegadores reales del PC
+             motor_descarga="claude")                 # las pruebas de abajo simulan a Claude con `ejecutar`
     return c
 
 
@@ -206,6 +207,28 @@ def test_descarga_mueve_extrae_y_marca_listo(carpetas, cfg, monkeypatch):
     assert not (carpetas.tomadas("licitaciones") / fila_["codigo"]).exists()
     # el siguiente toma la otra
     assert trabajadores.siguiente_libre(carpetas, "licitaciones", "d2")["codigo"] != fila_["codigo"]
+
+
+def test_motor_navegador_no_llama_a_claude(carpetas, cfg, monkeypatch, tmp_path):
+    from radar.bases import navegador
+    monkeypatch.setattr(extractor, "_pdf", lambda ruta, _: "bases " * 100)
+    llamadas = []
+
+    def descargar(cfg_, tipo, url, carpeta, pausa, perfil):
+        llamadas.append((tipo, url, carpeta, perfil.name))
+        (carpeta / "bases.pdf").write_bytes(b"x")
+        return navegador.salida({"estado": "ok", "archivos": 1, "nota": ""})
+
+    def claude(*a, **k):
+        raise AssertionError("no debe llamar a Claude")
+
+    monkeypatch.setattr(navegador, "descargar", descargar)
+    cfg.update(motor_descarga="navegador", perfiles_navegador=str(tmp_path / "perfiles"))
+    _preparar_listado(carpetas, "1-1-LE26")
+    f = trabajadores.siguiente_libre(carpetas, "licitaciones", "d1")
+    assert trabajadores.descargar_una(carpetas, cfg, "licitaciones", 2, f, claude) == "ok"
+    assert llamadas == [("licitaciones", f["url"], carpetas.descargas("licitaciones", 2), "licitaciones-2")]
+    assert (carpetas.agente("licitaciones", 2) / "1-1-LE26" / "bases.pdf").exists()
 
 
 def test_compra_agil_guarda_ficha(carpetas, cfg):

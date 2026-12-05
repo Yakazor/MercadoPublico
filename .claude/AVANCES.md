@@ -139,6 +139,21 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-05 — Bot de bases: descargas sin IA (rama `claude/epic-pascal-uc2314`, desde `feature/bot-bases`)
+
+- Problema (usuaria): los descargadores Haiku gastan demasiados créditos y quedan parados a la mitad. Causa: cada
+  licitación es una sesión de `claude -p --chrome` (~16 mil tokens fijos por turno, 5+ turnos) solo para correr
+  JavaScript que ya estaba escrito en `bot/agentes/descargador_*.md`.
+- Hecho: `src/radar/bases/navegador.py` hace los mismos pasos con Playwright y el Chrome instalado (perfil propio
+  por descargador en `~/.radar_bot/chrome`), devuelve el mismo `RESULTADO`/`FICHA`, y `descargar_una` lo usa con
+  `bases.motor_descarga: "navegador"` (con `"claude"` vuelve a Haiku). Captcha visible → `captcha`; HTTP
+  403/429/503 o «acceso denegado» → `bloqueo`; nunca se toca el captcha de «Descargar seleccionados».
+- Pruebas: `tests/test_bases_navegador.py` con Chromium real contra un sitio local que imita la ficha, «Ver
+  anexos» con 2 páginas y la ficha de Compra Ágil (6 OK), y prueba de que con el motor «navegador» no se llama a
+  Claude. Las 2 fallas de `test_bases.py` (toma vencida, entorno limpio) ya fallaban antes en Linux.
+- **Sin probar contra mercadopublico.cl** (la sesión en la nube no tiene salida a ese sitio). Pendiente de la
+  usuaria en el PC: `pip install -r requirements.txt` y `descargar --una` en cada equipo (ver `bot/OPERACION.md`).
+
 ### 2026-12-03 — Bot de bases, etapa 1 construida (rama `feature/bot-bases`, sin PR aún)
 
 - Pedido: «lee la carpeta bot y aplícala» (`bot/PROMPT_CONSTRUCCION.md`). Construido en el PC (DESKTOP-48737IG),
@@ -223,7 +238,8 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
   **solo cuando ella lo diga**. Todas las tareas `\RadarBases\` desactivadas, sin procesos y con DETENER («pausa de la
   usuaria», el reanudador no lo quita). Quedaban 268 licitaciones y 43 Compras Ágiles por bajar (~10,5 h con 1 + 1
   y ritmo normal; ~5–6 h si se reactiva «Bot licitaciones 2»). **Para retomar:**
-  `powershell -ExecutionPolicy Bypass -File bot\windowseanudar_bot.ps1` (rehace tareas según config.yaml, quita
+  `powershell -ExecutionPolicy Bypass -File bot\windows
+eanudar_bot.ps1` (rehace tareas según config.yaml, quita
   DETENER y arranca); para pausar otra vez, el mismo script con `-Pausar`.
 - Sin verificar: `claude -p --chrome` desde el Programador de tareas, `select_browser` con varios navegadores,
   campo de adjudicación de la API (ver `bot/OPERACION.md`).

@@ -1870,8 +1870,17 @@ bases:
     modelo: "claude-haiku-5-5"
     equipos: ["compras_agiles"]
     sin_espera: true          # 04-12 18:20 (usuaria): parte sin esperar las descargas
+  # Descargas sin IA (05-12, la usuaria: «los Haiku consumen demasiados créditos y quedan parados a la mitad»):
+  # «navegador» = Python maneja Chrome con Playwright (mismos pasos, mismas pausas, se detiene ante captcha o
+  # bloqueo) y no gasta créditos. «claude» = como antes, Haiku con Claude en Chrome (modelos.descargador).
+  motor_descarga: "navegador"
+  navegador_canal: "chrome"                  # el Chrome instalado en el PC (no hace falta «playwright install»)
+  navegador_visible: true                    # ventana visible; false = sin ventana (headless)
+  perfiles_navegador: "~/.radar_bot/chrome"  # un perfil por descargador, fuera de OneDrive
+  espera_archivo_s: 60                       # tope para que llegue cada anexo después de pulsar «Ver»
+  timeout_pagina_s: 60
   modelos:
-    descargador: "claude-haiku-5-5"
+    descargador: "claude-haiku-5-5"          # solo con motor_descarga: "claude"
     analista: "claude-sonnet-5-5"
     revisor: "claude-sonnet-5-5"             # capa 2 del director
     director: "claude-opus-5-5"              # capa 3: solo oportunidades
