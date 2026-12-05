@@ -7,7 +7,7 @@ Uso (desde la raíz del repositorio, con el Python del proyecto):
     python scripts/bot_bases.py descargar --equipo compras_agiles --agente 1 --codigo 3659-255-COT26 --una
     python scripts/bot_bases.py analizar --agente 1 --retraso 15            # sin parar
     python scripts/bot_bases.py analizar --agente 1 --una
-    python scripts/bot_bases.py analizar --jr                               # analista jr (Haiku, Compras Ágiles)
+    python scripts/bot_bases.py analizar --jr [2]                            # analista jr (Haiku, Compras Ágiles)
     python scripts/bot_bases.py extraer <carpeta>           # rehace texto.txt de una carpeta
     python scripts/bot_bases.py dirigir                     # director Opus (cada 1–2 h)
     python scripts/bot_bases.py publicar                    # sube lo aprobado (cada 30 min)
@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 import _ruta  # noqa: F401
-from radar.bases import director, elector, extractor, ordenador, publicador, reanudador, trabajadores, vigilante
+from radar.bases import cierre, director, elector, extractor, ordenador, publicador, reanudador, trabajadores, vigilante
 from radar.bases.carpetas import EQUIPOS, Carpetas, leer_json
 from radar.bases.estado import escribir_estado
 from radar.config import RAIZ, cargar_config
@@ -43,7 +43,8 @@ def main(argv=None) -> int:
     d.add_argument("--descargas", help="carpeta donde Chrome deja las descargas (si no, la de config.yaml)")
     a = sub.add_parser("analizar")
     a.add_argument("--agente", type=int, default=1)
-    a.add_argument("--jr", action="store_true", help="analista jr (Haiku, solo Compras Ágiles)")
+    a.add_argument("--jr", nargs="?", type=int, const=1, default=None,
+                   help="analista jr (Haiku, solo Compras Ágiles); --jr 2 = el segundo jr")
     a.add_argument("--retraso", type=float, default=0, help="minutos de espera antes de partir")
     a.add_argument("--una", action="store_true")
     e = sub.add_parser("extraer")
@@ -109,13 +110,14 @@ def main(argv=None) -> int:
                 escribir_estado(carpetas)
                 return 3                              # terminó y quedó desactivado: el lanzador no lo relanza
     elif args.orden == "analizar":
-        if args.jr and not (cfg.get("analista_jr") or {}).get("activo"):
-            print("El analista jr no está habilitado (bases.analista_jr.activo).")
+        jr = None if args.jr is None else ("jr" if args.jr == 1 else f"jr{args.jr}")
+        if jr and jr not in cierre.nombres_jr(cfg):
+            print(f"El analista {jr} no está habilitado (bases.analista_jr.activo / cantidad).")
             return 3
-        if not args.jr and args.agente > cfg.get("analistas", 1):
+        if not jr and args.agente > cfg.get("analistas", 1):
             print(f"El analista {args.agente} no está habilitado (bases.analistas = {cfg.get('analistas', 1)}).")
             return 3
-        if trabajadores.bucle_analista(carpetas, cfg, "jr" if args.jr else args.agente, RAIZ,
+        if trabajadores.bucle_analista(carpetas, cfg, jr or args.agente, RAIZ,
                                        retraso_min=0 if args.una else args.retraso,
                                        vueltas=1 if args.una else None) == "terminado":
             escribir_estado(carpetas)

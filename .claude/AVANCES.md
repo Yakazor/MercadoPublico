@@ -139,6 +139,15 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-05 (15:15) — Segundo analista jr y un Sonnet para licitaciones
+- Varios jr: `analista_jr.cantidad` (ahora 2) → tareas `analista-jr`, `analista-jr2` (`analizar --jr 2`), ambos Haiku
+  en Compras Ágiles. `es_jr()` en trabajadores, `cierre.nombres_jr()`; `instalar_tareas.ps1` crea los que falten.
+  Opcional `analista_jr.modelos: {jrN: modelo}` (se probó un jr3 Sonnet y se quitó: la usuaria quiere Sonnet
+  solo en licitaciones; 2 Compras Ágiles quedaron analizadas por Sonnet).
+- Por pedido de la usuaria, `analista-1` (Sonnet, licitaciones) activo ya; `analista-2` sigue deshabilitado.
+- Los análisis quedan en `RadarBases\analisis\{compras_agiles,licitaciones}` y en `publicados.json` como
+  `por_revisar` (612): el director los revisa al final y recién ahí el publicador los sube.
+
 ### 2026-12-05 (tarde) — Descargas sin IA activadas en el PC (rama `feature/bot-bases`)
 - `claude/epic-pascal-uc2314` unida a `feature/bot-bases` (avance rápido). Playwright instalado; 81 pruebas pasan.
 - Prueba real con `descargar --equipo compras_agiles --agente 1 --una`: 5 Compras Ágiles bajaron bien (0 a 4

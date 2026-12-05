@@ -426,13 +426,20 @@ def candidatas(carpetas: Carpetas) -> dict[str, list[str]]:
     return res
 
 
+def es_jr(n: int | str) -> bool:
+    """«jr», «jr2», «jr3»…: analistas Haiku de Compras Ágiles (05-12, usuaria: un segundo jr para acelerarlas)."""
+    return str(n).startswith("jr")
+
+
 def perfil_analista(cfg: dict, n: int | str) -> tuple[str, tuple[str, ...]]:
     """Modelo y equipos de cada analista. El analista «jr» (Haiku) hace los equipos de `analista_jr.equipos`
     (Compras Ágiles); mientras esté activo, los analistas numerados (Sonnet) solo hacen el resto."""
     jr = cfg.get("analista_jr") or {}
     equipos_jr = tuple(jr.get("equipos", ["compras_agiles"]))
-    if n == "jr":
-        return jr.get("modelo", cfg["modelos"]["descargador"]), equipos_jr
+    if es_jr(n):
+        # `analista_jr.modelos`: modelo propio de un jr (05-12, usuaria: «y un sonnet» para las Compras Ágiles).
+        modelo = (jr.get("modelos") or {}).get(str(n)) or jr.get("modelo", cfg["modelos"]["descargador"])
+        return modelo, equipos_jr
     equipos = tuple(e for e in EQUIPOS if not (jr.get("activo") and e in equipos_jr))
     return cfg["modelos"]["analista"], equipos
 
@@ -444,7 +451,7 @@ def devueltos_de_analista(cfg: dict, n: int | str) -> tuple[tuple[str, ...], boo
     jr = cfg.get("analista_jr") or {}
     if not (cfg.get("devueltos_a_sonnet") and jr.get("activo")):
         return (), False
-    if n == "jr":
+    if es_jr(n):
         return (), True
     return tuple(jr.get("equipos", ["compras_agiles"])), False
 
@@ -686,9 +693,9 @@ def analista_termino(carpetas: Carpetas, cfg: dict, n: int | str) -> str | None:
         return None
     if any(candidatas(carpetas)[e] for e in todos):
         return None
-    if n != "jr" and cfg.get("director_activo", True) and "director" not in cierre.terminados(carpetas):
+    if not es_jr(n) and cfg.get("director_activo", True) and "director" not in cierre.terminados(carpetas):
         return None
-    return "todo lo bajado está analizado" + ("" if n == "jr" else " y el director terminó")
+    return "todo lo bajado está analizado" + ("" if es_jr(n) else " y el director terminó")
 
 
 def bucle_analista(carpetas: Carpetas, cfg: dict, n: int | str, raiz_repo: Path, retraso_min: float = 0,
@@ -714,7 +721,7 @@ def bucle_analista(carpetas: Carpetas, cfg: dict, n: int | str, raiz_repo: Path,
         # Prioridad a las descargas (pedido de la usuaria, 03-12): mientras la cola de descargas sea grande, el
         # analista no gasta Sonnet; arranca cuando Haiku la termina (o baja de `analistas_esperan_hasta`).
         # 04-12 18:20 (usuaria): el jr Haiku puede partir sin esperar (`analista_jr.sin_espera`).
-        sin_espera = n == "jr" and (cfg.get("analista_jr") or {}).get("sin_espera")
+        sin_espera = es_jr(n) and (cfg.get("analista_jr") or {}).get("sin_espera")
         pendientes = None if sin_espera else espera_por_descargas(carpetas, cfg, equipos=equipos)
         if pendientes is not None:
             carpetas.latir(quien, f"sin trabajo: espera que terminen las descargas ({pendientes} pendientes)",

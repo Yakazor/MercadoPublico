@@ -1870,6 +1870,8 @@ bases:
     modelo: "claude-haiku-5-5"
     equipos: ["compras_agiles"]
     sin_espera: true          # 04-12 18:20 (usuaria): parte sin esperar las descargas
+    cantidad: 2               # 05-12 (usuaria): segundo jr («jr2», Haiku) para acelerar las Compras Ágiles
+    # modelos: {jr2: "claude-sonnet-5-5"}   # opcional: modelo propio de un jr
   # Descargas sin IA (05-12, la usuaria: «los Haiku consumen demasiados créditos y quedan parados a la mitad»):
   # «navegador» = Python maneja Chrome con Playwright (mismos pasos, mismas pausas, se detiene ante captcha o
   # bloqueo) y no gasta créditos. «claude» = como antes, Haiku con Claude en Chrome (modelos.descargador).

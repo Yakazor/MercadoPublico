@@ -17,6 +17,14 @@ def desactivar_windows(nombre: str) -> None:
     subprocess.run(["schtasks", "/Change", "/TN", CARPETA_TAREAS + nombre, "/DISABLE"], capture_output=True)
 
 
+def nombres_jr(cfg: dict) -> list[str]:
+    """Analistas jr activos: «jr», «jr2»… según `analista_jr.cantidad` (1 si no se indica)."""
+    jr = cfg.get("analista_jr") or {}
+    if not jr.get("activo"):
+        return []
+    return ["jr"] + [f"jr{i}" for i in range(2, int(jr.get("cantidad", 1)) + 1)]
+
+
 def terminados(carpetas: Carpetas) -> set[str]:
     return set(leer_json(carpetas.raiz / "terminados.json", {}))
 
@@ -60,8 +68,7 @@ def cerrar_apoyo(carpetas: Carpetas, cfg: dict, desactivar=desactivar_windows) -
         return False
     hechos = terminados(carpetas)
     con_claude = descargadores_de(cfg, EQUIPOS) + [f"analista-{n}" for n in range(1, cfg.get("analistas", 1) + 1)]
-    if (cfg.get("analista_jr") or {}).get("activo"):
-        con_claude.append("analista-jr")
+    con_claude += [f"analista-{n}" for n in nombres_jr(cfg)]
     if cfg.get("director_activo", True):
         con_claude.append("director")
     if not all(q in hechos for q in con_claude):

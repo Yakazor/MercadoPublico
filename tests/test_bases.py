@@ -1006,3 +1006,16 @@ def test_sonnet_espera_solo_licitaciones(carpetas, cfg):
     lic = trabajadores.pendientes_descarga(carpetas, ("licitaciones",))
     ca = trabajadores.pendientes_descarga(carpetas, ("compras_agiles",))
     assert total == lic + ca
+
+
+def test_varios_analistas_jr():
+    from radar.bases import cierre, trabajadores
+    cfg = {"analista_jr": {"activo": True, "cantidad": 2, "equipos": ["compras_agiles"], "modelo": "h"},
+           "modelos": {"analista": "s", "descargador": "h"}}
+    assert cierre.nombres_jr(cfg) == ["jr", "jr2"]
+    assert cierre.nombres_jr({"analista_jr": {"activo": False, "cantidad": 3}}) == []
+    assert trabajadores.perfil_analista(cfg, "jr2") == ("h", ("compras_agiles",))
+    assert trabajadores.perfil_analista(cfg, 1)[1] == ("licitaciones",)
+    cfg["analista_jr"]["modelos"] = {"jr3": "s"}
+    assert trabajadores.perfil_analista(cfg, "jr3") == ("s", ("compras_agiles",))
+    assert trabajadores.perfil_analista(cfg, "jr2")[0] == "h"
