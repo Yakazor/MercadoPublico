@@ -10,7 +10,7 @@
 | Fecha de cierre | 2026-12-07 18:00 |
 | Oferta sugerida (c/IVA) | $917.381 |
 | Margen esperado | 2 % neto · 21 % bruto ($11.735 neto) |
-| Riesgo general | Medio |
+| Riesgo general | Alto |
 | Complejidad | Media |
 | Factibilidad operativa | Baja |
 | Factibilidad financiera | Media |

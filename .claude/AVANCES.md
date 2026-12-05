@@ -139,6 +139,11 @@ cotización formal» (captura de Evaluación con «None» en la tabla).
 
 ## Bitácora
 
+### 2026-12-05 — Rutina 7:59
+
+- Radar disparado a las 11:00 UTC (último 00:51 UTC); quedó en cola en GitHub y se trabajó con los datos del 04-12 23:59. Compras Ágiles con HTTP 429 (listado hasta 04-12 22:54; corrida programada en curso).
+- Lote: 766171-53 (especificaciones en adjunto, sin cotizar), 1736-933 1/19, 1057514-170 1/18 (130 resmas a $4.990 en Lider), 615-62 2/17. 0 GO.
+
 ### 2026-12-05 — Regla obligatoria: riesgos y comuna de entrega al inicio
 
 - 3765-393-COT26: se armó carro y oferta para «Coyhaique» y la dirección era el hospital de Chile Chico; el despacho

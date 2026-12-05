@@ -8,7 +8,7 @@ están en `informes/mercado/` con su fecha de consulta.
 - [Grupos de licitaciones: todos los segmentos vs los rubros del radar](grupos_licitaciones.md)
 - [Versiones en PDF de los informes](pdf/)
 
-Actualizado: 2026-12-04. Margen 20 %, otros costos 5 %, IVA 19 %.
+Actualizado: 2026-12-05. Margen 20 %, otros costos 5 %, IVA 19 %.
 
 ## Licitaciones vigentes
 
@@ -24,12 +24,14 @@ Alertas: «supera monto» (la oferta total pasa el monto estimado), «faltan N p
 | [3200-471-COT26](presupuestos/3200-471-COT26.md) ADQUISICIÓN DE INSUMOS DE ESCRITORIO, IMPRESORA Y TINTAS. | Computación y electrónica | 2026-12-05 | 5/5 | $315.803 | $450.967 | $63.161 | $380.000 | supera monto, sin verificar |
 | [796290-103-COT26](presupuestos/796290-103-COT26.md) GBS-137-RU-DISPENSADOR DE AGUA ELECTRICO PARA C.R. LA POZA. | Electrodomésticos, hogar y menaje | 2026-12-06 | 1/1 | $86.462 | $123.467 | $17.292 | $100.000 | supera monto, sin verificar |
 | [2432-1010-COT26](presupuestos/2432-1010-COT26.md) SOL. 912/SEGURIDAD/Mobiliarios varios (Lazos)/CRISTIAN CASTAÑEDA | Mobiliario de oficina, escolar y almacenaje | 2026-12-06 | 1/3 | $61.747 | $88.175 | $12.349 | $600.000 | faltan 2 precios, sin verificar |
+| [615-62-COT26](presupuestos/615-62-COT26.md) ADQUISICIÓN DE VAJILLA Y MANTELERIA PARA USO INSTITUCIONAL | Electrodomésticos, hogar y menaje | 2026-12-06 | 2/17 | $687.582 | $981.867 | $137.516 | $800.000 | supera monto, faltan 15 precios, sin verificar |
 | [1271357-113-COT26](presupuestos/1271357-113-COT26.md) MEMO 60/ JUEGOS DIDACTICOS/E. POLONIA GUTIERREZ/ EDUCACION | Deporte, juguetes y material didáctico | 2026-12-07 | 0/8 | $0 | $0 | $0 | $1.461.500 | faltan 8 precios |
 | [5178-5766-COT26](presupuestos/5178-5766-COT26.md) INSUMOS DE LABORATORIO/ SP 1078074/NG | Instrumental e insumos de laboratorio (sin reactivos) | 2026-12-07 | 0/5 | $0 | $0 | $0 | $6.080.305 | faltan 5 precios |
 | [2272-79-COT26](presupuestos/2272-79-COT26.md) Servicio de Calibración de herramientas para el pañol del laboratorio  | Ferretería y herramientas | 2026-12-07 | 0/10 | $0 | $0 | $0 | $6.417.825 | faltan 10 precios |
 | [1557099-27-COT26](presupuestos/1557099-27-COT26.md) SEGURIDAD PUBLICA/ARTICULOS DE ASEO Y OTROS/SIC 20086/PROGRAMA LAZOS | Insumos médicos no regulados y aseo | 2026-12-07 | 0/13 | $0 | $0 | $0 | $450.000 | faltan 13 precios |
 | [3533-407-COT26](presupuestos/3533-407-COT26.md) Adquisición de pizarra para ser utilizada por el personal de la reserv | Mobiliario de oficina, escolar y almacenaje | 2026-12-07 | 1/1 | $61.756 | $88.187 | $12.351 | $108.454 | sin verificar |
 | [2694-286-COT26](presupuestos/2694-286-COT26.md) APOSITOS E INSUMOS CURACIONES, PROGRAMA CPU | Insumos médicos no regulados y aseo | 2026-12-07 | 0/20 | $0 | $0 | $0 | $7.000.000 | faltan 20 precios |
+| [1736-933-COT26](presupuestos/1736-933-COT26.md) Materiales escolares | Artículos de oficina y librería | 2026-12-07 | 1/19 | $13.526 | $19.316 | $2.705 | $185.500 | faltan 18 precios, sin verificar |
 | [1057536-1575-COT26](presupuestos/1057536-1575-COT26.md) EL SSDR REQUIERE LA COMPRA DE ARTICULOS DE JUEGOS DIDACTICOS | Deporte, juguetes y material didáctico | 2026-12-07 | 6/20 | $313.518 | $447.703 | $62.704 | $1.136.628 | faltan 14 precios, sin verificar |
 | [1557-266-COT26](presupuestos/1557-266-COT26.md) COMPRA DE INSUMOS DE ASEO NO COTIZADOS EN C.A. ANTERIOR, HOSPITAL DE H | Insumos médicos no regulados y aseo | 2026-12-07 | 1/1 | $1.233.530 | $1.761.480 | $246.706 | $1.600.000 | supera monto |
 | [654-276-COT26](presupuestos/654-276-COT26.md) Ventiladores de pedestal | Electrodomésticos, hogar y menaje | 2026-12-07 | 1/1 | $105.856 | $151.162 | $21.171 | $150.000 | supera monto |
@@ -42,6 +44,8 @@ Alertas: «supera monto» (la oferta total pasa el monto estimado), «faltan N p
 | [2467-135-LE26](presupuestos/2467-135-LE26.md) ADQUISICIÓN DE MAQUINARIAS Y HERRAMIENTAS | Ferretería y herramientas | 2026-12-07 | 1/17 | $179.700 | $256.611 | $35.940 | — | faltan 16 precios, sin verificar |
 | [3145-9-LE26](presupuestos/3145-9-LE26.md) SA 65 ADQ. PINTURAS DE INFRAESTRUCTURAS DE LA IBA | Ferretería y herramientas | 2026-12-07 | 2/14 | $642.424 | $917.381 | $128.485 | — | faltan 12 precios, sin verificar |
 | [1349-107-COT26](presupuestos/1349-107-COT26.md) Compra de ventiladores y enfriadores | Electrodomésticos, hogar y menaje | 2026-12-08 | 0/1 | $0 | $0 | $0 | $850.000 | falta 1 precio |
+| [1057514-170-COT26](presupuestos/1057514-170-COT26.md) Materiales de Oficina | Artículos de oficina y librería | 2026-12-09 | 1/18 | $572.383 | $817.363 | $114.477 | $1.000.000 | faltan 17 precios, sin verificar |
+| [766171-53-COT26](presupuestos/766171-53-COT26.md) Compra Materiales de Oficina | Artículos de oficina y librería | 2026-12-09 | 0/16 | $0 | $0 | $0 | $400.000 | faltan 16 precios |
 | [929-225-COT26](presupuestos/929-225-COT26.md) IMPLEMENTOS DEPORTIVOS | Deporte, juguetes y material didáctico | 2026-12-09 | 0/8 | $0 | $0 | $0 | $4.993.000 | faltan 8 precios |
 | [1376-23-LE26](presupuestos/1376-23-LE26.md) ADQUISICIÓN DE MATERIALES DE CONSTRUCCIÓN Y OTROS | Materiales de construcción, eléctricos e iluminación | 2026-12-09 | 3/20 | $377.612 | $539.229 | $75.522 | — | faltan 17 precios, sin verificar |
 | [1952-103-LP26](presupuestos/1952-103-LP26.md) CONVENIO SUMINISTRO INSUMOS MEDICOS SUTURAS SEGUNDO LLAMADO PARA EL HO | Insumos médicos no regulados y aseo | 2026-12-09 | 0/20 | $0 | $0 | $0 | — | faltan 20 precios |

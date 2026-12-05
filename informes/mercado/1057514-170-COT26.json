@@ -1,0 +1,141 @@
+{
+ "codigo": "1057514-170-COT26",
+ "nombre": "Materiales de Oficina",
+ "fecha_consulta": "2026-12-05",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Archivadores de cheques",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 2,
+   "producto": "Archivadores de cheques",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 3,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 4,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 5,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 6,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 7,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 8,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 9,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 10,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 11,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 12,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 13,
+   "producto": "Carpetas para archivos",
+   "opciones": [
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Resma carta 75 g/m² 500 hojas blanca Office Depot",
+     "url": "https://www.lider.cl/ip/articulos-de-oficina-y-papeleria/resma-carta-75-g-m2-500-hojas-color-blanco-officedepot/00789125430529",
+     "precio": 4990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 4193.28,
+     "coincidencia": "exacta",
+     "nota": "Confirmar stock de 130 resmas.",
+     "fecha_consulta": "2026-12-05"
+    },
+    {
+     "tienda": "Lider",
+     "producto_mercado": "Resma papel carta Chamex 500 hojas 75 g",
+     "url": "https://www.lider.cl/ip/articulos-de-oficina-y-papeleria/resma-papel-tipo-carta-chamex-500-hojas-75-gr/00789117302288",
+     "precio": 7290,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 6126.05,
+     "coincidencia": "exacta",
+     "nota": "",
+     "fecha_consulta": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "linea": 14,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 15,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 16,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 17,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 18,
+   "producto": "Carpetas para archivos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "codigo": "1736-933-COT26",
+ "nombre": "Materiales escolares",
+ "fecha_consulta": "2026-12-05",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 2,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 3,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 4,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 5,
+   "producto": "Pinceles",
+   "opciones": [
+    {
+     "tienda": "Jumbo",
+     "producto_mercado": "Témpera Artel 250 cc",
+     "url": "https://www.jumbo.cl/tempera-blanca-artel-250-cc/p",
+     "precio": 2190,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 1840.34,
+     "coincidencia": "equivalente",
+     "nota": "Ficha del color blanco; piden naranjo y verde (mismo formato).",
+     "fecha_consulta": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "linea": 6,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 7,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 8,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 9,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 10,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 11,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 12,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 13,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 14,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 15,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 16,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 17,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 18,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 19,
+   "producto": "Pinceles",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  }
+ ]
+}

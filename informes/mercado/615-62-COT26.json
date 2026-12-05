@@ -1,0 +1,135 @@
+{
+ "codigo": "615-62-COT26",
+ "nombre": "ADQUISICIÓN DE VAJILLA Y MANTELERIA PARA USO INSTITUCIONAL",
+ "fecha_consulta": "2026-12-05",
+ "items": [
+  {
+   "linea": 1,
+   "producto": "Jarros",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 2,
+   "producto": "Mantel de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 3,
+   "producto": "Mantel de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 4,
+   "producto": "Mantel de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 5,
+   "producto": "Mantel de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 6,
+   "producto": "Mantel de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 7,
+   "producto": "Mantel de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 8,
+   "producto": "Mantel de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 9,
+   "producto": "Mantel de mesa",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 10,
+   "producto": "Tenedores domésticos",
+   "opciones": [
+    {
+     "tienda": "Paris",
+     "producto_mercado": "Set 6 tenedores postre acero inoxidable liso 15 cm",
+     "url": "https://www.paris.cl/set-6-tenedores-postre-evento-100percent-acero-inoxidable-n430-liso-MKR96WIKNS.html",
+     "precio": 4290,
+     "iva_incluido": true,
+     "contenido": "6 unidades",
+     "unidades_equivalentes": 6,
+     "precio_unitario_neto": 600.84,
+     "coincidencia": "equivalente",
+     "nota": "Piden 14 cm de largo aprox.; este es de 15 cm.",
+     "fecha_consulta": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "linea": 11,
+   "producto": "Cucharas domésticas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 12,
+   "producto": "Platos domésticos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 13,
+   "producto": "Bandejas o fuentes domésticas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 14,
+   "producto": "Bandejas o fuentes domésticas",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 15,
+   "producto": "Vajilla de uso doméstico",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  },
+  {
+   "linea": 16,
+   "producto": "Tazas de café o té domésticas",
+   "opciones": [
+    {
+     "tienda": "Falabella",
+     "producto_mercado": "Taza de té + plato porcelana Roulette White",
+     "url": "https://www.falabella.com/falabella-cl/shop/platos-de-te",
+     "precio": 8990,
+     "iva_incluido": true,
+     "contenido": "1 unidad",
+     "unidades_equivalentes": 1,
+     "precio_unitario_neto": 7554.62,
+     "coincidencia": "aproximada",
+     "nota": "Confirmar capacidad 200 cc y que sea apilable.",
+     "fecha_consulta": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "linea": 17,
+   "producto": "Vasos para beber domésticos",
+   "opciones": [],
+   "nota": "Sin precio ligado a página de producto en esta búsqueda."
+  }
+ ]
+}
