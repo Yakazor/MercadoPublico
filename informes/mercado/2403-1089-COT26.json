@@ -18,7 +18,10 @@
      "precio_unitario_neto": 1739.5,
      "coincidencia": "exacta",
      "nota": "En otra página figura a $1.850. Confirmar stock de 1.000 unidades.",
-     "fecha_consulta": "2026-12-05"
+     "fecha_consulta": "2026-12-05",
+     "verificado": false,
+     "precio_pagina": 1950.0,
+     "verificacion_pagina": "2026-12-05: la página abrió y el precio más parecido es $1.950, no $2.070: puede haber cambiado."
     }
    ]
   },
@@ -103,7 +106,10 @@
      "precio_unitario_neto": 10117.65,
      "coincidencia": "exacta",
      "nota": "Confirmar stock de 100 placas.",
-     "fecha_consulta": "2026-12-05"
+     "fecha_consulta": "2026-12-05",
+     "verificado": false,
+     "precio_pagina": 13790.0,
+     "verificacion_pagina": "2026-12-05: la página abrió y el precio más parecido es $13.790, no $12.040: puede haber cambiado."
     }
    ]
   },
@@ -137,5 +143,10 @@
    "opciones": [],
    "nota": "Sin precio ligado a página de producto en esta búsqueda."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-05",
+  "opciones": 2,
+  "verificadas": 0
+ }
 }

@@ -123,5 +123,10 @@
    "opciones": [],
    "nota": "Materiales pesados (perfiles, cemento, áridos) con entrega en Tarapacá: no cotizable en tiendas desde el sur; requiere proveedor local."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-05",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

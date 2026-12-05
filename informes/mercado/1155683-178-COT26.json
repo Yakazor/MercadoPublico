@@ -66,7 +66,10 @@
      "precio_unitario_neto": 27722.69,
      "coincidencia": "exacta",
      "nota": "En otra publicación figura a $30.390.",
-     "fecha_consulta": "2026-12-05"
+     "fecha_consulta": "2026-12-05",
+     "verificado": false,
+     "precio_pagina": 30450.0,
+     "verificacion_pagina": "2026-12-05: la página abrió y el precio más parecido es $30.450, no $32.990: puede haber cambiado."
     }
    ]
   },
@@ -109,7 +112,9 @@
      "precio_unitario_neto": 50411.76,
      "coincidencia": "exacta",
      "nota": "Talla L (7503).",
-     "fecha_consulta": "2026-12-05"
+     "fecha_consulta": "2026-12-05",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -131,5 +136,10 @@
    "opciones": [],
    "nota": "Sin precio ligado a página de producto en esta búsqueda."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-05",
+  "opciones": 2,
+  "verificadas": 0
+ }
 }
