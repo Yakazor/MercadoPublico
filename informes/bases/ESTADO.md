@@ -1,4 +1,4 @@
-# Estado del bot de bases — 05-12-2026 00:23
+# Estado del bot de bases — 05-12-2026 01:28
 
 **En marcha.**
 
@@ -21,4 +21,4 @@ Ordenadas: postuladas 0, ganadas 0, perdidas 0, vencidas 0
 | descargador-compras_agiles-1 | esperando 264 min: sin créditos, reintenta a las 04:43 | 00:18 | 00:18 |
 | descargador-licitaciones-1 | esperando 264 min: sin créditos, reintenta a las 04:43 | 00:18 | 00:18 |
 | descargador-licitaciones-2 | esperando 264 min: sin créditos, reintenta a las 04:43 | 00:18 | 00:18 |
-| descargador-licitaciones-3 | sin trabajo: hay saltadas, reintenta a las 01:03 | 00:13 | 23:52 |
+| descargador-licitaciones-3 | esperando 214 min: sin créditos, reintenta a las 04:43 | 01:09 | 01:08 |
