@@ -592,6 +592,52 @@ def ocr_pendientes(carpetas: Carpetas, cfg: dict, avisar=print) -> dict:
     return cuenta
 
 
+NO_LEIDO = re.compile(r"\[No se pudo leer: |\[Formato \.(doc|xls|rtf|odt|ods|zip|png|jpe?g|tiff?|bmp) no leído")
+
+
+def reextraer_incompletas(carpetas: Carpetas, cfg: dict, avisar=print) -> dict:
+    """04-12: relee las carpetas con anexos que quedaron sin leer (PDF con error pasajero, .doc, .xls, .rtf, zip,
+    imágenes) con el extractor nuevo. Si una ya estaba analizada y ahora se lee más, su análisis se aparta a
+    analisis/_reemplazados y sale de publicados.json, para que el analista la haga de nuevo con todo el texto."""
+    cuenta = {"carpetas": 0, "mejoradas": 0, "a_reanalizar": 0}
+    for equipo in EQUIPOS:
+        for codigo, carpeta in carpetas.listas(equipo).items():
+            texto = carpeta / "texto.txt"
+            try:
+                antes = len(NO_LEIDO.findall(texto.read_text(encoding="utf-8", errors="replace")))
+            except OSError:
+                continue
+            if not antes or not carpetas.tomar(carpetas.analisis_tomadas, codigo, "reextraer"):
+                continue
+            try:
+                ruta = carpeta / "resultado.json"
+                extraccion = extraer_carpeta(carpeta, cfg.get("pdftotext", "pdftotext"), cfg.get("ocrmypdf", "ocrmypdf"))
+                escribir_json(ruta, {**leer_json(ruta, {}), "extraccion": extraccion})
+                despues = len(NO_LEIDO.findall(texto.read_text(encoding="utf-8", errors="replace")))
+                cuenta["carpetas"] += 1
+                if despues < antes:
+                    cuenta["mejoradas"] += 1
+                    analisis = carpetas.analisis(equipo, codigo)
+                    clave = f"{equipo}/{codigo}"
+                    with bloqueo(carpetas.publicados):
+                        pub = leer_json(carpetas.publicados, {})
+                        rehacer = analisis.exists() and pub.get(clave, {}).get("estado", "por_revisar") in (
+                            "por_revisar", "devuelto")
+                        if rehacer:
+                            apartado = carpetas.raiz / "analisis" / "_reemplazados" / equipo / analisis.name
+                            apartado.parent.mkdir(parents=True, exist_ok=True)
+                            mover_con_reintentos(analisis, apartado)
+                            pub.pop(clave, None)
+                            escribir_json(carpetas.publicados, pub)
+                            cuenta["a_reanalizar"] += 1
+                avisar(f"{equipo}/{codigo}: no leídos {antes} → {despues}"
+                       + (" (se vuelve a analizar)" if despues < antes and rehacer else ""))
+            finally:
+                carpetas.liberar(carpetas.analisis_tomadas, codigo)
+    carpetas.anotar("reextraer", f"anexos releídos: {cuenta}")
+    return cuenta
+
+
 def pendientes_descarga(carpetas: Carpetas) -> int:
     """Licitaciones y Compras Ágiles del listado que nadie ha empezado a bajar."""
     total = 0

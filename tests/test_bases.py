@@ -953,3 +953,23 @@ def test_director_en_tres_capas(carpetas, cfg):
     assert p["licitaciones/1-1-LE26"]["estado"] == "aprobado" and p["licitaciones/2-2-LE26"]["estado"] == "aprobado"
     assert p["licitaciones/3-3-LE26"]["estado"] == "devuelto" and "automática" in p["licitaciones/3-3-LE26"]["nota"]
     assert "2-2" in (carpetas.raiz / "DIRECTOR.md").read_text(encoding="utf-8")
+
+
+def test_extractor_lee_zip_y_reintenta(tmp_path, monkeypatch):
+    import zipfile
+    from radar.bases import extractor
+    c = tmp_path / "1-1-LE26"
+    c.mkdir()
+    with zipfile.ZipFile(c / "EETT.zip", "w") as z:
+        z.writestr("dentro/especificaciones.txt", "Requisito: casco certificado")
+    res = extractor.extraer_carpeta(c)
+    texto = (c / "texto.txt").read_text(encoding="utf-8")
+    assert "EETT.zip/dentro/especificaciones.txt" in texto and "casco certificado" in texto
+    assert res["no_leidos"] == []
+    intentos = []
+    def falla_una_vez(x):
+        intentos.append(x)
+        if len(intentos) == 1:
+            raise RuntimeError("pasajero")
+        return "ok"
+    assert extractor._con_reintentos(falla_una_vez, 1, pausa_s=0) == "ok" and len(intentos) == 2

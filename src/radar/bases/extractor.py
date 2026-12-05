@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
@@ -54,7 +55,7 @@ def _ocr_tesseract(ruta: Path, max_paginas: int = MAX_PAGINAS_OCR) -> str | None
     pdf = pypdfium2.PdfDocument(str(ruta))
     try:
         total = len(pdf)
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             for i in range(min(total, max_paginas)):
                 imagen = Path(tmp) / f"p{i}.png"
                 pdf[i].render(scale=200 / 72).to_pil().save(imagen)
@@ -79,7 +80,7 @@ def _ocr(ruta: Path, ocrmypdf: str, pdftotext: str) -> str | None:
             return _ocr_tesseract(ruta)
         except Exception:  # noqa: BLE001 — un PDF raro no debe frenar la extracción
             return None
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         destino = Path(tmp) / "ocr.pdf"
         r = subprocess.run([ocrmypdf, "-l", "spa", "--skip-text", "-q", str(ruta), str(destino)],
                            capture_output=True, timeout=900)
@@ -104,12 +105,15 @@ def _xlsx(ruta: Path) -> str:
 
     libro = load_workbook(ruta, read_only=True, data_only=True)
     lineas = []
-    for hoja in libro.worksheets:
-        lineas.append(f"[Hoja {hoja.title}]")
-        for fila in hoja.iter_rows(values_only=True):
-            celdas = [str(c) for c in fila if c not in (None, "")]
-            if celdas:
-                lineas.append(" | ".join(celdas))
+    try:
+        for hoja in libro.worksheets:
+            lineas.append(f"[Hoja {hoja.title}]")
+            for fila in hoja.iter_rows(values_only=True):
+                celdas = [str(c) for c in fila if c not in (None, "")]
+                if celdas:
+                    lineas.append(" | ".join(celdas))
+    finally:
+        libro.close()          # en solo lectura openpyxl deja el archivo abierto (Windows no deja moverlo)
     return "\n".join(lineas)
 
 
@@ -152,36 +156,94 @@ def extraer_carpeta(carpeta: Path, pdftotext: str = "pdftotext", ocrmypdf: str =
     if ficha.exists():
         partes.append(f"===== FICHA =====\n{ficha.read_text(encoding='utf-8', errors='replace')}")
     for archivo in sorted(p for p in carpeta.iterdir() if p.is_file() and p.name not in NO_ANEXOS):
-        ext = archivo.suffix.lower()
-        try:
-            if ext == ".pdf":
-                texto = _pdf(archivo, pdftotext)
-                if len(texto.strip()) < MINIMO_CARACTERES_PDF:
-                    ocr = _ocr(archivo, ocrmypdf, pdftotext)
-                    if ocr and len(ocr.strip()) >= MINIMO_CARACTERES_PDF:
-                        texto = ocr
-                    else:
-                        res["escaneados"].append(archivo.name)
-                        partes.append(f"===== {archivo.name} =====\n[PDF escaneado sin texto: revisar el archivo]")
-                        continue
-            elif ext == ".docx":
-                texto = _docx(archivo)
-            elif ext in (".xlsx", ".xlsm"):
-                texto = _xlsx(archivo)
-            elif ext in (".txt", ".csv"):
-                texto = archivo.read_text(encoding="utf-8", errors="replace")
-            else:
-                res["no_leidos"].append(archivo.name)
-                partes.append(f"===== {archivo.name} =====\n[Formato {ext or 'sin extensión'} no leído: revisar el archivo]")
-                continue
-        except Exception as e:  # un archivo dañado no debe frenar a los demás
-            res["no_leidos"].append(archivo.name)
-            partes.append(f"===== {archivo.name} =====\n[No se pudo leer: {type(e).__name__}]")
-            continue
-        res["leidos"].append(archivo.name)
-        partes.append(f"===== {archivo.name} =====\n{texto}")
+        _agregar(archivo, archivo.name, partes, res, pdftotext, ocrmypdf)
     (carpeta / TEXTO).write_text(limpiar("\n\n".join(partes)), encoding="utf-8")
     return res
+
+
+IMAGENES = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"}
+
+
+def _con_reintentos(funcion, *args, intentos: int = 3, pausa_s: float = 2.0):
+    """04-12: 199 PDF quedaron «no se pudo leer» por un error pasajero (OneDrive aún sincronizando el archivo
+    recién movido); al reintentar se leían bien."""
+    for i in range(intentos):
+        try:
+            return funcion(*args)
+        except Exception:
+            if i == intentos - 1:
+                raise
+            time.sleep(pausa_s)
+
+
+def _ocr_imagen(ruta: Path) -> str | None:
+    tesseract = _tesseract()
+    if not tesseract:
+        return None
+    extra = ["--tessdata-dir", str(TESSDATA)] if (TESSDATA / "spa.traineddata").exists() else []
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        base = Path(tmp) / "img"
+        subprocess.run([tesseract, str(ruta), str(base), "-l", "spa", *extra], capture_output=True, timeout=180)
+        salida = base.with_suffix(".txt")
+        return salida.read_text(encoding="utf-8", errors="replace") if salida.exists() else None
+
+
+def _agregar(archivo: Path, nombre: str, partes: list, res: dict, pdftotext: str, ocrmypdf: str,
+             en_zip: bool = False) -> None:
+    """Lee un anexo y agrega su sección a `partes` (y su nombre a leídos / escaneados / no leídos)."""
+    from . import office
+    ext = archivo.suffix.lower()
+    try:
+        if ext == ".pdf":
+            texto = _con_reintentos(_pdf, archivo, pdftotext)
+            if len(texto.strip()) < MINIMO_CARACTERES_PDF:
+                ocr = _ocr(archivo, ocrmypdf, pdftotext)
+                if ocr and len(ocr.strip()) >= MINIMO_CARACTERES_PDF:
+                    texto = ocr
+                else:
+                    res["escaneados"].append(nombre)
+                    partes.append(f"===== {nombre} =====\n[PDF escaneado sin texto: revisar el archivo]")
+                    return
+        elif ext == ".docx":
+            texto = _con_reintentos(_docx, archivo)
+        elif ext in (".xlsx", ".xlsm"):
+            texto = _con_reintentos(_xlsx, archivo)
+        elif ext in (".txt", ".csv"):
+            texto = archivo.read_text(encoding="utf-8", errors="replace")
+        elif ext in office.A_WORD | office.A_EXCEL:
+            # 04-12: .doc, .xls, .rtf, .odt, .ods con el Word/Excel instalados (convertidos a docx/xlsx).
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+                moderno = office.convertir(archivo, Path(tmp))
+                if not moderno:
+                    raise RuntimeError("Office no pudo convertirlo")
+                texto = _docx(moderno) if moderno.suffix == ".docx" else _xlsx(moderno)
+        elif ext in IMAGENES:
+            texto = _ocr_imagen(archivo) or ""
+            if len(texto.strip()) < 30:
+                res["no_leidos"].append(nombre)
+                partes.append(f"===== {nombre} =====\n[Imagen sin texto legible: revisar el archivo]")
+                return
+        elif ext == ".zip" and not en_zip:
+            # 04-12: se descomprime y se lee cada archivo de adentro (un nivel).
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp, zipfile.ZipFile(archivo) as z:
+                miembros = [m for m in z.infolist() if not m.is_dir() and ".." not in m.filename
+                            and not m.filename.startswith(("/", "\\"))][:50]
+                for m in miembros:
+                    destino = Path(tmp) / f"{len(list(Path(tmp).iterdir()))}_{Path(m.filename).name}"
+                    destino.write_bytes(z.read(m))
+                    _agregar(destino, f"{nombre}/{m.filename}", partes, res, pdftotext, ocrmypdf, en_zip=True)
+            res["leidos"].append(nombre)
+            return
+        else:
+            res["no_leidos"].append(nombre)
+            partes.append(f"===== {nombre} =====\n[Formato {ext or 'sin extensión'} no leído: revisar el archivo]")
+            return
+    except Exception as e:  # un archivo dañado no debe frenar a los demás
+        res["no_leidos"].append(nombre)
+        partes.append(f"===== {nombre} =====\n[No se pudo leer: {type(e).__name__}]")
+        return
+    res["leidos"].append(nombre)
+    partes.append(f"===== {nombre} =====\n{texto}")
 
 
 # ---------------------------------------------------------------- orden para el analista (04-12, auditoría)
