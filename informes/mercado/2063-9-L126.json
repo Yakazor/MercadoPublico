@@ -20,9 +20,9 @@
      "nota": "La ficha no dice tipo de hoja; en Lider los college de 100 hojas van de $1.390 a $1.490.",
      "fecha_consulta": "2026-12-04",
      "verificado": true,
-     "verificado_en": "2026-12-04",
+     "verificado_en": "2026-12-05",
      "precio_pagina": 1490.0,
-     "verificacion_pagina": "2026-12-04: la página muestra $1.490."
+     "verificacion_pagina": "2026-12-05: la página muestra $1.490."
     }
    ]
   },
@@ -68,7 +68,7 @@
      "fecha_consulta": "2026-12-04",
      "verificado": false,
      "precio_pagina": 4497.0,
-     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $4.497, no $4.190: puede haber cambiado."
+     "verificacion_pagina": "2026-12-05: la página abrió y el precio más parecido es $4.497, no $4.190: puede haber cambiado."
     }
    ]
   },
@@ -107,7 +107,7 @@
      "nota": "Piden opalina TEXTURADA; esta es lisa. Una caja = paquete de 100 hojas (por confirmar).",
      "fecha_consulta": "2026-12-04",
      "verificado": false,
-     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -140,9 +140,9 @@
      "nota": "Precio de un pliego suelto de marketplace; en librería mayorista debería ser mucho menor: por confirmar.",
      "fecha_consulta": "2026-12-04",
      "verificado": true,
-     "verificado_en": "2026-12-04",
+     "verificado_en": "2026-12-05",
      "precio_pagina": 9990.0,
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 403."
+     "verificacion_pagina": "2026-12-05: la página muestra $9.990."
     }
    ]
   },
@@ -184,7 +184,7 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-05",
   "opciones": 4,
   "verificadas": 2
  }

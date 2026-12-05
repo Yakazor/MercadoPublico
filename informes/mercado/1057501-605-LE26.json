@@ -19,7 +19,7 @@
      "coincidencia": "equivalente",
      "nota": "Confirmar medidas 89x66x88 y resistencia a químicos de limpieza.",
      "fecha_consulta": "2026-12-04",
-     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $179.990, no $139.990: puede haber cambiado.",
+     "verificacion_pagina": "2026-12-05: la tienda respondió HTTP 403.",
      "verificado": false,
      "precio_pagina": 179990.0
     }
@@ -99,7 +99,7 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-05",
   "opciones": 1,
   "verificadas": 0
  }

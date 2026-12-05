@@ -20,7 +20,7 @@
      "nota": "Precio de tienda; por caja mayorista es más barato (por confirmar).",
      "fecha_consulta": "2026-12-04",
      "verificado": false,
-     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -42,7 +42,7 @@
      "fecha_consulta": "2026-12-04",
      "verificado": false,
      "precio_pagina": 4940.0,
-     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $4.940, no $4.136: puede haber cambiado."
+     "verificacion_pagina": "2026-12-05: la página abrió y el precio más parecido es $4.940, no $4.136: puede haber cambiado."
     },
     {
      "tienda": "Lider",
@@ -57,7 +57,7 @@
      "nota": "Precio de tienda.",
      "fecha_consulta": "2026-12-04",
      "verificado": false,
-     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -102,9 +102,9 @@
      "nota": "En otra página de la tienda figura a $24.990.",
      "fecha_consulta": "2026-12-04",
      "verificado": true,
-     "verificado_en": "2026-12-04",
+     "verificado_en": "2026-12-05",
      "precio_pagina": 23990.0,
-     "verificacion_pagina": "2026-12-04: la página muestra $23.990."
+     "verificacion_pagina": "2026-12-05: la página muestra $23.990."
     }
    ]
   },
@@ -182,7 +182,7 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-05",
   "opciones": 4,
   "verificadas": 1
  }

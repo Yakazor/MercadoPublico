@@ -22,7 +22,7 @@
      "verificado": true,
      "verificado_en": "2026-12-04",
      "precio_pagina": 22099.0,
-     "verificacion_pagina": "2026-12-04: la página muestra $22.099."
+     "verificacion_pagina": "2026-12-05: la tienda respondió HTTP 403."
     },
     {
      "tienda": "Easy",
@@ -38,7 +38,7 @@
      "fecha_consulta": "2026-12-03",
      "verificado": false,
      "precio_pagina": 109990.0,
-     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $109.990, no $97.990: puede haber cambiado."
+     "verificacion_pagina": "2026-12-05: la tienda respondió HTTP 403."
     },
     {
      "tienda": "Paris",
@@ -55,13 +55,13 @@
      "verificado": true,
      "verificado_en": "2026-12-04",
      "precio_pagina": 109990.0,
-     "verificacion_pagina": "2026-12-04: la página muestra $109.990."
+     "verificacion_pagina": "2026-12-05: la tienda respondió HTTP 403."
     }
    ]
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-05",
   "opciones": 3,
   "verificadas": 2
  }

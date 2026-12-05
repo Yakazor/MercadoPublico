@@ -19,7 +19,7 @@
      "coincidencia": "aproximada",
      "nota": "Más barata; confirmar que la superficie sea acrílica.",
      "fecha_consulta": "2026-12-04",
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 404."
+     "verificacion_pagina": "2026-12-05: la tienda respondió HTTP 403."
     },
     {
      "tienda": "Easy",
@@ -33,13 +33,13 @@
      "coincidencia": "exacta",
      "nota": "Acrílica, medida exacta.",
      "fecha_consulta": "2026-12-04",
-     "verificacion_pagina": "2026-12-04: la tienda respondió HTTP 404."
+     "verificacion_pagina": "2026-12-05: la tienda respondió HTTP 403."
     }
    ]
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-05",
   "opciones": 2,
   "verificadas": 0
  }

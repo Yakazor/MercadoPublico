@@ -72,7 +72,8 @@
      "precio_unitario_neto": 600.84,
      "coincidencia": "equivalente",
      "nota": "Piden 14 cm de largo aprox.; este es de 15 cm.",
-     "fecha_consulta": "2026-12-05"
+     "fecha_consulta": "2026-12-05",
+     "verificacion_pagina": "2026-12-05: la tienda respondió HTTP 403."
     }
    ]
   },
@@ -121,7 +122,11 @@
      "precio_unitario_neto": 7554.62,
      "coincidencia": "aproximada",
      "nota": "Confirmar capacidad 200 cc y que sea apilable.",
-     "fecha_consulta": "2026-12-05"
+     "fecha_consulta": "2026-12-05",
+     "verificado": true,
+     "verificado_en": "2026-12-05",
+     "precio_pagina": 8990.0,
+     "verificacion_pagina": "2026-12-05: la página muestra $8.990."
     }
    ]
   },
@@ -131,5 +136,10 @@
    "opciones": [],
    "nota": "Sin precio ligado a página de producto en esta búsqueda."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-05",
+  "opciones": 2,
+  "verificadas": 1
+ }
 }

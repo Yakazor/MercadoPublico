@@ -50,7 +50,7 @@
      "nota": "",
      "fecha_consulta": "2026-12-04",
      "verificado": false,
-     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -73,7 +73,7 @@
      "verificado": true,
      "verificado_en": "2026-12-04",
      "precio_pagina": 5490.0,
-     "verificacion_pagina": "2026-12-04: la página muestra $5.490."
+     "verificacion_pagina": "2026-12-05: la tienda respondió HTTP 403."
     }
    ]
   },
@@ -94,7 +94,7 @@
      "nota": "Vendido y despachado por Lider.",
      "fecha_consulta": "2026-12-04",
      "verificado": false,
-     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -115,9 +115,9 @@
      "nota": "Versión Harmonies (juego completo); confirmar si aceptan otra edición.",
      "fecha_consulta": "2026-12-04",
      "verificado": true,
-     "verificado_en": "2026-12-04",
+     "verificado_en": "2026-12-05",
      "precio_pagina": 19990.0,
-     "verificacion_pagina": "2026-12-04: la página muestra $19.990."
+     "verificacion_pagina": "2026-12-05: la página muestra $19.990."
     }
    ]
   },
@@ -156,7 +156,7 @@
      "nota": "Caro: un ajedrez magnético de viaje debería costar bastante menos (por confirmar).",
      "fecha_consulta": "2026-12-04",
      "verificado": false,
-     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -189,7 +189,7 @@
      "nota": "",
      "fecha_consulta": "2026-12-04",
      "verificado": false,
-     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -219,7 +219,7 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-05",
   "opciones": 6,
   "verificadas": 2
  }

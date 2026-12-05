@@ -20,7 +20,7 @@
      "fecha_consulta": "2026-12-03",
      "verificado": false,
      "precio_pagina": 30000.0,
-     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $30.000, no $34.990: puede haber cambiado."
+     "verificacion_pagina": "2026-12-05: la página abrió y el precio más parecido es $30.000, no $34.990: puede haber cambiado."
     }
    ],
    "nota": ""
@@ -43,7 +43,7 @@
      "fecha_consulta": "2026-12-03",
      "verificado": false,
      "precio_pagina": 59990.0,
-     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $59.990, no $69.990: puede haber cambiado.",
+     "verificacion_pagina": "2026-12-05: la página abrió y el precio más parecido es $59.990, no $69.990: puede haber cambiado.",
      "descartado": true,
      "motivo_descarte": "Adjunto «Solicitud de compra»: respaldo de malla alto, brazos regulables, base cromada, mecanismo reclinable y cabecero. No está confirmado que cumpla (base cromada y reclinable)."
     },
@@ -62,7 +62,7 @@
      "verificado": false,
      "verificado_en": "2026-12-03",
      "precio_pagina": 109990.0,
-     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano.",
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano.",
      "descartado": true,
      "motivo_descarte": "Adjunto «Solicitud de compra»: respaldo de malla alto, brazos regulables, base cromada, mecanismo reclinable y cabecero. No está confirmado que cumpla (base cromada y reclinable)."
     }
@@ -86,7 +86,7 @@
      "nota": "Precio de oferta (antes $104.990).",
      "fecha_consulta": "2026-12-03",
      "verificado": false,
-     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano.",
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano.",
      "verificado_en": "2026-12-03",
      "precio_pagina": 64990.0,
      "descartado": true,
@@ -107,7 +107,7 @@
      "verificado": true,
      "verificado_en": "2026-12-04",
      "precio_pagina": 89990.0,
-     "verificacion_pagina": "2026-12-04: la página muestra $89.990.",
+     "verificacion_pagina": "2026-12-05: la tienda respondió HTTP 403.",
      "descartado": true,
      "motivo_descarte": "Adjunto «Solicitud de compra»: estante alto 2 puertas, laminado alta presión, 80x40x180 cm, cerezo-negro, con llaves. Este no cumple (color, llave o medidas)."
     }
@@ -116,7 +116,7 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-05",
   "opciones": 5,
   "verificadas": 1
  }

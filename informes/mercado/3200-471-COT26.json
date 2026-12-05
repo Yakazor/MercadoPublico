@@ -20,7 +20,7 @@
      "nota": "Precio de listado de Lider (antes $249.990); despacho gratis o retiro según la ficha.",
      "fecha_consulta": "2026-12-03",
      "verificado": false,
-     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     },
     {
      "tienda": "Paris",
@@ -34,7 +34,7 @@
      "coincidencia": "exacta",
      "nota": "",
      "fecha_consulta": "2026-12-03",
-     "verificacion_pagina": "2026-12-04: la página muestra $194.990.",
+     "verificacion_pagina": "2026-12-05: la tienda respondió HTTP 403.",
      "verificado": true,
      "verificado_en": "2026-12-04",
      "precio_pagina": 194990.0
@@ -59,9 +59,9 @@
      "nota": "A3 (330 mm). Velocidad 560 mm/min por confirmar. Hay una Termolam 8306 A3 en Falabella a $34.990.",
      "fecha_consulta": "2026-12-03",
      "verificado": true,
-     "verificado_en": "2026-12-04",
+     "verificado_en": "2026-12-05",
      "precio_pagina": 54990.0,
-     "verificacion_pagina": "2026-12-04: la página muestra $54.990."
+     "verificacion_pagina": "2026-12-05: la página muestra $54.990."
     }
    ]
   },
@@ -83,9 +83,9 @@
      "nota": "2 x $9.990 (oficio) + 2 x $9.490 (carta).",
      "fecha_consulta": "2026-12-03",
      "verificado": true,
-     "verificado_en": "2026-12-04",
+     "verificado_en": "2026-12-05",
      "precio_pagina": 39990.0,
-     "verificacion_pagina": "2026-12-04: la página muestra $39.990."
+     "verificacion_pagina": "2026-12-05: la página muestra $39.990."
     }
    ]
   },
@@ -108,7 +108,7 @@
      "fecha_consulta": "2026-12-03",
      "verificado": false,
      "precio_pagina": 15000.0,
-     "verificacion_pagina": "2026-12-04: la página abrió y el precio más parecido es $15.000, no $13.990: puede haber cambiado."
+     "verificacion_pagina": "2026-12-05: la página abrió y el precio más parecido es $15.000, no $13.990: puede haber cambiado."
     }
    ]
   },
@@ -130,15 +130,15 @@
      "nota": "Originales; vendedor Alcaplus.",
      "fecha_consulta": "2026-12-03",
      "verificado": true,
-     "verificado_en": "2026-12-04",
+     "verificado_en": "2026-12-05",
      "precio_pagina": 34990.0,
-     "verificacion_pagina": "2026-12-04: la página muestra $34.990."
+     "verificacion_pagina": "2026-12-05: la página muestra $34.990."
     }
    ]
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-05",
   "opciones": 6,
   "verificadas": 4
  }

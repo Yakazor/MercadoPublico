@@ -99,5 +99,10 @@
    "opciones": [],
    "nota": "Las especificaciones técnicas mínimas están en un adjunto: no se cotiza hasta leerlo."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-05",
+  "opciones": 0,
+  "verificadas": 0
+ }
 }

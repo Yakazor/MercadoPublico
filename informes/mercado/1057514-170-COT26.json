@@ -90,7 +90,9 @@
      "precio_unitario_neto": 4193.28,
      "coincidencia": "exacta",
      "nota": "Confirmar stock de 130 resmas.",
-     "fecha_consulta": "2026-12-05"
+     "fecha_consulta": "2026-12-05",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     },
     {
      "tienda": "Lider",
@@ -103,7 +105,9 @@
      "precio_unitario_neto": 6126.05,
      "coincidencia": "exacta",
      "nota": "",
-     "fecha_consulta": "2026-12-05"
+     "fecha_consulta": "2026-12-05",
+     "verificado": false,
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -137,5 +141,10 @@
    "opciones": [],
    "nota": "Sin precio ligado a página de producto en esta búsqueda."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-05",
+  "opciones": 2,
+  "verificadas": 0
+ }
 }

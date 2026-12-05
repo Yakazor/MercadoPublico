@@ -20,7 +20,7 @@
      "nota": "",
      "fecha_consulta": "2026-12-04",
      "verificado": false,
-     "verificacion_pagina": "2026-12-04: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
+     "verificacion_pagina": "2026-12-05: la página abrió, pero no muestra el precio en el HTML (probablemente lo carga con JavaScript). Revísalo a mano."
     }
    ]
   },
@@ -49,7 +49,7 @@
      "verificado": true,
      "verificado_en": "2026-12-04",
      "precio_pagina": 13490.0,
-     "verificacion_pagina": "2026-12-04: la página muestra $13.490."
+     "verificacion_pagina": "2026-12-05: la tienda respondió HTTP 403."
     }
    ]
   },
@@ -78,7 +78,7 @@
      "verificado": true,
      "verificado_en": "2026-12-04",
      "precio_pagina": 13490.0,
-     "verificacion_pagina": "2026-12-04: la página muestra $13.490."
+     "verificacion_pagina": "2026-12-05: la tienda respondió HTTP 403."
     }
    ]
   },
@@ -96,7 +96,7 @@
   }
  ],
  "verificacion_paginas": {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-05",
   "opciones": 3,
   "verificadas": 2
  }

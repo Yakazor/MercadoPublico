@@ -42,7 +42,11 @@
      "precio_unitario_neto": 1840.34,
      "coincidencia": "equivalente",
      "nota": "Ficha del color blanco; piden naranjo y verde (mismo formato).",
-     "fecha_consulta": "2026-12-05"
+     "fecha_consulta": "2026-12-05",
+     "verificado": true,
+     "verificado_en": "2026-12-05",
+     "precio_pagina": 2190.0,
+     "verificacion_pagina": "2026-12-05: la página muestra $2.190."
     }
    ]
   },
@@ -130,5 +134,10 @@
    "opciones": [],
    "nota": "Sin precio ligado a página de producto en esta búsqueda."
   }
- ]
+ ],
+ "verificacion_paginas": {
+  "fecha": "2026-12-05",
+  "opciones": 1,
+  "verificadas": 1
+ }
 }
